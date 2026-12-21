@@ -28,7 +28,7 @@ button { font: inherit; }
 .brand-mark__name { font-family: "Poppins Placeholder", sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -1.1px; white-space: nowrap; }
 
 .desktop-nav { display: flex; align-items: center; gap: clamp(24px, 2.6vw, 54px); margin-left: auto; }
-.desktop-nav a { font-size: 17px; font-weight: 500; transition: color 160ms ease; }
+.desktop-nav a { font-size: 16px; font-weight: 500; transition: color 160ms ease; }
 .desktop-nav a:hover, .footer-nav a:hover, .footer-meta a:hover { color: #f2a13b; }
 
 .menu-toggle { display: grid; gap: 7px; width: 34px; padding: 8px 0; border: 0; background: transparent; cursor: pointer; }
@@ -43,7 +43,7 @@ button { font: inherit; }
 .site-footer__links { display: flex; flex-direction: column; justify-content: space-between; padding: 72px clamp(24px, 5.6vw, 72px) 68px; background: #f8f8f6; }
 .footer-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; max-width: 360px; }
 .footer-nav__column { display: grid; gap: 20px; }
-.footer-nav a { font-size: clamp(18px, 1.7vw, 25px); font-weight: 600; letter-spacing: -0.6px; }
+.footer-nav a { font-size: clamp(18px, 1.6vw, 25px); font-weight: 600; letter-spacing: 0; }
 .footer-meta { display: grid; justify-items: start; gap: 32px; }
 .footer-meta__legal { display: flex; flex-wrap: wrap; gap: 18px 35px; font-size: 15px; font-weight: 500; }
 .footer-meta small { color: #929292; font-size: 15px; }
