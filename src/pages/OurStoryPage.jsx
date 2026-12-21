@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import heroAccent from '../../Assets/blue vector.svg'
 import '../styles/our-story.css'
 
 const imageRoot = 'https://framerusercontent.com/images/'
@@ -146,7 +147,7 @@ export function OurStoryPage() {
             From a quiet artist’s studio in 2014, Studio Vitamin D began with a simple idea to create work that truly matters. Over time, this humble start has grown into a global design agency with a clear mission, to <mark>craft experiences that spark joy</mark>, foster emotional connections, and deliver meaningful results for businesses and the world.
           </p>
         </div>
-        <div className="story-hero__shape" aria-hidden="true" />
+        <img className="story-hero__shape" src={heroAccent} alt="" aria-hidden="true" />
         <dl className="story-stats">
           <div><dt>10+</dt><dd>years</dd></div>
           <div><dt>35+</dt><dd>designers</dd></div>
