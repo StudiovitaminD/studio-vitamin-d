@@ -34,25 +34,27 @@ export function Header() {
   }, [menuOpen])
 
   return (
-    <header className="site-header">
-      <div className="site-header__inner">
-        <BrandMark />
-        <nav className="desktop-nav" aria-label="Primary navigation">
-          {primaryLinks.map(({ label, href }) => (
-            <a key={href} href={href}>{label}</a>
-          ))}
-        </nav>
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setMenuOpen((isOpen) => !isOpen)}
-        >
-          <img src={menuIcon} alt="" />
-        </button>
-      </div>
+    <>
+      <header className="site-header">
+        <div className="site-header__inner">
+          <BrandMark />
+          <nav className="desktop-nav" aria-label="Primary navigation">
+            {primaryLinks.map(({ label, href }) => (
+              <a key={href} href={href}>{label}</a>
+            ))}
+          </nav>
+          <button
+            className="menu-toggle"
+            type="button"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((isOpen) => !isOpen)}
+          >
+            <img src={menuIcon} alt="" />
+          </button>
+        </div>
+      </header>
 
       <nav
         id="mobile-navigation"
@@ -89,6 +91,6 @@ export function Header() {
           </div>
         </div>
       </nav>
-    </header>
+    </>
   )
 }
