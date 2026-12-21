@@ -77,13 +77,15 @@ function PersonCard({ person, featured = false, onSelect }) {
             </span>
           </div>
         )}
+        {!featured && (
+          <div className="person-card__overlay person-card__overlay--compact">
+            <div>
+              <h3>{person.name}</h3>
+              <p>{person.role}</p>
+            </div>
+          </div>
+        )}
       </div>
-      {!featured && (
-        <div className="person-card__caption">
-          <h3>{person.name}</h3>
-          <p>{person.role}</p>
-        </div>
-      )}
     </>
   )
 
