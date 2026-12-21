@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import heroAccent from '../../Assets/blue vector.svg'
+import heroAccent from '../../Assets/Mask group.svg'
 import '../styles/our-story.css'
 
 const imageRoot = 'https://framerusercontent.com/images/'
