@@ -1,0 +1,143 @@
+import '../styles/our-story.css'
+
+const imageRoot = 'https://framerusercontent.com/images/'
+
+const founders = [
+  { name: 'Ashwin Chikerur', role: 'Co-Founder', image: `${imageRoot}jdHZpa88mjVLgdhUg1orOFIflZk.webp?width=900` },
+  { name: 'Parag Natekar', role: 'Co-Founder', image: `${imageRoot}4kH4eu2FqrUIDsqHkw9C1G6aj4.webp?width=900` },
+]
+
+const leaders = [
+  ['Kedar', 'Graphic Lead', 'myCFMxUcSEv1PPV2PZkuC8QNmk.png'],
+  ['Abhay', 'Communication Lead', 'kLYZ0DQbhCuYutpmIdW0Xf8zgvo.png'],
+  ['Deepti', 'Tech Lead', '7Qffoa6mw0K3OTKdrwUyG9qlriU.png'],
+  ['Madhura', 'HR Head', 'cn9gB3mY59PCEo0Jb8arQKTtM8.png'],
+  ['Amar', 'VX Lead', 'QlA6rvi9H0NMONz81vw1cgX3Czk.png'],
+  ['Archana', 'Tech Lead', 'l8yUpFIwcLfXrEJIB3KsgFrOU.png'],
+  ['Manasi', 'Finance Head', '5Jvu4kVE9z2a6PGSQlnEl1XGiAM.png'],
+  ['Amay', 'UX Lead', '1pztYWX64CdljXT7CGnDp9mWXPk.png'],
+].map(([name, role, image]) => ({ name, role, image: `${imageRoot}${image}` }))
+
+const team = [
+  ['Aparna', 'Sr. UX Designer', 'A1wVUrk9k8C2FtX3TDioBLh1azo.png'],
+  ['Kalidas', 'Sr. UX Designer', 'sBjYGQIAVKBtu4VcTkKDkcRxy8A.png'],
+  ['Swarali', 'Sr. Visual Designer', 'OsIJyl2eFUCwrp3TEkEaG1yC4.png'],
+  ['Anuja', 'Sr. Visual Designer', 'ldaSQNz9Lp6r0PfcPKIhUAlfUuA.png'],
+  ['Parth', 'Sr. UX Designer', 'Jb224yfIUBlyHFHs1XvfpmMwyHo.png'],
+  ['Jaydeep', 'Sr. Visual Designer', '9nA43UiV0lRAqdNNRXT1u1Uwps.png'],
+  ['Pralhadsingh', 'Sr. UX Designer', 'HOKE5SkvY6Gu0BOLepjbVgxlP4.png'],
+  ['Nandini', 'Visual Designer', 'QpmHy96f5FrXgohuTXz9pvm6Y.png'],
+  ['Aliya', 'Business Development Executive', 'TksSNplSLvahMU6yX1gxtskmEo.png'],
+  ['Kritika', 'Jr. UX Designer', '9oRxDq4D2Bl4mQawKWwppZlrLk.png'],
+  ['Ruchi', 'Jr. UX Designer', 'gjXDZBym6Qxw001HAvjEJG978Y.png'],
+  ['Mrunal', 'Jr. Visual Designer', 'pmIFIwIpiFShr5zC9c5vd20Eq4o.png'],
+].map(([name, role, image]) => ({ name, role, image: `${imageRoot}${image}` }))
+
+const values = [
+  ['01', 'Meaningful Relationships', 'Be like a gardener—tending relationships with empathy and care. The best work grows from trust and understanding.'],
+  ['02', 'Process & Play', 'We shape ideas with intent, care, and skill while remaining open to the playful experimentation that creates the unexpected.'],
+  ['03', 'Push Beyond & More', 'We seek new peaks, challenging ourselves to reach further and higher than before. Our craft defines us.'],
+  ['04', 'Collaboration & Teamwork', 'Like an orchestra, each person masters their instrument—and together we create something greater than the sum of our parts.'],
+  ['05', 'Integrity & Honesty', 'We are steadfast and transparent, guiding our work and relationships with clarity and authenticity.'],
+]
+
+const gallery = [
+  'r2xWz2hyiFzSbazYNrcwrfuPrsQ.jpeg?width=900',
+  '2Ex9pqiukTucLwRDaxRB2czPGpk.jpeg?width=900',
+  'OD7itoyPjDY1zX3gFLUIraRRA.jpeg?width=900',
+  'gJISYv34KB9XLCBz2EXGZQ2Pyro.jpeg?width=900',
+  'IxGrEQF3MqPGU2hBFIxyf4kJ58.jpeg?width=900',
+  'qEowdvJAaBChxCAXDKGd7zgUJ0.jpeg?width=900',
+].map((image) => `${imageRoot}${image}`)
+
+function PersonCard({ person, featured = false }) {
+  return (
+    <article className={`person-card ${featured ? 'person-card--featured' : ''}`}>
+      <div className="person-card__image-wrap">
+        <img src={person.image} alt={person.name} className="person-card__image" />
+      </div>
+      <div className="person-card__caption">
+        <h3>{person.name}</h3>
+        <p>{person.role}</p>
+      </div>
+    </article>
+  )
+}
+
+export function OurStoryPage() {
+  return (
+    <div className="our-story">
+      <section className="story-hero" aria-labelledby="story-title">
+        <div className="story-hero__copy">
+          <p className="story-eyebrow">our story</p>
+          <h1 id="story-title">our story</h1>
+          <p className="story-intro">
+            From a quiet artist’s studio in 2014, Studio Vitamin D began with a simple idea to create work that truly matters. Over time, this humble start has grown into a global design agency with a clear mission, to <mark>craft experiences that spark joy</mark>, foster emotional connections, and deliver meaningful results for businesses and the world.
+          </p>
+        </div>
+        <div className="story-hero__shape" aria-hidden="true" />
+        <dl className="story-stats">
+          <div><dt>10+</dt><dd>years</dd></div>
+          <div><dt>35+</dt><dd>designers</dd></div>
+          <div><dt>200+</dt><dd>projects</dd></div>
+          <div><dt>10+</dt><dd>domains</dd></div>
+          <div className="story-stats__note"><dd>and touched many lives...</dd></div>
+        </dl>
+      </section>
+
+      <section className="story-team-section" aria-labelledby="team-title">
+        <div className="story-section-heading">
+          <p>our team</p>
+          <h2 id="team-title">the hearts and brains :)</h2>
+        </div>
+
+        <div className="story-subsection">
+          <h3>the founders</h3>
+          <div className="founder-grid">
+            {founders.map((person) => <PersonCard key={person.name} person={person} featured />)}
+          </div>
+        </div>
+
+        <div className="story-subsection">
+          <h3>the leaders</h3>
+          <div className="leader-grid">
+            {leaders.map((person) => <PersonCard key={person.name} person={person} />)}
+          </div>
+        </div>
+
+        <div className="story-subsection">
+          <h3>the team</h3>
+          <div className="team-grid">
+            {team.map((person) => <PersonCard key={person.name} person={person} />)}
+          </div>
+        </div>
+      </section>
+
+      <section className="story-values" aria-labelledby="values-title">
+        <div className="story-section-heading story-section-heading--light">
+          <p>values we value !</p>
+          <h2 id="values-title">the things that keep us grounded</h2>
+        </div>
+        <div className="value-list">
+          {values.map(([number, title, description]) => (
+            <article className="value-card" key={number}>
+              <span>{number}</span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="story-culture" aria-labelledby="culture-title">
+        <div className="story-section-heading">
+          <p>life at vitamin-d</p>
+          <h2 id="culture-title">many ideas. many perspectives. one studio.</h2>
+        </div>
+        <div className="culture-grid">
+          {gallery.map((image, index) => <img key={image} src={image} alt={`Studio Vitamin-D culture moment ${index + 1}`} />)}
+        </div>
+      </section>
+    </div>
+  )
+}
