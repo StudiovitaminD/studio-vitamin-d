@@ -143,13 +143,22 @@ function CultureGallery() {
   useEffect(() => {
     if (!revealed) return undefined
 
-    const interval = window.setInterval(() => {
-      setActiveSlides((currentSlides) => currentSlides.map((activeSlide, index) => (
-        (activeSlide + 1) % cultureCarousels[index].length
-      )))
-    }, 4800)
+    const intervalIds = []
+    const timeoutIds = cultureCarousels.map((slides, index) => window.setTimeout(() => {
+      const advanceSlide = () => {
+        setActiveSlides((currentSlides) => currentSlides.map((activeSlide, slideIndex) => (
+          slideIndex === index ? (activeSlide + 1) % slides.length : activeSlide
+        )))
+      }
 
-    return () => window.clearInterval(interval)
+      advanceSlide()
+      intervalIds[index] = window.setInterval(advanceSlide, 5600)
+    }, 4800 + (index * 650)))
+
+    return () => {
+      timeoutIds.forEach((id) => window.clearTimeout(id))
+      intervalIds.forEach((id) => window.clearInterval(id))
+    }
   }, [revealed])
 
   return (
