@@ -22,7 +22,7 @@
 .person-card { min-width: 0; }
 .person-card--interactive { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .person-card__image-wrap { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #d7d7d4; transition: border-radius 700ms cubic-bezier(.22, 1, .36, 1); }
-.person-card--featured .person-card__image-wrap { aspect-ratio: 1 / 1.08; }
+.person-card--featured .person-card__image-wrap { aspect-ratio: 1 / 1.404; }
 .person-card__image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: saturate(0); }
 .person-card--featured:hover .person-card__image-wrap { border-radius: 80px 0 0; }
 .person-card--interactive:hover .person-card__image-wrap { border-radius: 80px 0 0; }
@@ -30,7 +30,8 @@
 .person-card__overlay h3, .person-card__overlay p { margin: 0; }
 .person-card__overlay h3 { font-size: 24px; font-weight: 600; line-height: 30px; }
 .person-card__overlay p { font-size: 18px; line-height: 28px; }
-.person-card__arrow { position: absolute; top: 24px; right: 24px; display: grid; place-items: center; width: 30px; height: 30px; }
+.person-card__arrow { position: absolute; top: 24px; left: 24px; display: grid; place-items: center; width: 30px; height: 30px; transform: translate(-20%, 20%); transition: transform 900ms cubic-bezier(.22, 1, .36, 1); }
+.person-card--featured:hover .person-card__arrow { transform: translate(0, 0); }
 .person-card__arrow svg { width: 30px; height: 30px; fill: currentColor; transform: rotate(45deg); }
 
 .profile-modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 48px; background: rgba(20, 20, 20, .86); }
