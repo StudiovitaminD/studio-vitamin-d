@@ -51,7 +51,7 @@ button { font: inherit; }
 .site-footer__contact { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 44px; overflow: hidden; padding: 70px clamp(36px, 5.6vw, 72px) 68px; background: #333332; color: #f8f8f6; }
 .site-footer__contact::after { position: absolute; right: -52px; bottom: -110px; width: 330px; height: 330px; border-radius: 78% 22% 0 0; background: #d16054; content: ""; transform: rotate(43deg); }
 .site-footer__contact h2 { z-index: 1; margin: 0; color: #979795; font-size: clamp(30px, 40px, 48px); font-weight: 600; letter-spacing: 0; line-height: 1.4; }
-.talk-button { z-index: 1; display: grid; align-content: space-between; width: 180px; height: 180px; padding: 23px 16px; border: 1px solid rgb(255, 147, 38); border-radius: 43px 0 0; color: rgb(255, 147, 38); font-size: 28px; font-weight: 600; line-height: 1.14; transition: border-radius 180ms ease, color 180ms ease; }
+.talk-button { z-index: 1; display: grid; align-content: space-between; width: 180px; height: 180px; padding: 23px 16px; border: 1px solid rgb(255, 147, 38); border-radius: 43px 0 0; color: rgb(255, 147, 38); font-size: 28px; font-weight: 600; line-height: 1.4; letter-spacing: 0; transition: border-radius 180ms ease, color 180ms ease; }
 .talk-button svg { justify-self: end; width: 35px; height: 35px; fill: currentColor; transform: rotate(45deg); }
 .talk-button:hover { border-radius: 0; }
 .social-links { z-index: 1; display: flex; gap: 20px; margin-top: auto; }
