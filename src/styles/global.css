@@ -69,8 +69,8 @@ button { font: inherit; }
 .footer-meta__legal { display: flex; flex-wrap: wrap; gap: 18px 35px; font-size: 16px; font-weight: 500; }
 .footer-meta small { color: #929292; font-size: 16px; }
 
-.site-footer__contact { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 44px; overflow: hidden; padding: 70px clamp(36px, 5.6vw, 72px) 68px; background: #333332; color: #f8f8f6; }
-.footer-accent { position: absolute; right: 72px; bottom: -24px; width: min(348px, 62%); height: auto; pointer-events: none; }
+.site-footer__contact { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 44px; margin-right: 72px; overflow: hidden; padding: 70px clamp(36px, 5.6vw, 72px) 68px; background: #333332; color: #f8f8f6; }
+.footer-accent { position: absolute; right: -24px; bottom: -24px; width: min(348px, 62%); height: auto; pointer-events: none; }
 .site-footer__contact h2 { z-index: 1; margin: 0; color: #979795; font-size: clamp(30px, 40px, 48px); font-weight: 600; letter-spacing: 0; line-height: 1.4; }
 .talk-button { z-index: 1; display: grid; align-content: space-between; width: 180px; height: 180px; padding: 23px 16px; border: 1px solid rgb(255, 147, 38); border-radius: 43px 0 0; color: rgb(255, 147, 38); font-size: 30px; font-weight: 600; line-height: 1.4; letter-spacing: 1px; transition: border-radius 400ms cubic-bezier(0.4, 0, 0.2, 1), color 400ms ease; }
 .talk-button svg { justify-self: end; width: 35px; height: 35px; fill: currentColor; transform: translate(-20%, 20%) rotate(45deg); transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1); }
@@ -102,6 +102,6 @@ button { font: inherit; }
   .brand-mark__icon { width: 68px; height: 68px; }
   .footer-meta__legal { gap: 12px 22px; font-size: 14px; }
   .footer-meta small { font-size: 13px; }
-  .site-footer__contact { min-height: 480px; padding: 53px 24px 35px; }
+  .site-footer__contact { min-height: 480px; margin-right: 0; padding: 53px 24px 35px; }
   .talk-button { width: 145px; height: 145px; border-radius: 36px 0 0; font-size: 23px; }
 }
