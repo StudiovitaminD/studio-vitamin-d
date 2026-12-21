@@ -69,7 +69,6 @@ export function OurStoryPage() {
     <div className="our-story">
       <section className="story-hero" aria-labelledby="story-title">
         <div className="story-hero__copy">
-          <p className="story-eyebrow">our story</p>
           <h1 id="story-title">our story</h1>
           <p className="story-intro">
             From a quiet artist’s studio in 2014, Studio Vitamin D began with a simple idea to create work that truly matters. Over time, this humble start has grown into a global design agency with a clear mission, to <mark>craft experiences that spark joy</mark>, foster emotional connections, and deliver meaningful results for businesses and the world.
@@ -87,8 +86,7 @@ export function OurStoryPage() {
 
       <section className="story-team-section" aria-labelledby="team-title">
         <div className="story-section-heading">
-          <p>our team</p>
-          <h2 id="team-title">the hearts and brains :)</h2>
+          <h2 id="team-title">our team - the hearts and brains :)</h2>
         </div>
 
         <div className="story-subsection">
