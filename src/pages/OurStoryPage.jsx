@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import '../styles/our-story.css'
 
 const imageRoot = 'https://framerusercontent.com/images/'
@@ -50,9 +51,17 @@ const gallery = [
   'qEowdvJAaBChxCAXDKGd7zgUJ0.jpeg?width=900',
 ].map((image) => `${imageRoot}${image}`)
 
-function PersonCard({ person, featured = false }) {
-  return (
-    <article className={`person-card ${featured ? 'person-card--featured' : ''}`}>
+const biographies = {
+  Kedar: 'An artist at heart, a sketchbook in hand, and design always on his mind.',
+  Abhay: 'A thoughtful storyteller who turns everyday observations into clear and memorable communication.',
+  Deepti: 'A systems thinker who brings calm, care, and curiosity to every technical challenge.',
+  Madhura: 'The steady heart of the studio, creating the conditions for people and ideas to flourish.',
+}
+
+function PersonCard({ person, featured = false, onSelect }) {
+  const cardClassName = `person-card ${featured ? 'person-card--featured' : ''} ${onSelect ? 'person-card--interactive' : ''}`
+  const cardContents = (
+    <>
       <div className="person-card__image-wrap">
         <img src={person.image} alt={person.name} className="person-card__image" />
         {featured && (
@@ -75,11 +84,57 @@ function PersonCard({ person, featured = false }) {
           <p>{person.role}</p>
         </div>
       )}
-    </article>
+    </>
+  )
+
+  if (onSelect) {
+    return <button type="button" className={cardClassName} onClick={() => onSelect(person)}>{cardContents}</button>
+  }
+
+  return <article className={cardClassName}>{cardContents}</article>
+}
+
+function ProfileModal({ person, onClose }) {
+  return (
+    <div className="profile-modal" role="presentation" onClick={onClose}>
+      <section className="profile-modal__card" role="dialog" aria-modal="true" aria-label={`${person.name} profile`} onClick={(event) => event.stopPropagation()}>
+        <button className="profile-modal__close" type="button" onClick={onClose} aria-label="Close profile">
+          <span />
+          <span />
+        </button>
+        <div className="profile-modal__image-wrap">
+          <img src={person.image} alt={person.name} className="profile-modal__image" />
+        </div>
+        <div className="profile-modal__details">
+          <div className="profile-modal__shape" aria-hidden="true" />
+          <div className="profile-modal__copy">
+            <p className="profile-modal__role">{person.role}</p>
+            <h2>{person.name}</h2>
+            <p>{biographies[person.name] ?? 'A curious maker, collaborating with the Studio Vitamin-D team to craft thoughtful experiences that make an impact.'}</p>
+          </div>
+        </div>
+      </section>
+    </div>
   )
 }
 
 export function OurStoryPage() {
+  const [selectedPerson, setSelectedPerson] = useState(null)
+
+  useEffect(() => {
+    if (!selectedPerson) return undefined
+
+    const previousBodyOverflow = document.body.style.overflow
+    const previousDocumentOverflow = document.documentElement.style.overflow
+    document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow
+      document.documentElement.style.overflow = previousDocumentOverflow
+    }
+  }, [selectedPerson])
+
   return (
     <div className="our-story">
       <section className="story-hero" aria-labelledby="story-title">
@@ -114,14 +169,14 @@ export function OurStoryPage() {
         <div className="story-subsection">
           <h3>the leaders</h3>
           <div className="leader-grid">
-            {leaders.map((person) => <PersonCard key={person.name} person={person} />)}
+            {leaders.map((person) => <PersonCard key={person.name} person={person} onSelect={setSelectedPerson} />)}
           </div>
         </div>
 
         <div className="story-subsection">
           <h3>the team</h3>
           <div className="team-grid">
-            {team.map((person) => <PersonCard key={person.name} person={person} />)}
+            {team.map((person) => <PersonCard key={person.name} person={person} onSelect={setSelectedPerson} />)}
           </div>
         </div>
       </section>
@@ -151,6 +206,7 @@ export function OurStoryPage() {
           {gallery.map((image, index) => <img key={image} src={image} alt={`Studio Vitamin-D culture moment ${index + 1}`} />)}
         </div>
       </section>
+      {selectedPerson && <ProfileModal person={selectedPerson} onClose={() => setSelectedPerson(null)} />}
     </div>
   )
 }
