@@ -71,9 +71,18 @@
 .story-culture .story-section-heading { max-width: 1080px; margin-bottom: clamp(54px, 7vw, 104px); }
 .story-culture .story-section-heading h2 { font-size: clamp(48px, 5.4vw, 76px); line-height: 1; }
 .culture-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(165px, 15vw, 220px); grid-auto-flow: dense; gap: clamp(8px, 1.1vw, 16px); }
-.culture-grid img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.culture-grid img:nth-child(1), .culture-grid img:nth-child(4) { grid-row: span 2; }
-.culture-grid img:nth-child(3) { grid-column: span 2; }
+.culture-tile { position: relative; min-width: 0; overflow: hidden; opacity: 0; transform: scale(.5); transition: opacity 700ms ease, transform 900ms cubic-bezier(.22, 1, .36, 1); }
+.culture-grid[data-revealed="true"] .culture-tile { opacity: 1; transform: none; }
+.culture-grid[data-revealed="true"] .culture-tile:nth-child(2) { transition-delay: 80ms; }
+.culture-grid[data-revealed="true"] .culture-tile:nth-child(3) { transition-delay: 160ms; }
+.culture-grid[data-revealed="true"] .culture-tile:nth-child(4) { transition-delay: 240ms; }
+.culture-grid[data-revealed="true"] .culture-tile:nth-child(5) { transition-delay: 320ms; }
+.culture-grid[data-revealed="true"] .culture-tile:nth-child(6) { transition-delay: 400ms; }
+.culture-tile__image { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity 800ms ease, transform 1100ms cubic-bezier(.22, 1, .36, 1); }
+.culture-tile__image--active { opacity: 1; transform: none; }
+.culture-tile:hover .culture-tile__image--active { transform: scale(1.035); }
+.culture-tile:nth-child(1), .culture-tile:nth-child(4) { grid-row: span 2; }
+.culture-tile:nth-child(3) { grid-column: span 2; }
 
 @media (max-width: 900px) {
   .story-hero { min-height: 0; }
@@ -99,8 +108,8 @@
   .value-card:first-child { border-top: 0; }
   .value-card h3 { margin-top: 28px; }
   .culture-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 180px; gap: 8px; }
-  .culture-grid img, .culture-grid img:nth-child(1), .culture-grid img:nth-child(4) { grid-row: auto; }
-  .culture-grid img:nth-child(3) { grid-column: span 2; }
+  .culture-tile, .culture-tile:nth-child(1), .culture-tile:nth-child(4) { grid-row: auto; }
+  .culture-tile:nth-child(3) { grid-column: span 2; }
   .profile-modal { padding: 20px; }
   .profile-modal__card { grid-template-columns: 1fr; height: auto; max-height: calc(100dvh - 40px); overflow-y: auto; }
   .profile-modal__image-wrap { min-height: 440px; height: 55dvh; }

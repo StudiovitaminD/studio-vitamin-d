@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import heroAccent from '../../Assets/blue vector.svg'
 import '../styles/our-story.css'
 
@@ -43,14 +43,14 @@ const values = [
   ['05', 'Integrity & Honesty', 'We are steadfast and transparent, guiding our work and relationships with clarity and authenticity.'],
 ]
 
-const gallery = [
-  'r2xWz2hyiFzSbazYNrcwrfuPrsQ.jpeg?width=900',
-  '2Ex9pqiukTucLwRDaxRB2czPGpk.jpeg?width=900',
-  'OD7itoyPjDY1zX3gFLUIraRRA.jpeg?width=900',
-  'gJISYv34KB9XLCBz2EXGZQ2Pyro.jpeg?width=900',
-  'IxGrEQF3MqPGU2hBFIxyf4kJ58.jpeg?width=900',
-  'qEowdvJAaBChxCAXDKGd7zgUJ0.jpeg?width=900',
-].map((image) => `${imageRoot}${image}`)
+const cultureCarousels = [
+  ['r2xWz2hyiFzSbazYNrcwrfuPrsQ.jpeg?width=1200', '2Ex9pqiukTucLwRDaxRB2czPGpk.jpeg?width=1200', 'OD7itoyPjDY1zX3gFLUIraRRA.jpeg?width=1200', 'gJISYv34KB9XLCBz2EXGZQ2Pyro.jpeg?width=1200', 'IxGrEQF3MqPGU2hBFIxyf4kJ58.jpeg?width=1200', 'qEowdvJAaBChxCAXDKGd7zgUJ0.jpeg?width=1200'],
+  ['zTL8ciIIZGXIyyEIFt1OqqGatfs.jpg?width=1600', 'izGxWXRQBadu2clcU8DXZZXdU.jpg?width=1600'],
+  ['tlD9C0HxmzyxSzok3li4A7u7rRw.jpeg?width=1200', 'GFyjG294H27p7B5FKS9BQP5mfgY.jpeg?width=1200', 'bKeI7Aze7kmn6dVQjAUqzdtY92A.jpeg?width=1200'],
+  ['vLn311z9VDAHFeRTVrEOXvXQmok.jpg?width=1200', 'V02RxvLhFPDpRnQx1uXOFDlMk.jpeg?width=1200', 'cc2SGhQiFnikEooXO1ond4T8Y8.jpeg?width=1200', 'YEgBHnN2jCkmsvdZw1VJ3Zxo3Vc.jpeg?width=1200'],
+  ['DoEk4o06LxGjlqsVJ7wbFeBM.jpeg?width=1200', 'cVlehtk67O5Sckcn8OvTSdKAno.jpeg?width=1200', 'dtMW7AaTWpzAHVOtD2nRvmrWzs4.jpeg?width=1200'],
+  ['mHews6U5kEBEoxEv9hDkXmofg.jpg?width=1600', 'D96BTNCR7IBetVhqdpBjqweJvnY.jpg?width=1600', 'vqZWXQvYXKc2ESqfnpDqvcSLoo.jpeg?width=1200', 'W5LJKOiZYlBpb8spQE7zjYksBzU.jpeg?width=1200'],
+].map((slides) => slides.map((image) => `${imageRoot}${image}`))
 
 const biographies = {
   Kedar: 'An artist at heart, a sketchbook in hand, and design always on his mind.',
@@ -117,6 +117,56 @@ function ProfileModal({ person, onClose }) {
           </div>
         </div>
       </section>
+    </div>
+  )
+}
+
+function CultureGallery() {
+  const [activeSlides, setActiveSlides] = useState(() => cultureCarousels.map(() => 0))
+  const [revealed, setRevealed] = useState(false)
+  const galleryRef = useRef(null)
+
+  useEffect(() => {
+    const gallery = galleryRef.current
+    if (!gallery) return undefined
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      setRevealed(true)
+      observer.disconnect()
+    }, { threshold: 0.12 })
+
+    observer.observe(gallery)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!revealed) return undefined
+
+    const interval = window.setInterval(() => {
+      setActiveSlides((currentSlides) => currentSlides.map((activeSlide, index) => (
+        (activeSlide + 1) % cultureCarousels[index].length
+      )))
+    }, 4800)
+
+    return () => window.clearInterval(interval)
+  }, [revealed])
+
+  return (
+    <div className="culture-grid" ref={galleryRef} data-revealed={revealed}>
+      {cultureCarousels.map((slides, cardIndex) => (
+        <div className="culture-tile" key={`culture-tile-${cardIndex}`}>
+          {slides.map((image, imageIndex) => (
+            <img
+              key={image}
+              src={image}
+              alt={imageIndex === activeSlides[cardIndex] ? `Studio Vitamin-D culture moment ${cardIndex + 1}` : ''}
+              aria-hidden={imageIndex !== activeSlides[cardIndex]}
+              className={imageIndex === activeSlides[cardIndex] ? 'culture-tile__image culture-tile__image--active' : 'culture-tile__image'}
+            />
+          ))}
+        </div>
+      ))}
     </div>
   )
 }
@@ -205,9 +255,7 @@ export function OurStoryPage() {
           <p>life at vitamin-d</p>
           <h2 id="culture-title">many ideas. many perspectives. one studio.</h2>
         </div>
-        <div className="culture-grid">
-          {gallery.map((image, index) => <img key={image} src={image} alt={`Studio Vitamin-D culture moment ${index + 1}`} />)}
-        </div>
+        <CultureGallery />
       </section>
       {selectedPerson && <ProfileModal person={selectedPerson} onClose={() => setSelectedPerson(null)} />}
     </div>
