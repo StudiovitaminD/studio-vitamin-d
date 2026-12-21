@@ -24,23 +24,7 @@ button { font: inherit; }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 80px; }
 .brand-mark { display: inline-flex; align-items: center; gap: 10px; width: fit-content; }
 .brand-mark__logo { display: block; width: min(280px, 48vw); height: auto; }
-.brand-mark__symbol {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  overflow: hidden;
-  border-radius: 50%;
-  background: #f2a13b;
-  color: #f8f8f6;
-  font-family: Poppins, "Poppins Placeholder", sans-serif;
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -7px;
-  line-height: 1;
-  padding-right: 5px;
-}
+.brand-mark__icon { display: block; width: 92px; height: 92px; object-fit: contain; }
 .brand-mark__name { font-family: Poppins, "Poppins Placeholder", sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -1.1px; white-space: nowrap; }
 
 .desktop-nav { display: flex; align-items: center; gap: clamp(24px, 2.6vw, 54px); margin-left: auto; }
@@ -61,7 +45,6 @@ button { font: inherit; }
 .footer-nav__column { display: grid; gap: 20px; }
 .footer-nav a { font-size: clamp(18px, 1.7vw, 25px); font-weight: 600; letter-spacing: -0.6px; }
 .footer-meta { display: grid; justify-items: start; gap: 32px; }
-.footer-meta .brand-mark__symbol { width: 92px; height: 92px; font-size: 42px; letter-spacing: -16px; padding-right: 13px; }
 .footer-meta__legal { display: flex; flex-wrap: wrap; gap: 18px 35px; font-size: 15px; font-weight: 500; }
 .footer-meta small { color: #929292; font-size: 15px; }
 
@@ -79,7 +62,6 @@ button { font: inherit; }
 @media (max-width: 700px) {
   .site-header { padding: 17px 24px; }
   .brand-mark__logo { width: min(196px, 57vw); }
-  .brand-mark__symbol { width: 34px; height: 34px; font-size: 16px; }
   .brand-mark__name { font-size: 19px; }
   .desktop-nav { display: none; }
   .mobile-nav { position: absolute; top: 100%; right: 0; left: 0; display: grid; grid-template-rows: 0fr; overflow: hidden; background: #f8f8f6; transition: grid-template-rows 220ms ease; }
@@ -93,7 +75,7 @@ button { font: inherit; }
   .footer-nav__column { gap: 16px; }
   .footer-nav a { font-size: 20px; }
   .footer-meta { gap: 25px; }
-  .footer-meta .brand-mark__symbol { width: 68px; height: 68px; font-size: 31px; letter-spacing: -12px; padding-right: 10px; }
+  .brand-mark__icon { width: 68px; height: 68px; }
   .footer-meta__legal { gap: 12px 22px; font-size: 14px; }
   .footer-meta small { font-size: 13px; }
   .site-footer__contact { min-height: 480px; padding: 53px 24px 35px; }

@@ -1,4 +1,5 @@
 import navbarLogo from '../../Assets/navbar_logo.svg'
+import logoIcon from '../../Assets/logo icon.avif'
 
 export function BrandMark({ compact = false }) {
   if (!compact) {
@@ -15,10 +16,7 @@ export function BrandMark({ compact = false }) {
 
   return (
     <a className="brand-mark" href="/" aria-label="Studio Vitamin-D home">
-      <span className="brand-mark__symbol" aria-hidden="true">
-        <span>v</span>
-        <span>d</span>
-      </span>
+      <img className="brand-mark__icon" src={logoIcon} alt="" />
     </a>
   )
 }
