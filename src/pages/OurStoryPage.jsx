@@ -122,7 +122,10 @@ function ProfileModal({ person, onClose }) {
 }
 
 function CultureGallery() {
-  const [activeSlides, setActiveSlides] = useState(() => cultureCarousels.map(() => 0))
+  const [carouselState, setCarouselState] = useState(() => ({
+    activeSlides: cultureCarousels.map(() => 0),
+    leavingSlides: cultureCarousels.map(() => null),
+  }))
   const [revealed, setRevealed] = useState(false)
   const galleryRef = useRef(null)
 
@@ -146,9 +149,14 @@ function CultureGallery() {
     const intervalIds = []
     const timeoutIds = cultureCarousels.map((slides, index) => window.setTimeout(() => {
       const advanceSlide = () => {
-        setActiveSlides((currentSlides) => currentSlides.map((activeSlide, slideIndex) => (
-          slideIndex === index ? (activeSlide + 1) % slides.length : activeSlide
-        )))
+        setCarouselState(({ activeSlides, leavingSlides }) => {
+          const nextActiveSlides = [...activeSlides]
+          const nextLeavingSlides = [...leavingSlides]
+          nextLeavingSlides[index] = activeSlides[index]
+          nextActiveSlides[index] = (activeSlides[index] + 1) % slides.length
+
+          return { activeSlides: nextActiveSlides, leavingSlides: nextLeavingSlides }
+        })
       }
 
       advanceSlide()
@@ -165,15 +173,21 @@ function CultureGallery() {
     <div className="culture-grid" ref={galleryRef} data-revealed={revealed}>
       {cultureCarousels.map((slides, cardIndex) => (
         <div className="culture-tile" key={`culture-tile-${cardIndex}`}>
-          {slides.map((image, imageIndex) => (
-            <img
-              key={image}
-              src={image}
-              alt={imageIndex === activeSlides[cardIndex] ? `Studio Vitamin-D culture moment ${cardIndex + 1}` : ''}
-              aria-hidden={imageIndex !== activeSlides[cardIndex]}
-              className={imageIndex === activeSlides[cardIndex] ? 'culture-tile__image culture-tile__image--active' : 'culture-tile__image'}
-            />
-          ))}
+          {slides.map((image, imageIndex) => {
+            const isActive = imageIndex === carouselState.activeSlides[cardIndex]
+            const isLeaving = imageIndex === carouselState.leavingSlides[cardIndex] && !isActive
+            const imageClassName = `culture-tile__image${isActive ? ' culture-tile__image--active' : ''}${isLeaving ? ' culture-tile__image--leaving' : ''}`
+
+            return (
+              <img
+                key={image}
+                src={image}
+                alt={isActive ? `Studio Vitamin-D culture moment ${cardIndex + 1}` : ''}
+                aria-hidden={!isActive}
+                className={imageClassName}
+              />
+            )
+          })}
         </div>
       ))}
     </div>
