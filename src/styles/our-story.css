@@ -31,7 +31,7 @@
 .person-card__overlay h3, .person-card__overlay p { margin: 0; }
 .person-card__overlay h3 { font-size: 24px; font-weight: 600; line-height: 30px; }
 .person-card__overlay p { font-size: 18px; line-height: 28px; }
-.person-card__arrow { position: absolute; top: 24px; left: 24px; display: grid; place-items: center; width: 30px; height: 30px; transform: translate(-20%, 20%); transition: transform 900ms cubic-bezier(.22, 1, .36, 1); }
+.person-card__arrow { position: absolute; top: 24px; right: 24px; display: grid; place-items: center; width: 30px; height: 30px; transform: translate(-20%, 20%); transition: transform 900ms cubic-bezier(.22, 1, .36, 1); }
 .person-card--featured:hover .person-card__arrow { transform: translate(0, 0); }
 .person-card__arrow svg { width: 30px; height: 30px; fill: currentColor; transform: rotate(45deg); }
 
