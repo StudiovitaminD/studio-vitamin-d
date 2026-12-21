@@ -11,7 +11,7 @@
 .story-stats div { display: flex; gap: 4px; align-items: baseline; }
 .story-stats dt, .story-stats dd { margin: 0; font-size: clamp(18px, 22px, 25px); font-weight: 600; }
 
-.story-team-section, .story-culture { padding: clamp(80px, 11vw, 160px) clamp(24px, 6.25vw, 100px); }
+.story-team-section, .story-culture { padding: clamp(80px, 11vw, 60px) clamp(24px, 6.25vw, 100px); }
 .story-team-section { background: #ededeb; }
 .story-section-heading { max-width: 900px; margin-bottom: clamp(48px, 8vw, 100px); }
 .story-section-heading h2 { margin: 0; font-size: clamp(40px, 5vw, 48px); font-weight: 600; letter-spacing: 0; line-height: 1; }
@@ -21,10 +21,16 @@
 .leader-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; }
 .team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; }
 .person-card { min-width: 0; }
-.person-card__image-wrap { aspect-ratio: 4 / 5; overflow: hidden; background: #d7d7d4; }
+.person-card__image-wrap { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #d7d7d4; }
 .person-card--featured .person-card__image-wrap { aspect-ratio: 1 / 1.08; }
-.person-card__image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: saturate(.85); transition: transform 500ms cubic-bezier(.2,.8,.2,1); }
-.person-card:hover .person-card__image { transform: scale(1.04); }
+.person-card__image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: saturate(0); transition: filter 400ms ease, transform 500ms cubic-bezier(.2,.8,.2,1); }
+.person-card:hover .person-card__image { filter: saturate(1); transform: scale(1.04); }
+.person-card__overlay { position: absolute; right: 0; bottom: 0; left: 0; display: flex; align-items: end; justify-content: space-between; gap: 16px; padding: 24px; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .7)); }
+.person-card__overlay h3, .person-card__overlay p { margin: 0; }
+.person-card__overlay h3 { font-size: 24px; font-weight: 600; line-height: 30px; }
+.person-card__overlay p { font-size: 18px; line-height: 28px; }
+.person-card__arrow { display: grid; place-items: center; width: 30px; height: 30px; font-size: 30px; line-height: 1; transition: transform 300ms ease; }
+.person-card:hover .person-card__arrow { transform: translate(4px, -4px); }
 .person-card__caption { padding-top: 13px; }
 .person-card__caption h3, .person-card__caption p { margin: 0; }
 .person-card__caption h3 { font-size: clamp(17px, 1.65vw, 23px); font-weight: 600; }

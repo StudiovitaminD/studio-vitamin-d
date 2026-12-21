@@ -55,11 +55,22 @@ function PersonCard({ person, featured = false }) {
     <article className={`person-card ${featured ? 'person-card--featured' : ''}`}>
       <div className="person-card__image-wrap">
         <img src={person.image} alt={person.name} className="person-card__image" />
+        {featured && (
+          <div className="person-card__overlay">
+            <div>
+              <h3>{person.name}</h3>
+              <p>{person.role}</p>
+            </div>
+            <span className="person-card__arrow" aria-hidden="true">↗</span>
+          </div>
+        )}
       </div>
-      <div className="person-card__caption">
-        <h3>{person.name}</h3>
-        <p>{person.role}</p>
-      </div>
+      {!featured && (
+        <div className="person-card__caption">
+          <h3>{person.name}</h3>
+          <p>{person.role}</p>
+        </div>
+      )}
     </article>
   )
 }
