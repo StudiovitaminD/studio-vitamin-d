@@ -21,7 +21,7 @@ button { font: inherit; }
   padding: 22px clamp(24px, 6.25vw, 80px);
 }
 
-.site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 80px; }
 .brand-mark { display: inline-flex; align-items: center; gap: 10px; width: fit-content; }
 .brand-mark__logo { display: block; width: min(280px, 48vw); height: auto; }
 .brand-mark__symbol {
@@ -43,7 +43,7 @@ button { font: inherit; }
 }
 .brand-mark__name { font-family: Georgia, serif; font-size: 24px; font-weight: 700; letter-spacing: -1.1px; white-space: nowrap; }
 
-.desktop-nav { display: flex; align-items: center; gap: clamp(24px, 3.6vw, 54px); margin-left: auto; }
+.desktop-nav { display: flex; align-items: center; gap: clamp(24px, 2.6vw, 54px); margin-left: auto; }
 .desktop-nav a { font-size: 17px; font-weight: 500; transition: color 160ms ease; }
 .desktop-nav a:hover, .footer-nav a:hover, .footer-meta a:hover { color: #f2a13b; }
 
