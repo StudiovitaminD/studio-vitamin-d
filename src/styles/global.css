@@ -23,6 +23,7 @@ button { font: inherit; }
 
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
 .brand-mark { display: inline-flex; align-items: center; gap: 10px; width: fit-content; }
+.brand-mark__logo { display: block; width: min(280px, 48vw); height: auto; }
 .brand-mark__symbol {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -77,6 +78,7 @@ button { font: inherit; }
 
 @media (max-width: 700px) {
   .site-header { padding: 17px 24px; }
+  .brand-mark__logo { width: min(196px, 57vw); }
   .brand-mark__symbol { width: 34px; height: 34px; font-size: 16px; }
   .brand-mark__name { font-size: 19px; }
   .desktop-nav { display: none; }
