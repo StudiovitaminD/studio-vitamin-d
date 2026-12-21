@@ -19,7 +19,6 @@
 .story-subsection > h3 { margin: 0 0 28px; color: rgb(39, 39, 39); font-size: clamp(18px, 32px, 32px); font-weight: 600; }
 .founder-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(22px, 4vw, 64px); max-width: 1080px; }
 .leader-grid, .team-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px 20px; }
-.leader-grid .person-card__image-wrap { aspect-ratio: 8 / 9; }
 .person-card { min-width: 0; }
 .person-card--interactive { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .person-card__image-wrap { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #d7d7d4; transition: border-radius 700ms cubic-bezier(.22, 1, .36, 1); }
