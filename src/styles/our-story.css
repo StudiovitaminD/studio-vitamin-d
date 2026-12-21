@@ -78,7 +78,7 @@
 .culture-grid[data-revealed="true"] .culture-tile:nth-child(4) { transition-delay: 240ms; }
 .culture-grid[data-revealed="true"] .culture-tile:nth-child(5) { transition-delay: 320ms; }
 .culture-grid[data-revealed="true"] .culture-tile:nth-child(6) { transition-delay: 400ms; }
-.culture-tile__image { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity 800ms ease, transform 1100ms cubic-bezier(.22, 1, .36, 1); }
+.culture-tile__image { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: translateX(8%); transition: opacity 800ms ease, transform 800ms cubic-bezier(.22, 1, .36, 1); }
 .culture-tile__image--active { opacity: 1; transform: none; }
 .culture-tile:hover .culture-tile__image--active { transform: scale(1.035); }
 .culture-tile:nth-child(1), .culture-tile:nth-child(4) { grid-row: span 2; }
