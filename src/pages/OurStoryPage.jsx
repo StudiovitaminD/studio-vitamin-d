@@ -190,6 +190,12 @@ function CultureGallery() {
           })}
         </div>
       ))}
+      <dl className="culture-stat-card" aria-label="Studio Vitamin-D at a glance">
+        <div><dt>10+</dt><dd>Years</dd></div>
+        <div><dt>35+</dt><dd>Designers</dd></div>
+        <div><dt>200+</dt><dd>Projects</dd></div>
+        <div><dt>10+</dt><dd>Domain</dd></div>
+      </dl>
     </div>
   )
 }
