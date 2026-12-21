@@ -1,7 +1,7 @@
 :root {
   color: #30302f;
   background: #f8f8f6;
-  font-family: Poppins, "Poppins Placeholder", sans-serif;
+  font-family: "Poppins Placeholder", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -25,7 +25,7 @@ button { font: inherit; }
 .brand-mark { display: inline-flex; align-items: center; gap: 10px; width: fit-content; }
 .brand-mark__logo { display: block; width: min(280px, 48vw); height: auto; }
 .brand-mark__icon { display: block; width: 92px; height: 92px; object-fit: contain; }
-.brand-mark__name { font-family: Poppins, "Poppins Placeholder", sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -1.1px; white-space: nowrap; }
+.brand-mark__name { font-family: "Poppins Placeholder", sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -1.1px; white-space: nowrap; }
 
 .desktop-nav { display: flex; align-items: center; gap: clamp(24px, 2.6vw, 54px); margin-left: auto; }
 .desktop-nav a { font-size: 17px; font-weight: 500; transition: color 160ms ease; }
