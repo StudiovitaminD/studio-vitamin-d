@@ -1,4 +1,5 @@
 import { BrandMark } from './BrandMark.jsx'
+import footerAccent from '../../Assets/Vector.svg'
 
 const navigation = [
   [
@@ -58,6 +59,7 @@ export function Footer() {
             </svg>
           </a>
         </div>
+        <img className="footer-accent" src={footerAccent} alt="" />
       </section>
     </footer>
   )
