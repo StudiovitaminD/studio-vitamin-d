@@ -279,11 +279,7 @@ export function OurStoryPage() {
         </div>
       </section>
 
-      <section className="story-culture" aria-labelledby="culture-title">
-        <div className="story-section-heading">
-          <p>life at vitamin-d</p>
-          <h2 id="culture-title">many ideas. many perspectives. one studio.</h2>
-        </div>
+      <section className="story-culture" aria-label="Life at Vitamin-D">
         <CultureGallery />
       </section>
       {selectedPerson && <ProfileModal person={selectedPerson} onClose={() => setSelectedPerson(null)} />}
