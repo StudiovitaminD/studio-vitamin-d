@@ -60,7 +60,7 @@
 .story-values { padding: clamp(80px, 11vw, 160px) clamp(24px, 6.25vw, 100px); background: #f8f8f6; color: rgb(39, 39, 39); }
 .story-values > h2 { margin: 0; font-size: 48px; font-weight: 600; letter-spacing: -.5px; line-height: 60px; }
 .values-sticky-track { height: 500dvh; margin-top: clamp(46px, 6vw, 88px); }
-.values-carousel { position: sticky; top: 0; display: grid; grid-template-columns: 8px minmax(0, 1fr); gap: clamp(42px, 7vw, 116px); height: 100dvh; min-height: min(610px, 47vw); overflow: hidden; }
+.values-carousel { position: sticky; top: 0; display: grid; grid-template-columns: 8px minmax(0, 1fr); gap: clamp(42px, 7vw, 116px); height: 10dvh; min-height: min(410px, 47vw); overflow: hidden; }
 .values-carousel__rail { position: relative; z-index: 2; align-self: center; display: flex; flex-direction: column; justify-content: center; width: 8px; height: 142px; gap: 4px; }
 .values-carousel__rail button { flex: 1 1 0; width: 100%; min-height: 0; padding: 0; border: 0; background: #d9d9d9; cursor: pointer; transition: flex-grow 400ms cubic-bezier(.22, 1, .36, 1), background-color 300ms ease; }
 .values-carousel__rail button.is-active { flex-grow: 2.3; background: #343434; }
