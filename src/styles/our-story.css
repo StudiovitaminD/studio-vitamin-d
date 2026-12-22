@@ -58,7 +58,7 @@
 .person-card__caption p { margin-top: 3px; color: #777774; font-size: clamp(13px, 1.3vw, 16px); line-height: 1.35; }
 
 .story-values { padding: clamp(80px, 11vw, 160px) clamp(24px, 6.25vw, 100px); background: #f8f8f6; color: rgb(39, 39, 39); }
-.story-values > h2 { margin: 0; font-size: 48px; font-weight: 600; letter-spacing: -.5px; line-height: 60px; }
+.story-values > h2 { position: sticky; top: 40px; z-index: 3; margin: 0; font-size: 48px; font-weight: 600; letter-spacing: -.5px; line-height: 60px; }
 .values-sticky-track { height: 500dvh; margin-top: clamp(46px, 6vw, 88px); }
 .values-carousel { position: sticky; top: 150px; display: grid; grid-template-columns: 8px minmax(0, 1fr); gap: clamp(42px, 7vw, 116px); height: 10dvh; min-height: min(410px, 47vw); overflow: hidden; }
 .values-carousel__rail { position: relative; z-index: 2; align-self: center; display: flex; flex-direction: column; justify-content: center; width: 8px; height: 142px; gap: 4px; }

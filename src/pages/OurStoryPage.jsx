@@ -216,7 +216,7 @@ function ValuesCarousel() {
       })
       transitionTimeout.current = window.setTimeout(() => {
         setCarousel({ current: nextIndex, leaving: null, entering: null, moving: false })
-      }, 820)
+      }, 1000)
 
       return { current: previous.current, leaving: previous.current, entering: nextIndex, moving: false }
     })
