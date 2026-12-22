@@ -73,7 +73,7 @@
 .values-carousel__slide--leaving.is-moving { transform: translateY(-100%); }
 .values-carousel__slide--entering { transform: translateY(100%); }
 .values-carousel__slide--entering.is-moving { transform: translateY(0); }
-.values-carousel__poster { width: min(100%, 500px); aspect-ratio: 1; justify-self: center; }
+.values-carousel__poster { width: min(100%, 353px); aspect-ratio: 353 / 400.16; justify-self: center; }
 .values-carousel__poster img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .values-carousel__copy { max-width: 760px; }
 .values-carousel__copy h3 { margin: 0 0 26px; font-size: 24px; font-weight: 600; line-height: 30px; }
