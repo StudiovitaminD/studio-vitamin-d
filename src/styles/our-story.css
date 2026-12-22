@@ -76,8 +76,8 @@
 .values-carousel__poster { width: min(100%, 500px); aspect-ratio: 1; justify-self: center; }
 .values-carousel__poster img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .values-carousel__copy { max-width: 760px; }
-.values-carousel__copy h3 { margin: 0 0 26px; font-size: clamp(26px, 3vw, 48px); font-weight: 600; line-height: 1.15; }
-.values-carousel__copy p { margin: 0; font-size: clamp(22px, 2.7vw, 42px); font-weight: 400; letter-spacing: 0; line-height: 1.75; }
+.values-carousel__copy h3 { margin: 0 0 26px; font-size: 24px; font-weight: 600; line-height: 30px; }
+.values-carousel__copy p { margin: 0; font-size: 24px; font-weight: 400; letter-spacing: 0; line-height: 36px; }
 
 .story-culture { background: #f8f8f6; }
 .story-culture .story-section-heading { max-width: 1080px; margin-bottom: clamp(54px, 7vw, 104px); }
@@ -134,7 +134,7 @@
   .values-carousel__slide { grid-template-columns: 1fr; align-content: center; gap: 32px; }
   .values-carousel__poster { width: min(100%, 320px); }
   .values-carousel__copy h3 { margin-bottom: 14px; }
-  .values-carousel__copy p { font-size: 19px; line-height: 1.55; }
+  .values-carousel__copy p { font-size: 24px; line-height: 36px; }
   .culture-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 180px; gap: 8px; }
   .culture-tile, .culture-tile:nth-child(1) { grid-row: auto; }
   .culture-tile:nth-child(1), .culture-stat-card { grid-column: span 2; }
