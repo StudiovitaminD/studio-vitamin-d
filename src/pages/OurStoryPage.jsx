@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import heroAccent from '../../Assets/Mask group.svg'
 import '../styles/our-story.css'
 
@@ -203,68 +203,89 @@ function CultureGallery() {
 function ValuesCarousel() {
   const [carousel, setCarousel] = useState({ current: 0, leaving: null, entering: null, moving: false })
   const transitionTimeout = useRef(null)
+  const trackRef = useRef(null)
 
   useEffect(() => () => window.clearTimeout(transitionTimeout.current), [])
 
-  const showValue = (nextIndex) => {
-    if (carousel.leaving !== null || nextIndex === carousel.current) return
+  const showValue = useCallback((nextIndex) => {
+    setCarousel((previous) => {
+      if (previous.leaving !== null || nextIndex === previous.current) return previous
 
-    setCarousel({ current: carousel.current, leaving: carousel.current, entering: nextIndex, moving: false })
-    window.requestAnimationFrame(() => {
-      setCarousel((previous) => ({ ...previous, moving: true }))
+      window.requestAnimationFrame(() => {
+        setCarousel((current) => ({ ...current, moving: true }))
+      })
+      transitionTimeout.current = window.setTimeout(() => {
+        setCarousel({ current: nextIndex, leaving: null, entering: null, moving: false })
+      }, 820)
+
+      return { current: previous.current, leaving: previous.current, entering: nextIndex, moving: false }
     })
-    transitionTimeout.current = window.setTimeout(() => {
-      setCarousel({ current: nextIndex, leaving: null, entering: null, moving: false })
-    }, 820)
-  }
+  }, [])
 
-  const handleWheel = (event) => {
-    if (Math.abs(event.deltaY) < 12 || carousel.leaving !== null) return
-    event.preventDefault()
-    const step = event.deltaY < 0 ? -1 : 1
-    showValue((carousel.current + step + values.length) % values.length)
-  }
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return undefined
+
+    const updateFromScroll = () => {
+      const bounds = track.getBoundingClientRect()
+      const travel = track.offsetHeight - window.innerHeight
+      if (travel <= 0) return
+
+      const progress = Math.min(1, Math.max(0, -bounds.top / travel))
+      showValue(Math.min(values.length - 1, Math.floor(progress * values.length)))
+    }
+
+    updateFromScroll()
+    window.addEventListener('scroll', updateFromScroll, { passive: true })
+    window.addEventListener('resize', updateFromScroll)
+    return () => {
+      window.removeEventListener('scroll', updateFromScroll)
+      window.removeEventListener('resize', updateFromScroll)
+    }
+  }, [showValue])
 
   const visibleIndexes = carousel.leaving === null ? [carousel.current] : [carousel.leaving, carousel.entering]
 
   return (
-    <div className="values-carousel" onWheel={handleWheel}>
-      <div className="values-carousel__rail" role="tablist" aria-label="Studio values">
-        {values.map((item, index) => (
-          <button
-            key={item.title}
-            className={index === carousel.current ? 'is-active' : ''}
-            type="button"
-            role="tab"
-            aria-selected={index === carousel.current}
-            aria-controls="value-slide"
-            onClick={() => showValue(index)}
-          >
-            <span className="sr-only">Show {item.title}</span>
-          </button>
-        ))}
-      </div>
-      <div className="values-carousel__viewport" id="value-slide" role="tabpanel">
-        {visibleIndexes.map((index) => {
-          const value = values[index]
-          const phase = carousel.leaving === null
-            ? 'values-carousel__slide--current'
-            : index === carousel.leaving
-              ? `values-carousel__slide--leaving${carousel.moving ? ' is-moving' : ''}`
-              : `values-carousel__slide--entering${carousel.moving ? ' is-moving' : ''}`
+    <div className="values-sticky-track" ref={trackRef}>
+      <div className="values-carousel">
+        <div className="values-carousel__rail" role="tablist" aria-label="Studio values">
+          {values.map((item, index) => (
+            <button
+              key={item.title}
+              className={index === carousel.current ? 'is-active' : ''}
+              type="button"
+              role="tab"
+              aria-selected={index === carousel.current}
+              aria-controls="value-slide"
+              onClick={() => showValue(index)}
+            >
+              <span className="sr-only">Show {item.title}</span>
+            </button>
+          ))}
+        </div>
+        <div className="values-carousel__viewport" id="value-slide" role="tabpanel">
+          {visibleIndexes.map((index) => {
+            const value = values[index]
+            const phase = carousel.leaving === null
+              ? 'values-carousel__slide--current'
+              : index === carousel.leaving
+                ? `values-carousel__slide--leaving${carousel.moving ? ' is-moving' : ''}`
+                : `values-carousel__slide--entering${carousel.moving ? ' is-moving' : ''}`
 
-          return (
-            <article className={`values-carousel__slide ${phase}`} key={`${value.title}-${phase}`}>
-              <div className="values-carousel__poster">
-                <img src={value.image} alt="" />
-              </div>
-              <div className="values-carousel__copy">
-                <h3>{value.title}</h3>
-                <p>{value.description}</p>
-              </div>
-            </article>
-          )
-        })}
+            return (
+              <article className={`values-carousel__slide ${phase}`} key={`${value.title}-${phase}`}>
+                <div className="values-carousel__poster">
+                  <img src={value.image} alt="" />
+                </div>
+                <div className="values-carousel__copy">
+                  <h3>{value.title}</h3>
+                  <p>{value.description}</p>
+                </div>
+              </article>
+            )
+          })}
+        </div>
       </div>
     </div>
   )
