@@ -216,7 +216,7 @@ function ValuesCarousel() {
       })
       transitionTimeout.current = window.setTimeout(() => {
         setCarousel({ current: nextIndex, leaving: null, entering: null, moving: false })
-      }, 1000)
+      }, 820)
 
       return { current: previous.current, leaving: previous.current, entering: nextIndex, moving: false }
     })
@@ -245,6 +245,7 @@ function ValuesCarousel() {
   }, [showValue])
 
   const visibleIndexes = carousel.leaving === null ? [carousel.current] : [carousel.leaving, carousel.entering]
+  const indicatedValue = carousel.entering ?? carousel.current
 
   return (
     <div className="values-sticky-track" ref={trackRef}>
@@ -253,10 +254,10 @@ function ValuesCarousel() {
           {values.map((item, index) => (
             <button
               key={item.title}
-              className={index === carousel.current ? 'is-active' : ''}
+              className={index === indicatedValue ? 'is-active' : ''}
               type="button"
               role="tab"
-              aria-selected={index === carousel.current}
+              aria-selected={index === indicatedValue}
               aria-controls="value-slide"
               onClick={() => showValue(index)}
             >
