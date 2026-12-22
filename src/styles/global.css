@@ -82,3 +82,24 @@ button { font: inherit; }
   .site-footer__contact h2 { font-size: 34px; }
   .talk-button { width: 145px; height: 145px; border-radius: 36px 0 0; font-size: 23px; }
 }
+
+/* The supplied responsive menu used implicit grid rows, so its links remained
+   visible over the page while closed. Preserve the shared header and hide
+   the actual navigation until its existing menu state is open. */
+.mobile-nav:not(.mobile-nav--open) {
+  display: none;
+}
+@media (min-width: 701px) {
+  .mobile-nav--open {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    display: grid;
+    width: min(380px, 100vw);
+    gap: 14px;
+    padding: 24px clamp(24px, 5.6vw, 72px);
+    border-bottom: 1px solid #dededb;
+    background: #f8f8f6;
+  }
+  .mobile-nav--open a { font-size: 21px; font-weight: 600; }
+}

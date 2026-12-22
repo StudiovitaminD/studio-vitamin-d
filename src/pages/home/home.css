@@ -1,0 +1,243 @@
+/* Homepage-only integration. SiteLayout / PageContainer styles stay unchanged.
+   Published edge-to-edge panels use the shared container's existing gutter. */
+.home-page {
+  --home-page-gutter: clamp(24px, 6.25vw, 100px);
+  /* One equal scroll interval per card, plus the sticky viewport.
+     Small-viewport units keep the pacing stable under mobile browser chrome. */
+  --home-stage-scroll: 140svh;
+  --home-four-stage-height: calc(100svh + 4 * var(--home-stage-scroll));
+  --home-three-stage-height: calc(100svh + 3 * var(--home-stage-scroll));
+  width: calc(100% + 2 * var(--home-page-gutter));
+  margin-inline: calc(-1 * var(--home-page-gutter));
+  color: #343434;
+  background: #fff;
+  --home-font-family: Poppins, "Home Poppins Placeholder", sans-serif;
+  font-family: var(--home-font-family);
+  overflow-x: clip;
+}
+.home-page .framer-awXuX.framer-72rtr7.home-page__canvas {
+  width: 100%;
+  min-width: 0;
+  background: #fff;
+}
+.home-page button:focus-visible,
+.home-page a:focus-visible,
+.home-page [role="link"]:focus-visible {
+  outline: 2px solid #ff9326;
+  outline-offset: 4px;
+}
+/* GSAP handles hero entrances, scroll-stage movement and ticker motion. */
+.home-page .vd-marquee {will-change:transform}
+.home-page [data-vd-carousel]:not([data-vd-slider]) li > * {visibility:visible!important}
+.home-page [data-vd-href] {cursor:pointer}
+
+/* SiteLayout's existing header is already in normal page flow, unlike the
+   captured Framer sticky header. Avoid adding its empty space a second time. */
+.home-page .framer-awXuX .framer-1hlasad {padding-top:48px}
+.home-page .framer-awXuX .framer-3zkvh6 {padding-top:28px}
+.home-page .framer-awXuX .framer-18fl5sq {padding-top:48px;height:auto;min-height:600px}
+
+/* ScrollTrigger reads progress across these sticky scene sections.
+   Increase these heights to give each stage more scroll distance. */
+.home-page .framer-awXuX .framer-16hv444,
+.home-page .framer-awXuX .framer-1ktfygr,
+.home-page .framer-awXuX .framer-l59umx,
+.home-page .framer-awXuX .framer-qmknrx {height:var(--home-four-stage-height);gap:0}
+.home-page .framer-awXuX .framer-1rfvc4b {height:var(--home-three-stage-height);gap:0}
+.home-page .framer-awXuX .framer-3n5d63-container {top:0}
+/* GSAP Flip handles the positional changes when a card variant changes.
+   Prevent CSS transitions from competing with the GSAP transform tween. */
+.home-page .framer-lxW9h :is(.framer-ttthy,.framer-f9cnbg,.framer-1t052u5,.framer-8r8t8g),
+.home-page .framer-0YTyi .framer-x5o6a3 > div,
+.home-page .framer-AQGU7 .framer-194vl7d > div,
+.home-page .framer-2nbPn .framer-12rarkt > div {transition:none}
+/* Testimonials are auto-advancing; they don't need the Framer spacer stages. */
+.home-page .framer-awXuX :is(.framer-1jlydvd,.framer-6mu2jp,.framer-1rrv99j) {height:auto;min-height:0;gap:0;padding-top:0}
+.home-page .framer-awXuX :is(.framer-xscjc0-container,.framer-w85p3s-container,.framer-wz4qib-container) {position:relative;top:auto;width:100%;flex:none}
+/* Compact Why-us: GSAP ScrollTrigger drives the three original statements
+   through a stable, full-viewport sticky panel (same pace as desktop). */
+.home-page .framer-awXuX .framer-mqdfwv {
+  height:var(--home-three-stage-height);
+  padding-block:0;
+  gap:0;
+}
+.home-page .framer-awXuX .framer-1hq0tu {
+  position:sticky;
+  top:0;
+  height:100svh;
+  min-height:0;
+  flex-direction:column;
+  justify-content:center;
+  align-items:stretch;
+  gap:clamp(24px,5vh,48px);
+  padding-block:24px;
+}
+.home-page .framer-awXuX .framer-agf9p5 {
+  pointer-events:none;
+  z-index:0;
+}
+.home-page .framer-awXuX .framer-tj9wrv-container {z-index:1;min-width:0}
+.home-page .framer-awXuX :is(.framer-1p3yizl,.framer-1prckqp,.framer-13k86wr,.framer-o45025,.framer-14mly46) {display:none}
+@media (max-width:700px) {
+  .home-page {--home-page-gutter:24px}
+}
+@media(max-width:809.98px){
+  .home-page {--home-stage-scroll:150svh}
+  .home-page .framer-AQGU7 .framer-194vl7d {min-width:0;width:100%;height:min(800px,100svh)}
+  .home-page .framer-awXuX .framer-1ktfygr {overflow:clip}
+  .home-page .framer-awXuX .framer-3zkvh6 {cursor:default}
+  .home-page .framer-awXuX .framer-1t92hfr {top:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .home-page .framer-lxW9h *,
+  .home-page .framer-0YTyi *,
+  .home-page .framer-AQGU7 *,
+  .home-page .framer-2nbPn * {transition:none!important}
+}
+
+/* Why-us stages: the SSR initial variant hid two of three statements inline.
+   Native switching now shows the selected statement in the same content slot. */
+.home-page .framer-6dKwX .framer-swo8i5 {
+  justify-content:center !important;
+}
+.home-page .framer-jguTI.framer-13ivcbq {
+  height:auto;
+  overflow:visible;
+}
+.home-page .framer-jguTI .framer-163bgc8 {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:start;
+  height:auto;
+  min-width:0;
+  justify-content:start!important;
+}
+.home-page .framer-jguTI :is(.framer-yhg0l,.framer-ona6sl,.framer-znt9dz) {
+  grid-area:1/1;
+  height:auto;
+  min-width:0;
+}
+.home-page .framer-jguTI [aria-hidden="true"] {visibility:hidden;pointer-events:none}
+@media(max-width:809.98px) {
+  .home-page .framer-awXuX .framer-mqdfwv {padding-inline:clamp(24px,8vw,32px)}
+  .home-page .framer-jguTI :is(.framer-ekcbkm,.framer-lqmkbk,.framer-6lav3e) p {
+    --framer-font-size:clamp(22px,6.5vw,30px)!important;
+    --framer-line-height:1.48!important;
+  }
+  .home-page .framer-awXuX .framer-vz2x7t p {
+    --framer-font-size:clamp(36px,11vw,48px)!important;
+    --framer-line-height:1.2!important;
+  }
+}
+
+/* Short landscape screens still need room for the heading and quote. */
+@media(max-width:1279.98px) and (max-height:520px) {
+  .home-page .framer-awXuX .framer-1hq0tu {gap:16px;padding-block:12px}
+  .home-page .framer-awXuX .framer-1wrxp72 {flex-direction:row;align-items:center}
+  .home-page .framer-jguTI :is(.framer-ekcbkm,.framer-lqmkbk,.framer-6lav3e) p {
+    --framer-font-size:clamp(20px,4.3vw,28px)!important;
+    --framer-line-height:1.35!important;
+  }
+}
+
+/* Mobile testimonials: use the natural height of the longest quote, so
+   no quote or customer attribution is cut off and autoplay cannot jump
+   the page. Stack only the deduplicated slides in the same grid cell. */
+.home-page .framer-5sdEY.framer-v-dz4bc7.framer-1bt4jrn {
+  height:auto;
+  min-height:0;
+  padding:clamp(24px,5vw,40px) clamp(24px,6vw,40px) 48px;
+}
+.home-page .framer-5sdEY.framer-v-dz4bc7 .framer-a8amhe {gap:28px}
+.home-page .framer-5sdEY.framer-v-dz4bc7 .framer-xvehi6 {gap:12px}
+.home-page .framer-5sdEY.framer-v-dz4bc7 .framer-hy7ar2 {min-width:0}
+.home-page .framer-5sdEY.framer-v-dz4bc7 .framer-hy7ar2 p {
+  --framer-font-size:clamp(30px,10vw,42px)!important;
+  --framer-line-height:1.25!important;
+}
+.home-page .framer-5sdEY.framer-v-dz4bc7 .framer-1rpiq6b {
+  width:clamp(44px,16vw,72px);
+  height:clamp(44px,16vw,72px);
+}
+.home-page .framer-5sdEY.framer-v-dz4bc7 .framer-11y0g0 {
+  width:87%;
+  height:100%;
+}
+.home-page .framer-5sdEY.framer-v-dz4bc7 .framer-1fc6j8p {gap:16px}
+.home-page .framer-5sdEY.framer-v-dz4bc7 .framer-vd9ssx-container {
+  width:100%;
+  height:auto;
+  min-width:0;
+}
+.home-page .framer-5sdEY.framer-v-dz4bc7 [data-vd-slider] {
+  position:relative;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  height:auto!important;
+  max-height:none!important;
+  padding:0!important;
+  gap:0;
+}
+.home-page .framer-5sdEY.framer-v-dz4bc7 [data-vd-slider] > div:first-child {
+  position:relative!important;
+  inset:auto!important;
+  height:auto!important;
+  padding:0!important;
+}
+.home-page .framer-5sdEY.framer-v-dz4bc7 [data-vd-slider] ul {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr);
+  place-items:start stretch!important;
+  height:auto!important;
+  max-height:none!important;
+  gap:0!important;
+  touch-action:pan-y;
+}
+.home-page .framer-5sdEY.framer-v-dz4bc7 [data-vd-testimonial-item] {
+  display:contents!important;
+}
+.home-page .framer-5sdEY.framer-v-dz4bc7 [data-vd-testimonial-item] > * {
+  grid-area:1/1;
+  height:auto!important;
+  min-width:0;
+  max-width:100%;
+}
+.home-page .framer-5sdEY.framer-v-dz4bc7 [data-vd-testimonial-item][aria-hidden="true"] > * {
+  visibility:hidden!important;
+  pointer-events:none;
+}
+.home-page .framer-5sdEY.framer-v-dz4bc7 [data-vd-testimonial-item][aria-hidden="false"] > * {
+  visibility:visible!important;
+}
+.home-page .framer-5sdEY.framer-v-dz4bc7 [data-vd-testimonial-item] p {
+  overflow-wrap:anywhere;
+}
+.home-page .framer-5sdEY.framer-v-dz4bc7 .testimonial-card__lead {
+  --framer-font-size:clamp(20px,5.6vw,24px)!important;
+  --framer-line-height:1.42!important;
+}
+.home-page .framer-5sdEY.framer-v-dz4bc7 .testimonial-card__detail {
+  --framer-font-size:clamp(16px,4.5vw,18px)!important;
+  --framer-line-height:1.5!important;
+}
+.home-page .home-video-dialog {
+  border:0;
+  padding:0;
+  width:min(960px, calc(100vw - 32px));
+  max-height:90dvh;
+  background:#343434;
+  color:#fff;
+  overflow:visible;
+}
+.home-page .home-video-dialog::backdrop {background:#000b}
+.home-page .home-video-dialog video {display:block;max-height:80dvh;width:100%}
+.home-page .home-video-dialog__close {
+  position:absolute;
+  right:0;
+  top:-40px;
+  border:0;
+  background:transparent;
+  color:#fff;
+  font:32px/1 Poppins,sans-serif;
+  cursor:pointer;
+}

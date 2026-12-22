@@ -1,0 +1,199 @@
+/* Shared media and carousel styles. GSAP only animates transforms/opacity. */
+.home-page .carousel-frame {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  place-items: center;
+  margin: 0;
+  padding: var(--carousel-padding, 0px);
+  position: relative;
+  user-select: none;
+}
+.home-page .carousel-frame__viewport {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: inherit;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 1200px;
+}
+.home-page .carousel-frame__track {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  gap: var(--carousel-gap, 0px);
+  user-select: none;
+}
+.home-page [data-vd-slider] .carousel-frame__track {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.home-page .carousel-frame__item { display: contents; }
+.home-page .photo-carousel__slide,
+.home-page .testimonial-card {
+  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+/* Quotes share the same layout; only the data changes. */
+.home-page .testimonial-card {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  position: relative;
+}
+.home-page .testimonial-card__body {
+  display: flex;
+  flex: none;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 24px;
+  min-width: 0;
+}
+.home-page .testimonial-card__quote {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+.home-page .testimonial-card__copy,
+.home-page .testimonial-card__name {
+  position: relative;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  width: 100%;
+}
+.home-page .testimonial-card__author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  text-decoration: none;
+}
+.home-page .testimonial-card__avatar {
+  position: relative;
+  flex: none;
+  width: 65px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.home-page .testimonial-card__name { flex: 1; width: 1px; min-width: 0; }
+.home-page .testimonial-card__lead,
+.home-page .testimonial-card__detail {
+  --framer-font-family: Poppins, "Home Poppins Placeholder", sans-serif;
+  --framer-text-color: #343434;
+  --framer-letter-spacing: 0px;
+}
+.home-page .testimonial-card__lead {
+  --framer-font-size: 24px;
+  --framer-font-weight: 600;
+  --framer-line-height: 32px;
+}
+.home-page .testimonial-card__detail {
+  --framer-font-size: 18px;
+  --framer-font-weight: 400;
+  --framer-line-height: 28px;
+}
+.home-page .carousel-frame__item[aria-hidden="true"] .testimonial-card { visibility: hidden; }
+.home-page .clients-heading,
+.home-page .awards-heading__text {
+  --framer-font-family: Poppins, "Home Poppins Placeholder", sans-serif;
+  --framer-font-size: 64px;
+  --framer-font-weight: 600;
+  --framer-letter-spacing: -0.5px;
+  --framer-line-height: 80px;
+  --framer-text-alignment: left;
+  --framer-text-color: #959595;
+}
+
+.home-page .client-logo-ticker {
+  display: flex;
+  position: relative;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  justify-content: flex-start;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  max-width: 100%;
+}
+.home-page .client-logo-ticker > li {
+  flex: none;
+  position: relative;
+  width: fit-content;
+  height: fit-content;
+}
+
+/* Awards share one responsive ticker instead of three generated variants. */
+.home-page .awards-heading { transform: rotate(-90deg); }
+.home-page .award-ticker {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 80px;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+  touch-action: pan-y;
+  cursor: grab;
+}
+.home-page .award-ticker__track,
+.home-page .award-ticker__list {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+}
+.home-page .award-ticker__track { width: max-content; height: 100%; }
+.home-page .award-ticker__list { flex: none; list-style: none; padding: 0; margin: 0; }
+.home-page .award-ticker__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  gap: 18px;
+  color: #111318;
+  font: 400 18px/1.5 Poppins, "Home Poppins Placeholder", sans-serif;
+  white-space: nowrap;
+}
+.home-page .award-ticker__item img {
+  display: block;
+  height: 80px;
+  width: auto;
+  object-fit: contain;
+}
+@media (max-width: 1279.98px) {
+  .home-page .awards-heading { transform: none; }
+}
+@media (max-width: 809.98px) {
+  .home-page .awards-heading__text { --framer-font-size: 42px; }
+  .home-page .award-ticker { mask-image: none; }
+  .home-page .award-ticker__track,
+  .home-page .award-ticker__list { align-items: flex-start; }
+  .home-page .award-ticker__item { font-size: 12px; }
+}
+
+/* Let every photo fill its own responsive tile, overriding its legacy
+   intrinsic-size selector without relying on per-slide inline styles. */
+.home-page .framer-FcWmq .photo-carousel__slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
