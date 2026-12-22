@@ -1,10 +1,21 @@
+import { lazy, Suspense } from 'react'
 import { SiteLayout } from './components/SiteLayout.jsx'
-import { HomePage } from './pages/home/HomePage.jsx'
+import './pages/home/home-fonts.css'
+
+const pages = {
+  '/': lazy(() => import('./pages/home/HomePage.jsx').then(module => ({ default: module.HomePage }))),
+  '/services': lazy(() => import('./pages/services/ServicesPage.jsx').then(module => ({ default: module.ServicesPage }))),
+}
 
 function App() {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/'
+  const Page = pages[path] ?? pages['/']
+
   return (
     <SiteLayout>
-      <HomePage />
+      <Suspense fallback={null}>
+        <Page />
+      </Suspense>
     </SiteLayout>
   )
 }
