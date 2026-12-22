@@ -18,11 +18,12 @@
 .story-subsection > h3 { margin: 0 0 28px; color: rgb(39, 39, 39); font-size: clamp(18px, 32px, 32px); font-weight: 600; }
 .founder-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(22px, 4vw, 64px); max-width: 1080px; }
 .leader-grid, .team-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px 20px; }
-.person-card { min-width: 0; }
+.person-card { display: block; min-width: 0; }
 .person-card--interactive { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .person-card__image-wrap { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #d7d7d4; transition: border-radius 700ms cubic-bezier(.22, 1, .36, 1); }
 .person-card--featured .person-card__image-wrap { aspect-ratio: 1 / 1.264; }
 .person-card--featured .person-card__image { object-position: center 20%; }
+.person-card--amar .person-card__image { object-position: center 20%; }
 .person-card__image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: saturate(0); transition: filter 700ms cubic-bezier(.22, 1, .36, 1); }
 .person-card:hover .person-card__image { filter: saturate(1); }
 .person-card--featured:hover .person-card__image-wrap { border-radius: 80px 0 0; }
@@ -38,17 +39,19 @@
 .person-card--featured:hover .person-card__arrow { transform: translate(0, 0); }
 .person-card__arrow svg { width: 30px; height: 30px; fill: currentColor; transform: rotate(45deg); }
 
-.profile-modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 48px; background: rgba(20, 20, 20, .86); animation: profile-overlay-in 280ms ease-out; }
-.profile-modal__card { position: relative; display: grid; grid-template-columns: minmax(0, 1.51fr) minmax(306px, 1fr); grid-template-rows: minmax(0, 1fr); width: min(1029px, 100%); height: min(calc(100dvh - 96px), 774px); overflow: hidden; background: rgb(255, 147, 38); animation: profile-card-pop 460ms cubic-bezier(.22, 1, .36, 1); }
-.profile-modal__image-wrap { min-height: 0; overflow: hidden; border-radius: 48px 0 0; }
-.profile-modal__image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-.profile-modal__details { position: relative; display: flex; align-items: end; align-self: stretch; box-sizing: border-box; min-height: 0; padding: 36px; overflow: hidden; border-radius: 0 0 48px 0; color: #fff; }
+.profile-modal { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 48px; background: rgba(20, 20, 20, .86); animation: profile-overlay-in 280ms ease-out; }
+.profile-modal__card { position: relative; width: 693px; max-width: 100%; height: 484px; max-height: calc(100dvh - 96px); overflow: visible; background: transparent; animation: profile-card-pop 460ms cubic-bezier(.22, 1, .36, 1); }
+.profile-modal__image-wrap { position: relative; z-index: 1; width: 387px; height: 484px; min-height: 0; overflow: hidden; border-radius: 48px 0 0; transform: translate(4%, -15%); }
+.profile-modal__image-background { position: absolute; inset: 0; border-radius: inherit; }
+.profile-modal__image { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; object-position: center center; }
+.profile-modal__details { position: absolute; right: 0; bottom: 0; display: flex; align-items: end; box-sizing: border-box; width: 306px; height: 410px; padding: 36px; overflow: hidden; background: rgb(255, 147, 38); border-radius: 0 0 48px 0; color: #fff; }
 .profile-modal__copy { position: relative; z-index: 1; max-width: 430px; }
+.profile-modal__identity { margin: 0; }
 .profile-modal__copy h2 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: 0; line-height: 28px; }
 .profile-modal__role { margin: 0; font-size: 14px; font-weight: 400; line-height: 24px; }
 .profile-modal__copy > p:last-child { margin: 48px 0 0; font-family: Caveat, sans-serif; font-size: 26px; font-style: normal; font-weight: 400; letter-spacing: 0; line-height: 28px; }
-.profile-modal__shape { position: absolute; top: 52px; right: -58px; width: 220px; aspect-ratio: 1; border-radius: 78% 22% 55% 45%; background: #55bec9; transform: rotate(28deg); }
-.profile-modal__close { position: absolute; z-index: 2; top: 28px; right: 28px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: transparent; color: #fff; cursor: pointer; }
+.profile-modal__shape { position: absolute; top: 52px; right: -58px; width: 220px; height: auto; transform: rotate(28deg); }
+.profile-modal__close { position: absolute; z-index: 3; top: -15%; right: 28px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: transparent; color: #fff; cursor: pointer; }
 .profile-modal__close span { position: absolute; width: 34px; height: 3px; border-radius: 999px; background: currentColor; }
 .profile-modal__close span:first-child { transform: rotate(45deg); }
 .profile-modal__close span:last-child { transform: rotate(-45deg); }
@@ -59,7 +62,7 @@
 .person-card__caption h3 { font-size: clamp(17px, 1.65vw, 23px); font-weight: 600; }
 .person-card__caption p { margin-top: 3px; color: #777774; font-size: clamp(13px, 1.3vw, 16px); line-height: 1.35; }
 
-.story-values { padding: clamp(80px, 11vw, 160px) clamp(24px, 6.25vw, 100px); background: #f8f8f6; color: rgb(39, 39, 39); }
+.story-values { padding: clamp(80px, 11vw, 160px) clamp(24px, 6.25vw, 100px); background: #ffffff; color: rgb(39, 39, 39); }
 .values-sticky-track { height: 500dvh; }
 .values-sticky-frame { position: sticky; top: 150px; z-index: 3; }
 .values-sticky-frame > h2 { margin: 0; font-size: 48px; font-weight: 600; letter-spacing: -.5px; line-height: 60px; }
@@ -141,7 +144,7 @@
   .culture-stat-card { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; padding: 32px 24px; }
   .culture-stat-card dd { margin-top: 9px; }
   .profile-modal { padding: 20px; }
-  .profile-modal__card { grid-template-columns: 1fr; height: auto; max-height: calc(100dvh - 40px); overflow-y: auto; }
-  .profile-modal__image-wrap { min-height: 440px; height: 55dvh; }
-  .profile-modal__details { min-height: 390px; }
+  .profile-modal__card { width: 100%; height: auto; max-height: calc(100dvh - 40px); overflow-y: auto; }
+  .profile-modal__image-wrap { width: 100%; min-height: 440px; height: 55dvh; transform: none; }
+  .profile-modal__details { position: relative; width: 100%; height: auto; min-height: 390px; }
 }

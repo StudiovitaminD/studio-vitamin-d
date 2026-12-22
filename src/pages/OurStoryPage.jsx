@@ -5,8 +5,8 @@ import '../styles/our-story.css'
 const imageRoot = 'https://framerusercontent.com/images/'
 
 const founders = [
-  { name: 'Ashwin Chikerur', role: 'Co-Founder', image: `${imageRoot}jdHZpa88mjVLgdhUg1orOFIflZk.webp?width=900` },
-  { name: 'Parag Natekar', role: 'Co-Founder', image: `${imageRoot}4kH4eu2FqrUIDsqHkw9C1G6aj4.webp?width=900` },
+  { name: 'Ashwin Chikerur', role: 'Co-Founder', image: `${imageRoot}jdHZpa88mjVLgdhUg1orOFIflZk.webp?width=900`, href: '/ashwin' },
+  { name: 'Parag Natekar', role: 'Co-Founder', image: `${imageRoot}4kH4eu2FqrUIDsqHkw9C1G6aj4.webp?width=900`, href: '/parag' },
 ]
 
 const leaders = [
@@ -60,7 +60,7 @@ const biographies = {
 }
 
 function PersonCard({ person, featured = false, onSelect }) {
-  const cardClassName = `person-card ${featured ? 'person-card--featured' : ''} ${onSelect ? 'person-card--interactive' : ''}`
+  const cardClassName = `person-card ${featured ? 'person-card--featured' : ''} ${onSelect ? 'person-card--interactive' : ''} ${person.name === 'Amar' ? 'person-card--amar' : ''}`
   const cardContents = (
     <>
       <div className="person-card__image-wrap">
@@ -94,6 +94,10 @@ function PersonCard({ person, featured = false, onSelect }) {
     return <button type="button" className={cardClassName} onClick={() => onSelect(person)}>{cardContents}</button>
   }
 
+  if (person.href) {
+    return <a className={cardClassName} href={person.href} aria-label={`View ${person.name}'s profile`}>{cardContents}</a>
+  }
+
   return <article className={cardClassName}>{cardContents}</article>
 }
 
@@ -106,13 +110,14 @@ function ProfileModal({ person, onClose }) {
           <span />
         </button>
         <div className="profile-modal__image-wrap">
-          <img src={person.image} alt={person.name} className="profile-modal__image" />
+          <div className="profile-modal__image-background">
+            <img src={person.image} alt={person.name} className="profile-modal__image" />
+          </div>
         </div>
         <div className="profile-modal__details">
-          <div className="profile-modal__shape" aria-hidden="true" />
+          <img className="profile-modal__shape" src={heroAccent} alt="" aria-hidden="true" />
           <div className="profile-modal__copy">
-            <h2>{person.name}</h2>
-            <p className="profile-modal__role">{person.role}</p>
+            <div className="profile-modal__identity"><h2>{person.name}</h2><p className="profile-modal__role">{person.role}</p></div>
             <p>{biographies[person.name] ?? 'A curious maker, collaborating with the Studio Vitamin-D team to craft thoughtful experiences that make an impact.'}</p>
           </div>
         </div>
@@ -121,7 +126,7 @@ function ProfileModal({ person, onClose }) {
   )
 }
 
-function CultureGallery() {
+export function CultureGallery() {
   const [carouselState, setCarouselState] = useState(() => ({
     activeSlides: cultureCarousels.map(() => 0),
     leavingSlides: cultureCarousels.map(() => null),
