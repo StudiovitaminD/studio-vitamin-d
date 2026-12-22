@@ -5,8 +5,8 @@ import '../styles/our-story.css'
 const imageRoot = 'https://framerusercontent.com/images/'
 
 const founders = [
-  { name: 'Ashwin Chikerur', role: 'Co-Founder', image: `${imageRoot}jdHZpa88mjVLgdhUg1orOFIflZk.webp?width=900` },
-  { name: 'Parag Natekar', role: 'Co-Founder', image: `${imageRoot}4kH4eu2FqrUIDsqHkw9C1G6aj4.webp?width=900` },
+  { name: 'Ashwin Chikerur', role: 'Co-Founder', image: `${imageRoot}jdHZpa88mjVLgdhUg1orOFIflZk.webp?width=900`, href: '/ashwin' },
+  { name: 'Parag Natekar', role: 'Co-Founder', image: `${imageRoot}4kH4eu2FqrUIDsqHkw9C1G6aj4.webp?width=900`, href: '/parag' },
 ]
 
 const leaders = [
@@ -92,6 +92,10 @@ function PersonCard({ person, featured = false, onSelect }) {
 
   if (onSelect) {
     return <button type="button" className={cardClassName} onClick={() => onSelect(person)}>{cardContents}</button>
+  }
+
+  if (person.href) {
+    return <a className={cardClassName} href={person.href} aria-label={`View ${person.name}'s profile`}>{cardContents}</a>
   }
 
   return <article className={cardClassName}>{cardContents}</article>

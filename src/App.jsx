@@ -1,5 +1,8 @@
 import { SiteLayout } from './components/SiteLayout.jsx'
 import { OurStoryPage } from './pages/OurStoryPage.jsx'
+import { AshwinPage } from './pages/AshwinPage.jsx'
+import { ParagPage } from './pages/ParagPage.jsx'
+import { EventsPage } from './pages/EventsPage.jsx'
 import { HomePage } from './pages/home/HomePage.jsx'
 
 function App() {
@@ -8,7 +11,10 @@ function App() {
   return (
     <SiteLayout>
       {page === '/our-story' && <OurStoryPage />}
-      {page !== '/our-story' && <HomePage />}
+      {page === '/ashwin' && <AshwinPage />}
+      {page === '/parag' && <ParagPage />}
+      {page === '/events' && <EventsPage />}
+      {page !== '/our-story' && page !== '/ashwin' && page !== '/parag' && page !== '/events' && <HomePage />}
     </SiteLayout>
   )
 }
