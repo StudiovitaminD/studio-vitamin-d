@@ -4,6 +4,7 @@ import { AshwinPage } from './pages/AshwinPage.jsx'
 import { ParagPage } from './pages/ParagPage.jsx'
 import { EventsPage } from './pages/EventsPage.jsx'
 import { CareersPage } from './pages/CareersPage.jsx'
+import { TermsOfUsePage } from './pages/TermsOfUsePage.jsx'
 import { HomePage } from './pages/home/HomePage.jsx'
 
 function App() {
@@ -16,7 +17,8 @@ function App() {
       {page === '/parag' && <ParagPage />}
       {page === '/events' && <EventsPage />}
       {page === '/careers' && <CareersPage />}
-      {page !== '/our-story' && page !== '/ashwin' && page !== '/parag' && page !== '/events' && page !== '/careers' && <HomePage />}
+      {page === '/terms-of-use' && <TermsOfUsePage />}
+      {page !== '/our-story' && page !== '/ashwin' && page !== '/parag' && page !== '/events' && page !== '/careers' && page !== '/terms-of-use' && <HomePage />}
     </SiteLayout>
   )
 }

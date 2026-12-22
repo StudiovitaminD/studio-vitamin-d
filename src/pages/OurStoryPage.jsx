@@ -60,7 +60,7 @@ const biographies = {
 }
 
 function PersonCard({ person, featured = false, onSelect }) {
-  const cardClassName = `person-card ${featured ? 'person-card--featured' : ''} ${onSelect ? 'person-card--interactive' : ''}`
+  const cardClassName = `person-card ${featured ? 'person-card--featured' : ''} ${onSelect ? 'person-card--interactive' : ''} ${person.name === 'Amar' ? 'person-card--amar' : ''}`
   const cardContents = (
     <>
       <div className="person-card__image-wrap">
@@ -110,13 +110,14 @@ function ProfileModal({ person, onClose }) {
           <span />
         </button>
         <div className="profile-modal__image-wrap">
-          <img src={person.image} alt={person.name} className="profile-modal__image" />
+          <div className="profile-modal__image-background">
+            <img src={person.image} alt={person.name} className="profile-modal__image" />
+          </div>
         </div>
         <div className="profile-modal__details">
-          <div className="profile-modal__shape" aria-hidden="true" />
+          <img className="profile-modal__shape" src={heroAccent} alt="" aria-hidden="true" />
           <div className="profile-modal__copy">
-            <h2>{person.name}</h2>
-            <p className="profile-modal__role">{person.role}</p>
+            <div className="profile-modal__identity"><h2>{person.name}</h2><p className="profile-modal__role">{person.role}</p></div>
             <p>{biographies[person.name] ?? 'A curious maker, collaborating with the Studio Vitamin-D team to craft thoughtful experiences that make an impact.'}</p>
           </div>
         </div>
