@@ -57,15 +57,19 @@
 .person-card__caption h3 { font-size: clamp(17px, 1.65vw, 23px); font-weight: 600; }
 .person-card__caption p { margin-top: 3px; color: #777774; font-size: clamp(13px, 1.3vw, 16px); line-height: 1.35; }
 
-.story-values { padding: clamp(80px, 11vw, 160px) clamp(24px, 6.25vw, 100px); background: #333332; color: #f8f8f6; }
-.story-section-heading--light > p { color: rgb(255, 147, 38); }
-.value-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid rgba(248, 248, 246, .35); }
-.value-card { min-height: 310px; padding: 26px 22px 26px 0; border-right: 1px solid rgba(248, 248, 246, .35); }
-.value-card + .value-card { padding-left: 22px; }
-.value-card:last-child { border-right: 0; }
-.value-card > span { color: rgb(255, 147, 38); font-size: 15px; font-weight: 600; }
-.value-card h3 { margin: 52px 0 14px; font-size: clamp(19px, 1.8vw, 27px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; }
-.value-card p { margin: 0; color: #bbb; font-size: 15px; line-height: 1.55; }
+.story-values { padding: clamp(80px, 11vw, 160px) clamp(24px, 6.25vw, 100px); background: #f8f8f6; color: rgb(39, 39, 39); }
+.story-values > h2 { margin: 0; font-size: 48px; font-weight: 600; letter-spacing: -.5px; line-height: 60px; }
+.values-carousel { margin-top: clamp(46px, 6vw, 88px); }
+.values-carousel__rail { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; height: 10px; margin-bottom: clamp(40px, 5vw, 72px); }
+.values-carousel__rail button { height: 100%; padding: 0; border: 0; background: #d9d9d9; cursor: pointer; transition: background-color 300ms ease; }
+.values-carousel__rail button.is-active { background: #343434; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.values-carousel__slide { display: grid; grid-template-columns: minmax(240px, .72fr) minmax(0, 1fr); align-items: center; gap: clamp(40px, 9vw, 150px); max-width: 1080px; margin: 0 auto; }
+.values-carousel__poster { width: min(100%, 400px); aspect-ratio: 1; justify-self: center; }
+.values-carousel__poster img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.values-carousel__copy { max-width: 560px; }
+.values-carousel__copy h3 { margin: 0 0 22px; font-size: 24px; font-weight: 600; line-height: 30px; }
+.values-carousel__copy p { margin: 0; font-size: 24px; font-weight: 400; letter-spacing: 0; line-height: 36px; }
 
 .story-culture { background: #f8f8f6; }
 .story-culture .story-section-heading { max-width: 1080px; margin-bottom: clamp(54px, 7vw, 104px); }
@@ -96,9 +100,7 @@
   .story-hero__shape { top: 120px; right: 40px; width: 240px; }
   .story-stats__note { width: 100%; }
   .leader-grid, .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .value-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .value-card:nth-child(2n) { border-right: 0; }
-  .value-card:nth-child(n + 3) { border-top: 1px solid rgba(248, 248, 246, .35); }
+  .values-carousel__slide { gap: 48px; }
   .culture-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(210px, 31vw)); }
   .culture-tile:nth-child(1) { grid-row: span 2; }
   .culture-tile:nth-child(6) { grid-column: auto; }
@@ -114,10 +116,12 @@
   .story-stats__note { grid-column: span 2; }
   .founder-grid, .leader-grid, .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
   .story-section-heading h2 { font-size: 42px; }
-  .value-list { grid-template-columns: 1fr; }
-  .value-card, .value-card + .value-card { min-height: 0; padding: 28px 0; border-right: 0; border-top: 1px solid rgba(248, 248, 246, .35); }
-  .value-card:first-child { border-top: 0; }
-  .value-card h3 { margin-top: 28px; }
+  .story-values > h2 { font-size: 38px; line-height: 1.15; }
+  .values-carousel__rail { margin-bottom: 36px; }
+  .values-carousel__slide { grid-template-columns: 1fr; gap: 32px; }
+  .values-carousel__poster { width: min(100%, 320px); }
+  .values-carousel__copy h3 { margin-bottom: 14px; }
+  .values-carousel__copy p { font-size: 19px; line-height: 1.55; }
   .culture-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 180px; gap: 8px; }
   .culture-tile, .culture-tile:nth-child(1) { grid-row: auto; }
   .culture-tile:nth-child(1), .culture-stat-card { grid-column: span 2; }

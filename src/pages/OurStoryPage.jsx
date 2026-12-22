@@ -36,12 +36,12 @@ const team = [
 ].map(([name, role, image]) => ({ name, role, image: `${imageRoot}${image}` }))
 
 const values = [
-  ['01', 'Meaningful Relationships', 'Be like a gardener—tending relationships with empathy and care. The best work grows from trust and understanding.'],
-  ['02', 'Process & Play', 'We shape ideas with intent, care, and skill while remaining open to the playful experimentation that creates the unexpected.'],
-  ['03', 'Push Beyond & More', 'We seek new peaks, challenging ourselves to reach further and higher than before. Our craft defines us.'],
-  ['04', 'Collaboration & Teamwork', 'Like an orchestra, each person masters their instrument—and together we create something greater than the sum of our parts.'],
-  ['05', 'Integrity & Honesty', 'We are steadfast and transparent, guiding our work and relationships with clarity and authenticity.'],
-]
+  ['Meaningful Relationships', 'Be like a gardener - tending relations with empathy and care. Because true value and best work grows from trust and understanding.', '7a0uTnLddRS97TziTSrelCoEPE.png'],
+  ['Process & Play', 'Approach like a master craftsmen—shaping ideas with intent, care and skill, yet always open to playful experimentation.', '7MwCvnow9p2403VzWjvoMw7mA.png'],
+  ['Push Beyond & More', 'Seek new peaks, challenging ourselves to reach further and higher than before. Remember, our craft defines us.', 'FZiDQkg8bPMJS2zCuXWdKWVxAFw.png'],
+  ['Collaboration & टीमवर्क', 'Work like a symphony orchestra—each of us masters our own instrument, but together we create something greater than the sum of our parts.', 'Xiv1Os8F53aKSolNPyyjBWp7mEg.png'],
+  ['Integrity & Honesty', 'Stand like a lighthouse—steadfast, guiding others with transparency and authenticity, no matter the weather.', 'pKk5zq7QUQC1jPQUf2C0JwJXuuw.png'],
+].map(([title, description, image]) => ({ title, description, image: `${imageRoot}${image}?width=800` }))
 
 const cultureCarousels = [
   ['r2xWz2hyiFzSbazYNrcwrfuPrsQ.jpeg?width=1200', '2Ex9pqiukTucLwRDaxRB2czPGpk.jpeg?width=1200', 'OD7itoyPjDY1zX3gFLUIraRRA.jpeg?width=1200', 'gJISYv34KB9XLCBz2EXGZQ2Pyro.jpeg?width=1200', 'IxGrEQF3MqPGU2hBFIxyf4kJ58.jpeg?width=1200', 'qEowdvJAaBChxCAXDKGd7zgUJ0.jpeg?width=1200'],
@@ -200,6 +200,40 @@ function CultureGallery() {
   )
 }
 
+function ValuesCarousel() {
+  const [activeValue, setActiveValue] = useState(0)
+  const value = values[activeValue]
+
+  return (
+    <div className="values-carousel">
+      <div className="values-carousel__rail" role="tablist" aria-label="Studio values">
+        {values.map((item, index) => (
+          <button
+            key={item.title}
+            className={index === activeValue ? 'is-active' : ''}
+            type="button"
+            role="tab"
+            aria-selected={index === activeValue}
+            aria-controls="value-slide"
+            onClick={() => setActiveValue(index)}
+          >
+            <span className="sr-only">Show {item.title}</span>
+          </button>
+        ))}
+      </div>
+      <article className="values-carousel__slide" id="value-slide" role="tabpanel">
+        <div className="values-carousel__poster">
+          <img src={value.image} alt="" />
+        </div>
+        <div className="values-carousel__copy">
+          <h3>{value.title}</h3>
+          <p>{value.description}</p>
+        </div>
+      </article>
+    </div>
+  )
+}
+
 export function OurStoryPage() {
   const [selectedPerson, setSelectedPerson] = useState(null)
 
@@ -264,19 +298,8 @@ export function OurStoryPage() {
       </section>
 
       <section className="story-values" aria-labelledby="values-title">
-        <div className="story-section-heading story-section-heading--light">
-          <p>values we value !</p>
-          <h2 id="values-title">the things that keep us grounded</h2>
-        </div>
-        <div className="value-list">
-          {values.map(([number, title, description]) => (
-            <article className="value-card" key={number}>
-              <span>{number}</span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </article>
-          ))}
-        </div>
+        <h2 id="values-title">values we value !</h2>
+        <ValuesCarousel />
       </section>
 
       <section className="story-culture" aria-label="Life at Vitamin-D">
