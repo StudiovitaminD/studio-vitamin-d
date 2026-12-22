@@ -1,0 +1,396 @@
+/* A full-bleed page inside the existing PageContainer. No Framer CSS or
+   duplicated breakpoint trees are required by this route. */
+.services-page {
+  --services-gutter: clamp(24px, 6.25vw, 100px);
+  --services-text: #272727;
+  --services-panel: #f3f3f3;
+  --services-orange: #ff9326;
+  --services-panel-offset: clamp(64px, 14vw, 188px);
+  --services-panel-padding: clamp(48px, 6vw, 80px);
+  width: calc(100% + 2 * var(--services-gutter));
+  margin-inline: calc(-1 * var(--services-gutter));
+  margin-bottom: 76px;
+  background: #fff;
+  color: var(--services-text);
+  font-family: inherit;
+  overflow-x: clip;
+}
+
+.services-page :where(h1,h2,h3,p,ul) { margin: 0; }
+.services-page :is(a,button,[tabindex]):focus-visible {
+  outline: 2px solid var(--services-orange);
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+/* Hero */
+.services-hero {
+  min-height: calc(100svh - 92px);
+  display: flex;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  padding: 56px var(--services-gutter) 148px;
+  overflow: hidden;
+}
+.services-hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+  width: min(100%, 1080px);
+  position: relative;
+  z-index: 1;
+}
+.services-hero h1 {
+  font-size: 90px;
+  line-height: 100px;
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+.services-hero__intro { display: grid; gap: 16px; }
+.services-hero__process {
+  display: grid;
+  gap: 8px;
+  font-size: 48px;
+  line-height: 60px;
+  font-weight: 400;
+  letter-spacing: -.5px;
+}
+.services-hero__process mark { background: #68fa91; color: #343434; letter-spacing: 0; }
+.services-hero__description {
+  max-width: 740px;
+  font-size: 20px;
+  line-height: 1.5;
+}
+.services-hero__shape {
+  position: absolute;
+  z-index: -1;
+  bottom: 70px;
+  right: -300px;
+  width: 496px;
+  height: auto;
+  pointer-events: none;
+}
+
+/* Four alternating panels, one responsive card component. */
+.services-list {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  padding-block: 40px;
+}
+.service-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 352px);
+  align-items: center;
+  gap: clamp(48px, calc(8vw - 24px), 123px);
+  width: calc(100% - var(--services-panel-offset));
+  min-height: 600px;
+  padding: 56px clamp(64px, 7.4vw, 100px) 56px var(--services-panel-padding);
+  background: var(--services-panel);
+}
+.service-card--left { align-self: flex-start; border-radius: 0 0 48px 0; }
+.service-card--right { align-self: flex-end; border-radius: 48px 0 0 0; }
+.service-card__identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  width: 100%;
+}
+.service-card__icon {
+  display: block;
+  flex: none;
+  width: 120px;
+  height: 120px;
+}
+.service-card__icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.service-card h2 {
+  font-size: 80px;
+  line-height: 100px;
+  font-weight: 500;
+  letter-spacing: -.5px;
+  color: var(--service-accent);
+  overflow-wrap: anywhere;
+}
+.service-card h2 span { display: block; }
+.service-card__arrow {
+  width: 48px;
+  height: 64px;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+.service-card__identity:is(:hover,:focus-visible) .service-card__arrow { transform: translateX(8px); }
+.service-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.service-card__details > p { font-size: 18px; line-height: 28px; }
+.service-card__links {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+  padding: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 30px;
+}
+.service-card__links a {
+  display: inline-block;
+  position: relative;
+  padding-bottom: 3px;
+  overflow-wrap: anywhere;
+}
+.service-card__links a::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  max-width: 100%;
+  height: 1px;
+  background: var(--service-accent);
+  left: 0;
+  bottom: 0;
+  transition: width .25s ease;
+}
+.service-card__links a:is(:hover,:focus-visible)::after { width: 100%; }
+
+/* Engagement model: keyboard-accessible tabs and natural-height panels. */
+.engagement-models {
+  padding: 92px clamp(64px, 7.4vw, 100px) 92px var(--services-panel-offset);
+  display: grid;
+  gap: 48px;
+}
+.engagement-models > h2 {
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: -.5px;
+  line-height: 1.25;
+}
+.engagement-models__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+}
+.engagement-models__tabs button {
+  appearance: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #c7c7c7;
+  cursor: pointer;
+  padding: 0 0 7px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 30px;
+  transition: color .2s ease, border-color .2s ease;
+}
+.engagement-models__tabs button[aria-selected="true"] {
+  border-bottom-color: var(--services-orange);
+  color: var(--services-text);
+}
+.engagement-models__tabs button:hover { color: var(--services-text); }
+.engagement-models__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 56px);
+  align-items: stretch;
+  min-height: 400px;
+}
+.engagement-models__panel[hidden] { display: none; }
+.engagement-models__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  font-size: 20px;
+  line-height: 30px;
+}
+.engagement-models__steps { list-style: none; padding: 0; }
+.engagement-models__steps--bulleted { list-style: disc; padding-inline-start: 24px; }
+.engagement-models__pricing { margin-top: 24px; }
+.engagement-models__best {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  background: var(--services-orange);
+  border-radius: 48px 0 0 0;
+  padding: 56px 40px;
+}
+.engagement-models__best h3 { font-size: 24px; font-weight: 600; line-height: 40px; }
+.engagement-models__best p { color: #fff; font-size: 24px; line-height: 1.375; font-weight: 500; }
+
+/* Industries: the reference's intentionally varied square layout.
+   Two position maps reuse the exact same seven list items. */
+.service-industries {
+  padding: 92px clamp(36px, 6vw, 92px);
+  background: #343434;
+  color: white;
+  overflow: hidden;
+}
+.service-industries__inner {
+  max-width: 971px;
+  margin-inline: auto;
+  display: grid;
+  gap: 52px;
+}
+.service-industries h2 {
+  margin-inline: 12px;
+  color: #959595;
+  font-size: 32px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+.service-industries__closing { display: block; }
+.services-page .service-industries__grid {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 971 / 541;
+  list-style: none;
+  padding: 0;
+  margin-inline: auto;
+}
+.service-industries__tile {
+  position: absolute;
+  left: var(--tile-x);
+  top: var(--tile-y);
+  width: var(--tile-width);
+  aspect-ratio: 1;
+  border: 1px solid #838383;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 12px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  overflow-wrap: anywhere;
+}
+
+/* Tablet */
+@media (max-width: 1279.98px) {
+  .services-page { --services-panel-offset: 64px; --services-panel-padding: 64px; }
+  .services-hero { padding-inline: 64px; }
+  .services-hero h1 { font-size: 72px; line-height: 84px; }
+  .services-hero__process { font-size: 40px; line-height: 50px; }
+  .service-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+    min-height: 520px;
+    gap: 24px;
+    padding: 36px 24px 36px var(--services-panel-padding);
+  }
+  .service-card h2 { font-size: 42px; line-height: 52px; }
+  .service-card__icon { width: 90px; height: 90px; }
+  .engagement-models { padding: 56px 64px; gap: 28px; }
+  .engagement-models > h2 { font-size: 40px; line-height: 50px; }
+  .engagement-models__tabs { gap: 12px 22px; }
+  .engagement-models__tabs button { font-size: 20px; }
+  .engagement-models__copy { font-size: 18px; line-height: 30px; }
+  .engagement-models__best { padding: 36px 28px; }
+  .engagement-models__best p { font-size: 22px; line-height: 30px; }
+  .service-industries__tile { font-size: 18px; line-height: 24px; }
+}
+
+@media (max-width: 809.98px) {
+  .services-page { --services-panel-offset: 9%; --services-panel-padding: clamp(22px, 8.2vw, 32px); }
+  .services-hero {
+    padding: 44px var(--services-panel-padding) 56px;
+    min-height: 0;
+  }
+  .services-hero__content { gap: 48px; }
+  .services-hero h1 { font-size: 56px; line-height: 64px; letter-spacing: -1px; }
+  .services-hero__process { font-size: 24px; line-height: 30px; }
+  .services-hero__description { font-size: 18px; line-height: 28px; }
+  .services-hero__shape { display: none; }
+
+  .services-list { gap: 48px; padding-block: 40px; }
+  .service-card {
+    grid-template-columns: minmax(0,1fr);
+    gap: 24px;
+    min-height: 0;
+    padding: 32px var(--services-panel-padding) 40px;
+  }
+  .service-card--left { border-radius: 0 0 24px 0; }
+  .service-card--right { border-radius: 24px 0 0 0; }
+  .service-card__identity { gap: 16px; }
+  .service-card__icon { width: 64px; height: 64px; }
+  .service-card h2 { font-size: clamp(40px, calc(11.43vw + 3.42px), 48px); line-height: 1.167; }
+  .service-card__arrow { width: 27px; height: 14px; }
+  .service-card__details { gap: 24px; }
+  .service-card__details > p, .service-card__links {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .service-card__links { gap: 12px; }
+
+  .engagement-models { padding: 56px var(--services-panel-padding); gap: 24px; }
+  .engagement-models > h2 { font-size: 40px; line-height: 48px; }
+  .engagement-models__tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.engagement-models__tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.engagement-models__tabs button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 18px;
+  line-height: 26px;
+  text-align: left;
+}
+  .engagement-models__panel { grid-template-columns: minmax(0,1fr); min-height: 0; gap: 28px; }
+  .engagement-models__copy { font-size: 18px; line-height: 28px; }
+  .engagement-models__best { border-radius: 24px 0 0 0; padding: 32px 24px; }
+  .engagement-models__best p { font-size: 20px; line-height: 28px; }
+
+  .service-industries { padding: 56px var(--services-panel-padding); }
+  .service-industries__inner { gap: 24px; }
+  .service-industries h2 { margin-inline: 0; font-size: 24px; line-height: 32px; }
+  .service-industries__closing { display: inline; }
+  .services-page .service-industries__grid { max-width: 336px; aspect-ratio: 336 / 595; }
+  .service-industries__tile {
+    left: var(--tile-mobile-x);
+    top: var(--tile-mobile-y);
+    width: var(--tile-mobile-width);
+    padding: clamp(8px, 2.7vw, 12px);
+    font-size: 14px;
+    line-height: 18px;
+  }
+}
+
+@media (max-width: 700px) {
+  .services-page { --services-gutter: 24px; }
+}
+
+/* Retain the phone typography at standard widths, scaling only when the
+   narrow screen cannot accommodate the longest service title. */
+@media (max-width: 374.98px) {
+  .services-hero__process { font-size: 20px; line-height: 28px; }
+  .engagement-models > h2 { font-size: 36px; line-height: 44px; }
+  .engagement-models__tabs button { font-size: 16px; line-height: 24px; }
+  .service-industries__tile { font-size: 12px; line-height: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .services-page * { transition: none !important; }
+}
+
+/* The supplied site header is sticky. Keep direct fragment destinations
+   visible below it without changing the common header or other pages. */
+.services-page :is(.service-card, .service-industries) {
+  scroll-margin-top: 110px;
+}
+@media (max-width: 700px) {
+  .services-page :is(.service-card, .service-industries) { scroll-margin-top: 82px; }
+}

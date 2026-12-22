@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { SiteLayout } from './components/SiteLayout.jsx'
 import { OurStoryPage } from './pages/OurStoryPage.jsx'
 import { AshwinPage } from './pages/AshwinPage.jsx'
@@ -8,7 +9,8 @@ import { TermsOfUsePage } from './pages/TermsOfUsePage.jsx'
 import { HomePage } from './pages/home/HomePage.jsx'
 
 function App() {
-  const page = window.location.pathname
+  const path = window.location.pathname.replace(/\/+$/, '') || '/'
+  const Page = pages[path] ?? pages['/']
 
   return (
     <SiteLayout>

@@ -1,0 +1,49 @@
+const loadPage = (load, name) => () =>
+  load().then(module => ({ default: module[name] }))
+
+export const routeLoaders = {
+  '/': loadPage(
+    () => import('../pages/home/HomePage.jsx'),
+    'HomePage',
+  ),
+
+  '/services': loadPage(
+    () => import('../pages/services/ServicesPage.jsx'),
+    'ServicesPage',
+  ),
+
+  '/our-story': loadPage(
+    () => import('../pages/OurStoryPage.jsx'),
+    'OurStoryPage',
+  ),
+
+  '/design-for-digital': loadPage(
+    () => import('../pages/service-detail/DesignForDigitalPage.jsx'),
+    'DesignForDigitalPage',
+  ),
+
+  '/storytelling-for-brands': loadPage(
+    () => import('../pages/service-detail/StorytellingForBrandsPage.jsx'),
+    'StorytellingForBrandsPage',
+  ),
+
+  '/immersive': loadPage(
+    () => import('../pages/service-detail/ImmersiveExperiencesPage.jsx'),
+    'ImmersiveExperiencesPage',
+  ),
+
+  '/idea-to-product': loadPage(
+    () => import('../pages/service-detail/IdeaToProductPage.jsx'),
+    'IdeaToProductPage',
+  ),
+}
+
+export const migratedRoutes = Object.keys(routeLoaders)
+
+export function destinationFor(href) {
+  const path = href.split(/[?#]/)[0].replace(/\/+$/, '') || '/'
+
+  return migratedRoutes.includes(path)
+    ? href
+    : new URL(href, 'https://www.vitamin-d.in').href
+}
