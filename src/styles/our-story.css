@@ -1,4 +1,4 @@
-.our-story { margin: 0 calc(clamp(24px, 6.25vw, 100px) * -1); overflow: hidden; }
+.our-story { margin: 0 calc(clamp(24px, 6.25vw, 100px) * -1); overflow: clip; }
 .story-hero { position: relative; min-height: 630px; padding: clamp(100px, 12vw, 180px) clamp(24px, 6.25vw, 100px) 90px; background: #f8f8f6; }
 .story-hero__copy { position: relative; z-index: 1; max-width: 940px; }
 .story-section-heading > p { margin: 0 0 14px; color: rgb(255, 147, 38); font-size: 18px; font-weight: 600; }
