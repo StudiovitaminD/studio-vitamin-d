@@ -249,43 +249,46 @@ function ValuesCarousel() {
 
   return (
     <div className="values-sticky-track" ref={trackRef}>
-      <div className="values-carousel">
-        <div className="values-carousel__rail" role="tablist" aria-label="Studio values">
-          {values.map((item, index) => (
-            <button
-              key={item.title}
-              className={index === indicatedValue ? 'is-active' : ''}
-              type="button"
-              role="tab"
-              aria-selected={index === indicatedValue}
-              aria-controls="value-slide"
-              onClick={() => showValue(index)}
-            >
-              <span className="sr-only">Show {item.title}</span>
-            </button>
-          ))}
-        </div>
-        <div className="values-carousel__viewport" id="value-slide" role="tabpanel">
-          {visibleIndexes.map((index) => {
-            const value = values[index]
-            const phase = carousel.leaving === null
-              ? 'values-carousel__slide--current'
-              : index === carousel.leaving
-                ? `values-carousel__slide--leaving${carousel.moving ? ' is-moving' : ''}`
-                : `values-carousel__slide--entering${carousel.moving ? ' is-moving' : ''}`
+      <div className="values-sticky-frame">
+        <h2 id="values-title">values we value !</h2>
+        <div className="values-carousel">
+          <div className="values-carousel__rail" role="tablist" aria-label="Studio values">
+            {values.map((item, index) => (
+              <button
+                key={item.title}
+                className={index === indicatedValue ? 'is-active' : ''}
+                type="button"
+                role="tab"
+                aria-selected={index === indicatedValue}
+                aria-controls="value-slide"
+                onClick={() => showValue(index)}
+              >
+                <span className="sr-only">Show {item.title}</span>
+              </button>
+            ))}
+          </div>
+          <div className="values-carousel__viewport" id="value-slide" role="tabpanel">
+            {visibleIndexes.map((index) => {
+              const value = values[index]
+              const phase = carousel.leaving === null
+                ? 'values-carousel__slide--current'
+                : index === carousel.leaving
+                  ? `values-carousel__slide--leaving${carousel.moving ? ' is-moving' : ''}`
+                  : `values-carousel__slide--entering${carousel.moving ? ' is-moving' : ''}`
 
-            return (
-              <article className={`values-carousel__slide ${phase}`} key={`${value.title}-${phase}`}>
-                <div className="values-carousel__poster">
-                  <img src={value.image} alt="" />
-                </div>
-                <div className="values-carousel__copy">
-                  <h3>{value.title}</h3>
-                  <p>{value.description}</p>
-                </div>
-              </article>
-            )
-          })}
+              return (
+                <article className={`values-carousel__slide ${phase}`} key={`${value.title}-${phase}`}>
+                  <div className="values-carousel__poster">
+                    <img src={value.image} alt="" />
+                  </div>
+                  <div className="values-carousel__copy">
+                    <h3>{value.title}</h3>
+                    <p>{value.description}</p>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
         </div>
       </div>
     </div>
@@ -356,7 +359,6 @@ export function OurStoryPage() {
       </section>
 
       <section className="story-values" aria-labelledby="values-title">
-        <h2 id="values-title">values we value !</h2>
         <ValuesCarousel />
       </section>
 
