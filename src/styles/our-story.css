@@ -39,14 +39,14 @@
 .person-card__arrow svg { width: 30px; height: 30px; fill: currentColor; transform: rotate(45deg); }
 
 .profile-modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 48px; background: rgba(20, 20, 20, .86); animation: profile-overlay-in 280ms ease-out; }
-.profile-modal__card { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(306px, .7fr); grid-template-rows: minmax(0, 1fr); width: min(1040px, 100%); height: min(calc(100dvh - 96px), 660px); overflow: hidden; background: rgb(255, 147, 38); animation: profile-card-pop 460ms cubic-bezier(.22, 1, .36, 1); }
-.profile-modal__image-wrap { min-height: 0; overflow: hidden; border-radius: 80px 0 0; }
+.profile-modal__card { position: relative; display: grid; grid-template-columns: minmax(0, 1.51fr) minmax(306px, 1fr); grid-template-rows: minmax(0, 1fr); width: min(1029px, 100%); height: min(calc(100dvh - 96px), 774px); overflow: hidden; background: rgb(255, 147, 38); animation: profile-card-pop 460ms cubic-bezier(.22, 1, .36, 1); }
+.profile-modal__image-wrap { min-height: 0; overflow: hidden; border-radius: 48px 0 0; }
 .profile-modal__image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-.profile-modal__details { position: relative; display: flex; align-items: end; align-self: stretch; box-sizing: border-box; min-height: 0; padding: clamp(34px, 4vw, 52px); overflow: hidden; border-radius: 0 0 80px 0; color: #fff; }
+.profile-modal__details { position: relative; display: flex; align-items: end; align-self: stretch; box-sizing: border-box; min-height: 0; padding: 36px; overflow: hidden; border-radius: 0 0 48px 0; color: #fff; }
 .profile-modal__copy { position: relative; z-index: 1; max-width: 430px; }
-.profile-modal__role { margin: 0 0 10px; font-size: 18px; font-weight: 500; }
-.profile-modal__copy h2 { margin: 0; font-size: clamp(42px, 5vw, 68px); font-weight: 600; letter-spacing: -.06em; line-height: .95; }
-.profile-modal__copy > p:last-child { margin: 36px 0 0; font-size: clamp(22px, 2.1vw, 33px); font-style: italic; line-height: 1.45; }
+.profile-modal__copy h2 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: 0; line-height: 28px; }
+.profile-modal__role { margin: 0; font-size: 14px; font-weight: 400; line-height: 24px; }
+.profile-modal__copy > p:last-child { margin: 48px 0 0; font-family: Caveat, sans-serif; font-size: 26px; font-style: normal; font-weight: 400; letter-spacing: 0; line-height: 28px; }
 .profile-modal__shape { position: absolute; top: 52px; right: -58px; width: 220px; aspect-ratio: 1; border-radius: 78% 22% 55% 45%; background: #55bec9; transform: rotate(28deg); }
 .profile-modal__close { position: absolute; z-index: 2; top: 28px; right: 28px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: transparent; color: #fff; cursor: pointer; }
 .profile-modal__close span { position: absolute; width: 34px; height: 3px; border-radius: 999px; background: currentColor; }

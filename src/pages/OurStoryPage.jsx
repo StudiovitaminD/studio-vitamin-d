@@ -111,8 +111,8 @@ function ProfileModal({ person, onClose }) {
         <div className="profile-modal__details">
           <div className="profile-modal__shape" aria-hidden="true" />
           <div className="profile-modal__copy">
-            <p className="profile-modal__role">{person.role}</p>
             <h2>{person.name}</h2>
+            <p className="profile-modal__role">{person.role}</p>
             <p>{biographies[person.name] ?? 'A curious maker, collaborating with the Studio Vitamin-D team to craft thoughtful experiences that make an impact.'}</p>
           </div>
         </div>
