@@ -125,7 +125,7 @@ function ProfileModal({ person, onClose }) {
   )
 }
 
-function CultureGallery() {
+export function CultureGallery() {
   const [carouselState, setCarouselState] = useState(() => ({
     activeSlides: cultureCarousels.map(() => 0),
     leavingSlides: cultureCarousels.map(() => null),

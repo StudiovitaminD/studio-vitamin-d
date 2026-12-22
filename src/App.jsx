@@ -3,6 +3,7 @@ import { OurStoryPage } from './pages/OurStoryPage.jsx'
 import { AshwinPage } from './pages/AshwinPage.jsx'
 import { ParagPage } from './pages/ParagPage.jsx'
 import { EventsPage } from './pages/EventsPage.jsx'
+import { CareersPage } from './pages/CareersPage.jsx'
 import { HomePage } from './pages/home/HomePage.jsx'
 
 function App() {
@@ -14,7 +15,8 @@ function App() {
       {page === '/ashwin' && <AshwinPage />}
       {page === '/parag' && <ParagPage />}
       {page === '/events' && <EventsPage />}
-      {page !== '/our-story' && page !== '/ashwin' && page !== '/parag' && page !== '/events' && <HomePage />}
+      {page === '/careers' && <CareersPage />}
+      {page !== '/our-story' && page !== '/ashwin' && page !== '/parag' && page !== '/events' && page !== '/careers' && <HomePage />}
     </SiteLayout>
   )
 }
