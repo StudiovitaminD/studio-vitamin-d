@@ -66,6 +66,11 @@ export const routeLoaders = {
     () => import('../pages/contact/ContactPage.jsx'),
     'ContactPage',
   ),
+
+  '/faq': loadPage(
+    () => import('../pages/faq/FaqPage.jsx'),
+    'FaqPage',
+  ),
 }
 
 export const migratedRoutes = Object.keys(routeLoaders)
