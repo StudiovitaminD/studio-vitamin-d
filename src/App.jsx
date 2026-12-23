@@ -1,12 +1,14 @@
 import { lazy, Suspense } from 'react'
 import { SiteLayout } from './components/SiteLayout.jsx'
-import { OurStoryPage } from './pages/OurStoryPage.jsx'
-import { AshwinPage } from './pages/AshwinPage.jsx'
-import { ParagPage } from './pages/ParagPage.jsx'
-import { EventsPage } from './pages/EventsPage.jsx'
-import { CareersPage } from './pages/CareersPage.jsx'
-import { TermsOfUsePage } from './pages/TermsOfUsePage.jsx'
-import { HomePage } from './pages/home/HomePage.jsx'
+import { routeLoaders } from './data/routes.js'
+import './pages/home/home-fonts.css'
+
+const pages = Object.fromEntries(
+  Object.entries(routeLoaders).map(([path, loader]) => [
+    path,
+    lazy(loader),
+  ]),
+)
 
 function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
@@ -14,13 +16,9 @@ function App() {
 
   return (
     <SiteLayout>
-      {page === '/our-story' && <OurStoryPage />}
-      {page === '/ashwin' && <AshwinPage />}
-      {page === '/parag' && <ParagPage />}
-      {page === '/events' && <EventsPage />}
-      {page === '/careers' && <CareersPage />}
-      {page === '/terms-of-use' && <TermsOfUsePage />}
-      {page !== '/our-story' && page !== '/ashwin' && page !== '/parag' && page !== '/events' && page !== '/careers' && page !== '/terms-of-use' && <HomePage />}
+      <Suspense fallback={null}>
+        <Page />
+      </Suspense>
     </SiteLayout>
   )
 }
