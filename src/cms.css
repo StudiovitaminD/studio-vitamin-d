@@ -1,10 +1,10 @@
 .cms-admin,.cms-public{font:16px/1.5 Poppins,sans-serif;color:#262626;min-height:100vh}
 .cms-admin{background:#f7f7f4}
 .cms-admin header,.cms-bar,.cms-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.cms-admin header{background:#262626;color:white;padding:22px 6vw}
+.cms-admin header{background:#262626;color:white;padding:22px 40px}
 .cms-admin header a{font-weight:700;color:#ff9326;text-decoration:none;font-size:21px}
 .cms-admin header :last-child,.cms-bar input{margin-left:auto}
-.cms-admin section,.cms-public{box-sizing:border-box;width:100%;max-width:1600px;margin-right:auto;margin-left:auto;padding:40px 0 64px}
+.cms-admin section,.cms-public{box-sizing:border-box;width:100%;max-width:1600px;margin-right:auto;margin-left:auto;padding:40px}
 .cms-public{padding-top:40px}
 .cms-admin h1,.cms-public h1{line-height:1.12;letter-spacing:0em;margin:0 auto 24px 0}
 .cms-public > h1{font-size:90px;font-weight:500}

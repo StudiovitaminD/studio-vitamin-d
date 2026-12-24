@@ -1,5 +1,6 @@
 import {useState,useEffect} from 'react'
 import {demo, signedIn, login, logout, list, save, upload} from './content'
+import {BrandMark} from './components/BrandMark.jsx'
 import './cms.css'
 
 const templates = {Blog:['Article','Feature'], Work:['Case study','Gallery']}
@@ -81,7 +82,7 @@ export default function CMS({admin,kind,slug}) {
   }
   const visible=rows?.filter(e=>(filter==='All'||filter===e.kind) && (e.title+' '+e.status+' '+e.content.category).toLowerCase().includes(query.toLowerCase()))
   return <main className="cms-admin">
-    <header><a href="/">studio vitamin-d</a> / CMS
+    <header><BrandMark /> <span>/ CMS</span>
       {demo?<small>Local demo · This browser only</small>:authorized && <button onClick={()=>{logout(); location.reload()}}>Sign out</button>}
     </header>
     <section>
