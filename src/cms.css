@@ -5,7 +5,7 @@
 .cms-admin header a{font-weight:700;color:#ff9326;text-decoration:none;font-size:21px}
 .cms-admin header :last-child,.cms-bar input{margin-left:auto}
 .cms-admin section,.cms-public{box-sizing:border-box;width:100%;max-width:1600px;margin-right:auto;margin-left:auto;padding:40px}
-.cms-public{padding-top:40px}
+.cms-public{padding:40px 0 64px}
 .cms-admin h1,.cms-public h1{line-height:1.12;letter-spacing:0em;margin:0 auto 24px 0}
 .cms-public > h1{font-size:90px;font-weight:500}
 .cms-admin button,.cms-admin input,.cms-admin textarea,.cms-admin select{font:inherit;border:1px solid #ddd;border-radius:10px;padding:11px 26px;max-width:100%}
