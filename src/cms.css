@@ -14,6 +14,7 @@
 .cms-admin-category-tabs button{border:1px solid #aaa;border-radius:999px;background:#fff;color:#777;padding:8px 16px;font-size:12px;cursor:pointer}
 .cms-admin-category-tabs button.is-active{border-color:#ff9326;background:#ff9326;color:#fff}
 .cms-admin button{cursor:pointer;font-weight:500}
+.cms-bar button{font-size:12px;font-weight:400}
 .cms-admin button:hover,.cms-admin button[aria-pressed=true]{background:#262626;color:white}
 .cms-admin button:not([aria-pressed]):last-child{background:#ff9326;color:#191919;border-color:transparent}
 .cms-admin button:disabled{opacity:.6}
