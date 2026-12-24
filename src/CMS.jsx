@@ -103,8 +103,8 @@ export default function CMS({admin,kind,slug}) {
       {!visible.length && <div className="cms-empty"><h2>{rows.length?'No matches':'Your first story starts here.'}</h2>{!rows.length && 'Choose New blog or New work to start a draft.'}</div>}
       {visible.map(e=><div key={e.id} className="cms-row">
         {e.content.cover && <img src={e.content.cover} alt=""/>}
-        <div><strong>{e.title}</strong><br/><small>{(Array.isArray(e.content.category)?e.content.category.join(' | '):e.content.category || 'Uncategorized')} | {new Date(e.updated).toLocaleDateString()}</small></div>
-        <span>{e.status}</span>{e.status==='Published' && <a className="cms-view-link" href={link(e)}>View</a>}
+        <div><strong>{e.title}</strong>{e.status==='Published' && <span>{e.status}</span>}<br/><small>{(Array.isArray(e.content.category)?e.content.category.join(' | '):e.content.category || 'Uncategorized')} | {new Date(e.updated).toLocaleDateString()}</small></div>
+        {e.status==='Published' && <a className="cms-view-link" href={link(e)}>View</a>}
         <button onClick={()=>edit(e)}>Edit</button>
       </div>)}
     </> : preview ? <><button onClick={()=>show(false)}>← Back to editor</button><Detail entry={entry}/></> :
