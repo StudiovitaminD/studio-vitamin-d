@@ -11,7 +11,7 @@
 .cms-admin button,.cms-admin input,.cms-admin textarea,.cms-admin select{font:inherit;border:1px solid #ddd;border-radius:10px;padding:11px 16px;background:white;color:#262626;max-width:100%}
 .cms-admin select[multiple]{min-height:180px}
 .cms-admin-category-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 20px}
-.cms-admin-category-tabs button{border:1px solid #aaa;border-radius:999px;background:#fff;color:#777;padding:8px 16px;cursor:pointer}
+.cms-admin-category-tabs button{border:1px solid #aaa;border-radius:999px;background:#fff;color:#777;padding:8px 16px;font-size:12px;cursor:pointer}
 .cms-admin-category-tabs button.is-active{border-color:#ff9326;background:#ff9326;color:#fff}
 .cms-admin button{cursor:pointer;font-weight:500}
 .cms-admin button:hover,.cms-admin button[aria-pressed=true]{background:#262626;color:white}
