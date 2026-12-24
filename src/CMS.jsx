@@ -148,7 +148,6 @@ export default function CMS({admin,kind,slug}) {
         if(file) run(async()=>content({cover:await upload(file)}))
       }}/></label>
       {entry.content.cover && <><img width="160" src={entry.content.cover} alt=""/>{field('alt','Cover description')}</>}
-      {entry.template==='Case study' && field('challenge','Challenge',true)}
       {entry.kind==='Work' && entry.template==='Case study' && <div className="cms-template-fields">
         {field('bannerVideo','Banner video URL')}
         {field('boardLogo','Board logo URL')}
