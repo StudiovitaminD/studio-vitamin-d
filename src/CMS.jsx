@@ -142,7 +142,7 @@ export default function CMS({admin,kind,slug}) {
       {entry.kind==='Blog' && field('credit','Author')}
       {entry.kind==='Work' ? <fieldset><legend>Categories</legend><div className="cms-admin-category-tabs">{workCategories.map(item=>{const selected=Array.isArray(entry.content.category)?entry.content.category:entry.content.category?[entry.content.category]:[];return <button key={item} type="button" className={selected.includes(item)?'is-active':''} aria-pressed={selected.includes(item)} onClick={()=>content({category:selected.includes(item)?selected.filter(value=>value!==item):[...selected,item]})}>{item}</button>})}</div></fieldset> : field('category','Category')}
       {field('summary','Summary')}
-      {entry.kind==='Work' && <div className="cms-meta-fields">{field('domain','Domain')}{field('geography','Geography')}{field('year','Year')}</div>}
+      {entry.kind==='Work' && <div className="cms-meta-fields">{field('domain','Domain')}{field('geography','Geography')}{field('services','Services')}{field('year','Year')}</div>}
       <label>Cover image · public upload<input type="file" accept="image/*" onChange={e=>{
         const file=e.target.files[0]
         if(file) run(async()=>content({cover:await upload(file)}))
