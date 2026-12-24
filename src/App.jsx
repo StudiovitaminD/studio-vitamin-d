@@ -20,7 +20,7 @@ const localPages = {
 
 function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
-  if (path === '/admin') return <Suspense fallback="Loading…"><CMS admin /></Suspense>
+  if (path === '/cms') return <Suspense fallback="Loading…"><CMS admin /></Suspense>
   const collection = /^\/(blogs?|work|case-study)(?:\/([^/]+))?$/.exec(path)
   const Page = routeLoaders[path]
     ? lazy(routeLoaders[path])

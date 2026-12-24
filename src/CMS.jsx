@@ -82,7 +82,7 @@ export default function CMS({admin,kind,slug}) {
   }
   const visible=rows?.filter(e=>(filter==='All'||filter===e.kind) && (e.title+' '+e.status+' '+e.content.category).toLowerCase().includes(query.toLowerCase()))
   return <main className="cms-admin">
-    <header><BrandMark /> <span>/ CMS</span>
+    <header><BrandMark />
       {demo?<small>Local demo · This browser only</small>:authorized && <button onClick={()=>{logout(); location.reload()}}>Sign out</button>}
     </header>
     <section>
