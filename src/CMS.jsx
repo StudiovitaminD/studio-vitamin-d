@@ -98,7 +98,7 @@ export default function CMS({admin,kind,slug}) {
       <button disabled={busy}>Sign in</button>
     </form> : !rows ? !error && 'Loading…' : !entry ? <>
       <div className="cms-bar"><h1>Content</h1><button onClick={()=>create('Blog')}>+ New blog</button><button onClick={()=>create('Work')}>+ New work</button></div>
-      <div className="cms-bar">{['All','Blog','Work'].map(k=><button key={k} aria-pressed={filter===k} onClick={()=>select(k)}>{k} · {rows.filter(e=>k==='All'||e.kind===k).length}</button>)}
+      <div className="cms-bar">{['All','Blog','Work'].map(k=><button key={k} aria-pressed={filter===k} onClick={()=>select(k)}>{k} ({rows.filter(e=>k==='All'||e.kind===k).length})</button>)}
       <input type="search" placeholder="Search content" aria-label="Search content" value={query} onChange={e=>search(e.target.value)}/></div>
       {!visible.length && <div className="cms-empty"><h2>{rows.length?'No matches':'Your first story starts here.'}</h2>{!rows.length && 'Choose New blog or New work to start a draft.'}</div>}
       {visible.map(e=><div key={e.id} className="cms-row">
