@@ -59,7 +59,7 @@ button { font: inherit; }
 
 .page-container { width: min(100%, 1600px); min-height: 58dvh; margin: 0 auto; padding: 0 clamp(24px, 6.25vw, 100px); }
 
-.site-footer { display: grid; grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr); margin-top: auto; min-height: 620px; }
+.site-footer { display: grid; grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr); margin-top: 64px; min-height: 620px; }
 .site-footer__links { display: flex; flex-direction: column; justify-content: space-between; padding: 72px clamp(24px, 5.6vw, 72px) 68px; background: #f8f8f6; }
 .footer-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; max-width: 360px; }
 .footer-nav__column { display: grid; gap: 20px; }

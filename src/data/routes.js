@@ -71,6 +71,11 @@ export const routeLoaders = {
     () => import('../pages/faq/FaqPage.jsx'),
     'FaqPage',
   ),
+
+  '/privacy-policy': loadPage(
+    () => import('../pages/privacy-policy/PrivacyPolicyPage.jsx'),
+    'PrivacyPolicyPage',
+  ),
 }
 
 export const migratedRoutes = Object.keys(routeLoaders)

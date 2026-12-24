@@ -79,6 +79,7 @@
   background: var(--contact-accent);
 }
 
+.contact-join:hover, .contact-emails a:hover { text-decoration: underline; }
 
 .contact-form, .contact-form__fields { display: flex; flex-direction: column; gap: 16px; }
 .contact-form { align-items: flex-end; }
