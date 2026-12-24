@@ -29,7 +29,7 @@ button { font: inherit; }
 
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 80px; }
 .brand-mark { display: inline-flex; align-items: center; gap: 10px; width: fit-content; }
-.brand-mark__logo { display: block; width: min(280px, 48vw); height: auto; }
+.brand-mark__logo { display: block; width: min(232px, 48vw); height: auto; }
 .brand-mark__icon { display: block; width: 92px; height: 92px; object-fit: contain; }
 .brand-mark__name { font-family: Poppins, "Poppins Placeholder", sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -1.1px; white-space: nowrap; }
 
@@ -83,7 +83,7 @@ button { font: inherit; }
 
 @media (max-width: 700px) {
   .site-header { padding: 17px 24px; }
-  .brand-mark__logo { width: min(196px, 57vw); }
+  .brand-mark__logo { width: min(187px, 57vw); }
   .brand-mark__name { font-size: 19px; }
   .desktop-nav { display: none; }
   .mobile-nav { padding: 36px; }
