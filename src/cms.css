@@ -29,7 +29,7 @@
 .cms-row img{width:76px;height:64px;object-fit:cover}
 .cms-row span{background:#efefeb;border-radius:20px;padding:6px 14px;font-size:12px}
 .cms-view-link{display:inline-block;border:1px solid #ddd;border-radius:10px;padding:11px 26px;background:white;color:#262626;text-decoration:none;font:inherit}
-.cms-view-link,.cms-row > button{font-size:14px}
+.cms-view-link,.cms-row > button{font-size:14px;font-weight:500}
 .cms-bar input[type=search]{font-size:14px}
 .cms-admin form{max-width:810px;padding:clamp(16px,4vw,54px)}
 .cms-admin fieldset{border:none;padding:0;min-width:0}
