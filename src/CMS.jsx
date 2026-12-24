@@ -140,7 +140,7 @@ export default function CMS({admin,kind,slug}) {
         <label>Template<select value={entry.template} onChange={e=>update({template:e.target.value})}>{templates.Blog.map(t=><option key={t}>{t}</option>)}</select></label>
       )}
       {field('credit',entry.kind==='Blog'?'Author':'Client')}
-      {entry.kind==='Work' ? <label>Categories<select multiple value={Array.isArray(entry.content.category)?entry.content.category:entry.content.category?[entry.content.category]:[]} onChange={event=>content({category:Array.from(event.target.selectedOptions,option=>option.value)})}>{workCategories.map(item=><option key={item} value={item}>{item}</option>)}</select><small>Hold Command (Mac) or Ctrl (Windows) to select multiple.</small></label> : field('category','Category')}
+      {entry.kind==='Work' ? <fieldset><legend>Categories</legend><div className="cms-admin-category-tabs">{workCategories.map(item=>{const selected=Array.isArray(entry.content.category)?entry.content.category:entry.content.category?[entry.content.category]:[];return <button key={item} type="button" className={selected.includes(item)?'is-active':''} aria-pressed={selected.includes(item)} onClick={()=>content({category:selected.includes(item)?selected.filter(value=>value!==item):[...selected,item]})}>{item}</button>})}</div></fieldset> : field('category','Category')}
       {field('summary','Summary')}
       {entry.kind==='Work' && <div className="cms-meta-fields">{field('domain','Domain')}{field('geography','Geography')}{field('year','Year')}</div>}
       <label>Cover image · public upload<input type="file" accept="image/*" onChange={e=>{
