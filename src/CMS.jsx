@@ -103,7 +103,7 @@ export default function CMS({admin,kind,slug}) {
       {!visible.length && <div className="cms-empty"><h2>{rows.length?'No matches':'Your first story starts here.'}</h2>{!rows.length && 'Choose New blog or New work to start a draft.'}</div>}
       {visible.map(e=><div key={e.id} className="cms-row">
         {e.content.cover && <img src={e.content.cover} alt=""/>}
-        <div><strong>{e.title}</strong><br/><small>{e.kind} / {templateLabel(e.template)} · {new Date(e.updated).toLocaleDateString()}</small></div>
+        <div><strong>{e.title}</strong><br/><small>{(Array.isArray(e.content.category)?e.content.category.join(' · '):e.content.category || 'Uncategorized')} · {new Date(e.updated).toLocaleDateString()}</small></div>
         <span>{e.status}</span>{e.status==='Published' && <a href={link(e)}>View ↗</a>}
         <button onClick={()=>edit(e)}>Edit</button>
       </div>)}

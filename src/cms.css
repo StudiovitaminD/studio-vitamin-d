@@ -24,6 +24,7 @@
 .cms-empty{text-align:center;padding:90px 18px}
 .cms-row div{flex:1;overflow-wrap:anywhere}
 .cms-row strong{font-weight:600}
+.cms-row small{font-size:12px}
 .cms-row img{width:76px;height:64px;object-fit:cover}
 .cms-row span{background:#efefeb;border-radius:20px;padding:6px 14px;font-size:14px}
 .cms-admin form{max-width:810px;padding:clamp(16px,4vw,54px)}
