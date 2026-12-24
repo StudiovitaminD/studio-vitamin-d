@@ -1,6 +1,5 @@
 import { lazy, Suspense } from 'react'
 import { SiteLayout } from './components/SiteLayout.jsx'
-<<<<<<< ours
 import { AshwinPage } from './pages/AshwinPage.jsx'
 import { ParagPage } from './pages/ParagPage.jsx'
 import { EventsPage } from './pages/EventsPage.jsx'
