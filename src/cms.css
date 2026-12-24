@@ -19,7 +19,7 @@
 .cms-admin button:not([aria-pressed]):last-child{background:#ff9326;color:#191919;border-color:transparent}
 .cms-admin button:disabled{opacity:.6}
 .cms-bar{margin-bottom:28px}
-.cms-bar h1{font-weight:500}
+.cms-bar h1{font-size:40px;font-weight:500}
 .cms-empty,.cms-row,.cms-admin form{background:white;padding:24px;border-radius:16px;margin:10px auto}
 .cms-empty{text-align:center;padding:90px 18px}
 .cms-row div{flex:1;overflow-wrap:anywhere}
