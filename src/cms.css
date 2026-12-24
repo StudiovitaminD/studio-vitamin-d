@@ -27,6 +27,7 @@
 .cms-row small{font-size:12px}
 .cms-row img{width:76px;height:64px;object-fit:cover}
 .cms-row span{background:#efefeb;border-radius:20px;padding:6px 14px;font-size:14px}
+.cms-view-link{display:inline-block;border:1px solid #ddd;border-radius:10px;padding:11px 16px;background:white;color:#262626;text-decoration:none;font:inherit}
 .cms-admin form{max-width:810px;padding:clamp(16px,4vw,54px)}
 .cms-admin fieldset{border:none;padding:0;min-width:0}
 .cms-templates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:8px}
