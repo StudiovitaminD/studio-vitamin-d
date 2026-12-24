@@ -151,7 +151,6 @@ export default function CMS({admin,kind,slug}) {
       {entry.kind==='Work' && entry.template==='Case study' && <div className="cms-template-fields">
         {field('bannerVideo','Banner video URL')}
         {field('boardLogo','Board logo URL')}
-        {field('about','About',true)}
         {field('objective','Objective',true)}
         {field('researchStrategyTitle','Research / Strategy title')}
         {field('strategyHighlightTitle','Strategy highlight title')}
