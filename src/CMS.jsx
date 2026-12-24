@@ -4,7 +4,7 @@ import './cms.css'
 
 const templates = {Blog:['Article','Feature'], Work:['Case study','Gallery']}
 const workCategories = ['Brand Experience Elevation','Branding & Strategy','Communication Design','Campaign Planning','Design Audit & UX Research','Design Systems','Digital Twin Solutions','Gamified Immersive Solutions','Motion Design','UX & UI','Virtual Showrooms & Training','Web & App development']
-const templateLabel = template => ({'Case study':'Template 1', Gallery:'Template 2'})[template] ?? template
+const templateLabel = template => ({'Case study':'Communication Template', Gallery:'Template 2'})[template] ?? template
 const statuses = ['Draft','In review','Published','Archived']
 const link = e => (e.kind==='Blog'?'/blogs/':'/case-study/') + e.slug
 const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
@@ -149,6 +149,24 @@ export default function CMS({admin,kind,slug}) {
       }}/></label>
       {entry.content.cover && <><img width="160" src={entry.content.cover} alt=""/>{field('alt','Cover description')}</>}
       {entry.template==='Case study' && field('challenge','Challenge',true)}
+      {entry.kind==='Work' && entry.template==='Case study' && <div className="cms-template-fields">
+        {field('bannerVideo','Banner video URL')}
+        {field('boardLogo','Board logo URL')}
+        {field('about','About',true)}
+        {field('objective','Objective',true)}
+        {field('researchStrategyTitle','Research / Strategy title')}
+        {field('strategyHighlightTitle','Strategy highlight title')}
+        {field('strategySubtitle','Strategy subtitle')}
+        {field('strategyDescription','Strategy description',true)}
+        {field('strategyImage1','Strategy image 1 URL')}
+        {field('strategyImage2','Strategy image 2 URL')}
+        {field('processVisualLanguage','Process / visual language')}
+        {field('processVisualDescription','Process / visual description',true)}
+        {field('processVisualImage1','Process / visual image 1 URL')}
+        {field('processVisualLanguage2','Process / visual language 2')}
+        {field('processVisualDescription2','Process / visual description 2',true)}
+        {field('processVisualImage2','Process / visual image 2 URL')}
+      </div>}
       {field('body',entry.kind==='Blog'?'Article text':'Project description',true)}
       {entry.template==='Case study' && field('outcome','Outcome',true)}
       <label>Gallery · public uploads<input type="file" multiple accept="image/*" onChange={e=>{
