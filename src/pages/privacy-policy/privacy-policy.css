@@ -1,0 +1,101 @@
+.privacy-page {
+  --privacy-container-gutter: clamp(24px, 6.25vw, 100px);
+  --privacy-gutter: 80px;
+  --privacy-header-height: 92px;
+  margin-inline: calc(-1 * var(--privacy-container-gutter));
+  color: #272727;
+  overflow: clip;
+}
+
+.privacy-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 32px;
+  min-height: max(0px, calc(100vh - var(--privacy-header-height)));
+  padding: 40px var(--privacy-gutter);
+}
+
+.privacy-hero__heading,
+.privacy-hero__intro {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.privacy-hero__heading { gap: 16px; }
+
+.privacy-hero__label {
+  margin: 0;
+  color: #959595;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.privacy-hero h1 {
+  margin: 0;
+  font-size: 90px;
+  font-weight: 500;
+  line-height: 100px;
+  letter-spacing: -1px;
+}
+
+.privacy-hero__intro {
+  width: min(956px, 100%);
+  gap: 8px;
+  font-size: 24px;
+  line-height: 36px;
+  font-weight: 400;
+  overflow-wrap: break-word;
+}
+
+.privacy-hero__intro p { margin: 0; }
+
+.privacy-hero__pattern {
+  position: absolute;
+  right: -178px;
+  bottom: 40px;
+  width: 357px;
+  height: 297px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.privacy-sections {
+  display: grid;
+  gap: 32px;
+  padding: 64px var(--privacy-gutter) 0;
+}
+
+.privacy-sections .faq-item { width: min(958px, 100%); }
+
+@media (810px <= width < 1280px) {
+  .privacy-page { --privacy-gutter: 64px; --privacy-top: 108px; }
+  .privacy-hero h1 { font-size: 64px; line-height: 76px; }
+  .privacy-hero__intro { font-size: 20px; line-height: 30px; }
+}
+
+@media (width < 1280px) {
+  .privacy-hero {
+    min-height: 0;
+    padding-top: max(0px, calc(var(--privacy-top) - var(--privacy-header-height)));
+    justify-content: flex-start;
+  }
+  .privacy-hero__pattern { display: none; }
+  .privacy-sections { gap: 16px; padding-block: 40px; }
+  .privacy-sections .faq-item { width: 100%; }
+}
+
+@media (width < 810px) {
+  .privacy-page { --privacy-gutter: 32px; --privacy-top: 100px; }
+  .privacy-hero__label { font-size: 18px; line-height: 24px; }
+  .privacy-hero h1 { font-size: 48px; line-height: 56px; }
+  .privacy-hero__intro { font-size: 18px; line-height: 28px; }
+}
+
+@media (max-width: 700px) {
+  .privacy-page { --privacy-container-gutter: 24px; }
+}
