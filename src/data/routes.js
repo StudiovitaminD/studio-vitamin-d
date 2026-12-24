@@ -36,6 +36,41 @@ export const routeLoaders = {
     () => import('../pages/service-detail/IdeaToProductPage.jsx'),
     'IdeaToProductPage',
   ),
+
+  '/ashwin': loadPage(
+    () => import('../pages/AshwinPage.jsx'),
+    'AshwinPage',
+  ),
+
+  '/parag': loadPage(
+    () => import('../pages/ParagPage.jsx'),
+    'ParagPage',
+  ),
+
+  '/events': loadPage(
+    () => import('../pages/EventsPage.jsx'),
+    'EventsPage',
+  ),
+
+  '/careers': loadPage(
+    () => import('../pages/CareersPage.jsx'),
+    'CareersPage',
+  ),
+
+  '/terms-of-use': loadPage(
+    () => import('../pages/TermsOfUsePage.jsx'),
+    'TermsOfUsePage',
+  ),
+
+  '/contact': loadPage(
+    () => import('../pages/contact/ContactPage.jsx'),
+    'ContactPage',
+  ),
+
+  '/faq': loadPage(
+    () => import('../pages/faq/FaqPage.jsx'),
+    'FaqPage',
+  ),
 }
 
 export const migratedRoutes = Object.keys(routeLoaders)
