@@ -66,7 +66,7 @@ export default function CMS({admin,kind,slug}) {
       {!rows.length && <p>No published entries yet.</p>}
       <div className="cms-grid cms-work-grid">{rows.filter(e=>category==='All'||(Array.isArray(e.content.category)?e.content.category:[e.content.category]).includes(category)).map(e=><a key={e.id} href={link(e)}>
         {e.content.cover && <img src={e.content.cover} alt={e.content.alt||''}/>}
-        <small>{Array.isArray(e.content.category)?e.content.category.join(' · '):e.content.category}</small><h2>{e.title}</h2>{e.content.summary}
+        <small>{Array.isArray(e.content.category)?e.content.category.join(' · '):e.content.category}</small><h2>{e.title}</h2>
       </a>)}</div></>)}
   </main>
 
