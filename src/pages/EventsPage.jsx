@@ -1,4 +1,5 @@
 import '../styles/events.css'
+import { LetsTalkCTA } from '../components/LetsTalkCTA.jsx'
 import heroAccent from '../../Assets/orange Vector.svg'
 
 const imageRoot = 'https://framerusercontent.com/images/'
@@ -36,7 +37,7 @@ export function EventsPage() {
         {eventColumns.map((column, columnIndex) => (
           <div className={`events-gallery__column events-gallery__column--${columnIndex + 1}`} key={columnIndex}>
             {column.map((image) => <img key={image} src={`${imageRoot}${image}?width=1200`} alt="Aika ho aika event moment" />)}
-            {columnIndex === 0 && <a className="events-gallery__talk" href="/contact"><span aria-hidden="true">↗</span><strong>let’s<br />talk</strong></a>}
+            {columnIndex === 0 && <LetsTalkCTA variant="events" />}
           </div>
         ))}
       </section>

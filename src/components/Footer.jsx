@@ -1,4 +1,5 @@
 import { BrandMark } from './BrandMark.jsx'
+import { LetsTalkCTA } from './LetsTalkCTA.jsx'
 import footerAccent from '../../Assets/Vector.svg'
 
 const navigation = [
@@ -41,12 +42,7 @@ export function Footer() {
 
       <section className="site-footer__contact" aria-labelledby="footer-contact-title">
         <h2 id="footer-contact-title">great things start with<br />a conversation !</h2>
-        <a className="talk-button" href="/contact">
-          <svg viewBox="0 0 640 640" aria-hidden="true">
-            <path d="M342.6 41.4C330.1 28.9 309.8 28.9 297.3 41.4L169.3 169.4C156.8 181.9 156.8 202.2 169.3 214.7C181.8 227.2 202.1 227.2 214.6 214.7L288 141.3L288 576C288 593.7 302.3 608 320 608C337.7 608 352 593.7 352 576L352 141.3L425.4 214.7C437.9 227.2 458.2 227.2 470.7 214.7C483.2 202.2 483.2 181.9 470.7 169.4L342.7 41.4z" />
-          </svg>
-          let’s<br />talk
-        </a>
+        <LetsTalkCTA variant="footer" />
         <div className="social-links">
           <a href="https://www.instagram.com/studiovitamind/" aria-label="Studio Vitamin-D on Instagram">
             <svg viewBox="0 0 640 640" aria-hidden="true">

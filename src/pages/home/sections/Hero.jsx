@@ -1,4 +1,4 @@
-import { HomeText } from '../components/HomeText.jsx'
+import { LetsTalkCTA } from '../../../components/LetsTalkCTA.jsx'
 import { BackgroundImage } from '../components/BackgroundImage.jsx'
 // Migrated from the studio-owned published Framer homepage.
 // Original responsive layout class names are retained for visual parity.
@@ -19,18 +19,7 @@ export function DesktopHero() {
             <BackgroundImage decoding="async" loading="lazy" width={"92"} height={"92"} src={"/assets/kEKiQHWoQeEog4MRmqf0UAy7KxU-b7436277.png"} alt="info"  />
           </div>
           <div className="framer-11ttzbn-container">
-            <a className="framer-7pJcn framer-1cexvoy framer-v-1cexvoy framer-1nbbulq" href="/contact" style={{"backgroundColor": "rgb(52, 52, 52)", "height": "100%", "width": "100%", "borderTopLeftRadius": "48px"}}>
-              <div className="framer-s000si">
-                <div data-framer-component-type="SVG" className="framer-1serp4g" aria-hidden={"true"} style={{"imageRendering": "pixelated", "flexShrink": "0", "backgroundSize": "100% 100%", "backgroundImage": "url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 xmlns:xlink=%22http://www.w3.org/1999/xlink%22 viewBox=%220 0 24 25%22><path d=%22M 20.037 3.656 C 18.189 5.352 15.366 8.105 10.724 12.728 C 6.082 17.352 4.588 19.049 1.468 22.15 C 1.3 22.318 1.167 22.516 1 22.685%22 fill=%22transparent%22 stroke-width=%223%22 stroke=%22rgb(255,255,255)%22 stroke-linecap=%22round%22 stroke-miterlimit=%2210%22 stroke-dasharray=%22%22><\/path><path d=%22M 6 1.5 C 5.172 1.5 4.5 2.172 4.5 3 C 4.5 3.829 5.172 4.5 6 4.5 L 6 3 Z M 11.462 3 L 11.462 4.5 Z M 20.627 3 L 22.126 3.023 C 22.133 2.621 21.977 2.234 21.695 1.947 C 21.413 1.661 21.028 1.5 20.626 1.5 Z M 20.627 12.116 L 19.128 12.177 L 19.128 12.192 L 19.129 12.207 Z M 19.134 17.729 C 19.218 18.553 19.953 19.154 20.778 19.07 C 21.602 18.987 22.202 18.251 22.119 17.427 L 20.627 17.578 Z M 6 3 L 6 4.5 C 8.25 4.5 9.534 4.5 11.462 4.5 L 11.462 3 L 11.462 1.5 C 9.535 1.5 8.249 1.5 6 1.5 Z M 11.462 3 L 11.462 4.5 C 15.103 4.501 17.395 4.501 18.776 4.5 C 19.466 4.5 19.929 4.5 20.219 4.5 C 20.364 4.5 20.466 4.5 20.532 4.5 C 20.565 4.5 20.589 4.5 20.604 4.5 C 20.612 4.5 20.618 4.5 20.622 4.5 C 20.624 4.5 20.625 4.5 20.626 4.5 C 20.626 4.5 20.627 4.5 20.627 4.5 C 20.627 4.5 20.627 4.5 20.627 4.5 C 20.627 4.5 20.627 4.5 20.627 4.5 C 20.627 4.5 20.627 4.5 20.627 3 C 20.626 1.5 20.626 1.5 20.626 1.5 C 20.626 1.5 20.626 1.5 20.626 1.5 C 20.626 1.5 20.626 1.5 20.626 1.5 C 20.625 1.5 20.625 1.5 20.625 1.5 C 20.624 1.5 20.622 1.5 20.62 1.5 C 20.617 1.5 20.611 1.5 20.603 1.5 C 20.588 1.5 20.564 1.5 20.531 1.5 C 20.465 1.5 20.363 1.5 20.218 1.5 C 19.928 1.5 19.466 1.5 18.775 1.5 C 17.395 1.501 15.104 1.501 11.462 1.5 Z M 20.627 3 C 19.127 2.977 19.127 2.977 19.127 2.977 C 19.127 2.977 19.127 2.977 19.127 2.978 C 19.127 2.978 19.127 2.978 19.127 2.979 C 19.127 2.979 19.127 2.981 19.127 2.982 C 19.127 2.986 19.127 2.99 19.126 2.997 C 19.126 3.01 19.126 3.029 19.126 3.054 C 19.125 3.103 19.124 3.176 19.123 3.27 C 19.12 3.457 19.116 3.728 19.112 4.06 C 19.105 4.723 19.095 5.634 19.089 6.623 C 19.076 8.586 19.075 10.902 19.128 12.177 L 20.627 12.116 L 22.125 12.054 C 22.076 10.863 22.076 8.62 22.089 6.642 C 22.095 5.661 22.104 4.755 22.112 4.095 C 22.116 3.765 22.12 3.497 22.122 3.311 C 22.124 3.218 22.125 3.146 22.125 3.097 C 22.126 3.073 22.126 3.054 22.126 3.042 C 22.126 3.035 22.126 3.031 22.126 3.027 C 22.126 3.026 22.126 3.025 22.126 3.024 C 22.126 3.024 22.126 3.023 22.126 3.023 C 22.126 3.023 22.126 3.023 22.126 3.023 C 22.126 3.023 22.126 3.023 20.627 3 Z M 20.627 12.116 L 19.129 12.207 C 19.196 13.295 19.142 13.982 19.094 14.756 C 19.043 15.565 19.002 16.426 19.134 17.729 L 20.627 17.578 L 22.119 17.427 C 22.01 16.354 22.042 15.676 22.088 14.943 C 22.136 14.175 22.203 13.319 22.124 12.024 Z%22 fill=%22rgb(255,255,255)%22><\/path><\/svg>')"}} />
-              </div>
-              <div className="framer-1j0w81e" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(255, 147, 38)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                <HomeText size="28px" weight="600" tracking="0.01em" leading="42px" color="var(--extracted-r6o4lv, rgb(255, 147, 38))">
-                  {"let’s "}
-                  <br className="framer-text" />
-                  {"talk "}
-                </HomeText>
-              </div>
-            </a>
+            <LetsTalkCTA />
           </div>
         </div>
       </div>
@@ -144,18 +133,7 @@ export function TabletHero() {
         </div>
         <div className="ssr-variant hidden-pwet2z hidden-qtafkp hidden-72rtr7">
           <div className="framer-ioftz-container">
-            <a className="framer-7pJcn framer-1cexvoy framer-v-1issal4 framer-1nbbulq" href="/contact" style={{"backgroundColor": "rgb(52, 52, 52)", "height": "100%", "width": "100%", "borderTopLeftRadius": "24px"}}>
-              <div className="framer-s000si">
-                <div data-framer-component-type="SVG" className="framer-1serp4g" aria-hidden={"true"} style={{"imageRendering": "pixelated", "flexShrink": "0", "backgroundSize": "100% 100%", "backgroundImage": "url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 xmlns:xlink=%22http://www.w3.org/1999/xlink%22 viewBox=%220 0 24 25%22><path d=%22M 20.037 3.656 C 18.189 5.352 15.366 8.105 10.724 12.728 C 6.082 17.352 4.588 19.049 1.468 22.15 C 1.3 22.318 1.167 22.516 1 22.685%22 fill=%22transparent%22 stroke-width=%223%22 stroke=%22rgb(255,255,255)%22 stroke-linecap=%22round%22 stroke-miterlimit=%2210%22 stroke-dasharray=%22%22><\/path><path d=%22M 6 1.5 C 5.172 1.5 4.5 2.172 4.5 3 C 4.5 3.829 5.172 4.5 6 4.5 L 6 3 Z M 11.462 3 L 11.462 4.5 Z M 20.627 3 L 22.126 3.023 C 22.133 2.621 21.977 2.234 21.695 1.947 C 21.413 1.661 21.028 1.5 20.626 1.5 Z M 20.627 12.116 L 19.128 12.177 L 19.128 12.192 L 19.129 12.207 Z M 19.134 17.729 C 19.218 18.553 19.953 19.154 20.778 19.07 C 21.602 18.987 22.202 18.251 22.119 17.427 L 20.627 17.578 Z M 6 3 L 6 4.5 C 8.25 4.5 9.534 4.5 11.462 4.5 L 11.462 3 L 11.462 1.5 C 9.535 1.5 8.249 1.5 6 1.5 Z M 11.462 3 L 11.462 4.5 C 15.103 4.501 17.395 4.501 18.776 4.5 C 19.466 4.5 19.929 4.5 20.219 4.5 C 20.364 4.5 20.466 4.5 20.532 4.5 C 20.565 4.5 20.589 4.5 20.604 4.5 C 20.612 4.5 20.618 4.5 20.622 4.5 C 20.624 4.5 20.625 4.5 20.626 4.5 C 20.626 4.5 20.627 4.5 20.627 4.5 C 20.627 4.5 20.627 4.5 20.627 4.5 C 20.627 4.5 20.627 4.5 20.627 4.5 C 20.627 4.5 20.627 4.5 20.627 3 C 20.626 1.5 20.626 1.5 20.626 1.5 C 20.626 1.5 20.626 1.5 20.626 1.5 C 20.626 1.5 20.626 1.5 20.626 1.5 C 20.625 1.5 20.625 1.5 20.625 1.5 C 20.624 1.5 20.622 1.5 20.62 1.5 C 20.617 1.5 20.611 1.5 20.603 1.5 C 20.588 1.5 20.564 1.5 20.531 1.5 C 20.465 1.5 20.363 1.5 20.218 1.5 C 19.928 1.5 19.466 1.5 18.775 1.5 C 17.395 1.501 15.104 1.501 11.462 1.5 Z M 20.627 3 C 19.127 2.977 19.127 2.977 19.127 2.977 C 19.127 2.977 19.127 2.977 19.127 2.978 C 19.127 2.978 19.127 2.978 19.127 2.979 C 19.127 2.979 19.127 2.981 19.127 2.982 C 19.127 2.986 19.127 2.99 19.126 2.997 C 19.126 3.01 19.126 3.029 19.126 3.054 C 19.125 3.103 19.124 3.176 19.123 3.27 C 19.12 3.457 19.116 3.728 19.112 4.06 C 19.105 4.723 19.095 5.634 19.089 6.623 C 19.076 8.586 19.075 10.902 19.128 12.177 L 20.627 12.116 L 22.125 12.054 C 22.076 10.863 22.076 8.62 22.089 6.642 C 22.095 5.661 22.104 4.755 22.112 4.095 C 22.116 3.765 22.12 3.497 22.122 3.311 C 22.124 3.218 22.125 3.146 22.125 3.097 C 22.126 3.073 22.126 3.054 22.126 3.042 C 22.126 3.035 22.126 3.031 22.126 3.027 C 22.126 3.026 22.126 3.025 22.126 3.024 C 22.126 3.024 22.126 3.023 22.126 3.023 C 22.126 3.023 22.126 3.023 22.126 3.023 C 22.126 3.023 22.126 3.023 20.627 3 Z M 20.627 12.116 L 19.129 12.207 C 19.196 13.295 19.142 13.982 19.094 14.756 C 19.043 15.565 19.002 16.426 19.134 17.729 L 20.627 17.578 L 22.119 17.427 C 22.01 16.354 22.042 15.676 22.088 14.943 C 22.136 14.175 22.203 13.319 22.124 12.024 Z%22 fill=%22rgb(255,255,255)%22><\/path><\/svg>')"}} />
-              </div>
-              <div className="framer-1j0w81e" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(255, 147, 38)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                <HomeText size="18px" weight="600" tracking="0.01em" leading="24px" color="var(--extracted-r6o4lv, rgb(255, 147, 38))">
-                  {"let’s "}
-                  <br className="framer-text" />
-                  {"talk "}
-                </HomeText>
-              </div>
-            </a>
+            <LetsTalkCTA size="compact" />
           </div>
         </div>
       </div>

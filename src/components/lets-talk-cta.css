@@ -1,0 +1,162 @@
+.lets-talk-cta {
+  --cta-size: 180px;
+  --cta-radius: 48px;
+  --cta-padding: 16px;
+  --cta-font-size: 28px;
+  --cta-line-height: 42px;
+  --cta-tracking: .01em;
+  --cta-arrow-size: 24px;
+  --cta-arrow-inset: 32px;
+  --cta-arrow-color: #fff;
+  --cta-background: #343434;
+  --cta-border: 0;
+
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  width: var(--cta-size);
+  max-width: 100%;
+  aspect-ratio: 1;
+  padding: var(--cta-padding);
+  border: var(--cta-border);
+  border-radius: var(--cta-radius) 0 0;
+  background: var(--cta-background);
+  color: #ff9326;
+  font-size: var(--cta-font-size);
+  font-weight: 600;
+  line-height: var(--cta-line-height);
+  letter-spacing: var(--cta-tracking);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-radius 400ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.lets-talk-cta__arrow {
+  position: absolute;
+  top: var(--cta-arrow-inset);
+  right: var(--cta-arrow-inset);
+  width: var(--cta-arrow-size);
+  height: var(--cta-arrow-size);
+  color: var(--cta-arrow-color);
+  transition: transform 400ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.lets-talk-cta__label { display: block; }
+
+.lets-talk-cta:hover,
+.lets-talk-cta:focus-visible { border-radius: 0; }
+
+.lets-talk-cta:hover .lets-talk-cta__arrow,
+.lets-talk-cta:focus-visible .lets-talk-cta__arrow {
+  transform: translate(16px, -16px);
+}
+
+.lets-talk-cta:focus-visible {
+  outline: 2px solid #ff9326;
+  outline-offset: 4px;
+}
+
+/* The homepage hero and help section share the same geometry. */
+.lets-talk-cta--hero,
+.lets-talk-cta--help { font-family: var(--home-font-family, Poppins, sans-serif); }
+
+.lets-talk-cta--large:is(.lets-talk-cta--hero, .lets-talk-cta--help) .lets-talk-cta__arrow { height: 25px; }
+
+.lets-talk-cta--help {
+  --cta-arrow-color: rgb(255, 147, 39);
+  box-shadow: inset 0 0 0 1px rgb(254, 147, 37);
+}
+
+.lets-talk-cta--compact,
+.lets-talk-cta--tablet {
+  --cta-size: 120px;
+  --cta-radius: 24px;
+  --cta-padding: 12px;
+  --cta-font-size: 18px;
+  --cta-line-height: 24px;
+  --cta-arrow-inset: 20px;
+}
+
+.lets-talk-cta--tablet { --cta-size: 135px; }
+
+.lets-talk-cta--help:is(.lets-talk-cta--compact, .lets-talk-cta--tablet) {
+  --cta-padding: 8px;
+  --cta-line-height: 28px;
+  --cta-arrow-size: 16px;
+}
+
+.lets-talk-cta:is(.lets-talk-cta--compact, .lets-talk-cta--tablet):is(:hover, :focus-visible) .lets-talk-cta__arrow {
+  transform: translate(8px, -8px);
+}
+
+/* Footer and Events retain their original larger typography and artwork. */
+.lets-talk-cta--footer,
+.lets-talk-cta--events {
+  --cta-radius: 43px;
+  --cta-padding: 23px 16px;
+  --cta-font-size: 30px;
+  --cta-line-height: 1.4;
+  --cta-tracking: 1px;
+  --cta-arrow-size: 35px;
+}
+
+.lets-talk-cta--footer {
+  --cta-background: transparent;
+  --cta-border: 1px solid #ff9326;
+  --cta-arrow-color: #ff9326;
+  z-index: 1;
+}
+
+.lets-talk-cta--events { align-self: flex-end; }
+
+.lets-talk-cta--footer .lets-talk-cta__arrow,
+.lets-talk-cta--events .lets-talk-cta__arrow {
+  top: 23px;
+  right: 16px;
+  transform: translate(-20%, 20%);
+}
+
+.lets-talk-cta--footer .lets-talk-cta__arrow {
+  fill: currentColor;
+  transform: translate(-20%, 20%) rotate(45deg);
+}
+
+.lets-talk-cta--events .lets-talk-cta__arrow {
+  font-size: 35px;
+  line-height: 1;
+  text-align: center;
+}
+
+.lets-talk-cta--footer:is(:hover, :focus-visible) .lets-talk-cta__arrow { transform: rotate(45deg); }
+.lets-talk-cta--events:is(:hover, :focus-visible) .lets-talk-cta__arrow { transform: translate(0, 0); }
+
+@media (max-width: 520px) {
+  .lets-talk-cta--events {
+    --cta-padding: 12px;
+    --cta-font-size: 23px;
+    --cta-arrow-size: 27px;
+    --cta-radius: 30px;
+  }
+
+  .lets-talk-cta--events .lets-talk-cta__arrow {
+    top: 12px;
+    right: 12px;
+    font-size: 27px;
+  }
+}
+
+@media (max-width: 700px) {
+  .lets-talk-cta--footer {
+    --cta-size: 145px;
+    --cta-radius: 36px;
+    --cta-font-size: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lets-talk-cta,
+  .lets-talk-cta__arrow { transition: none; }
+}
