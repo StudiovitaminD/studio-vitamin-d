@@ -35,7 +35,7 @@ function renderHead(seo) {
   return shell.replace(/<\/head>/i, () => `\n${tags.join('\n')}\n</head>`)
 }
 
-const pages = new Map([...staticRoutes, ...routeAliases, '/cms'].map(route => [route, getPageSEO(route)]))
+const pages = new Map([...staticRoutes, ...routeAliases, '/cms', '/404', '/case-study/404'].map(route => [route, getPageSEO(route)]))
 const entriesFile = option('--cms-json')
 if (entriesFile) {
   const entries = JSON.parse(await readFile(resolve(entriesFile), 'utf8'))
@@ -60,6 +60,8 @@ const fallback = getPageSEO('/')
 fallback.url = undefined
 fallback.structuredData = null
 await writeFile(join(outDir, '200.html'), renderHead(fallback))
+// Serve this shell with HTTP 404 for unknown non-CMS paths.
+await writeFile(join(outDir, '404.html'), renderHead(getPageSEO('/404')))
 
 const canonicalUrls = [...new Set([...pages.values()].filter(seo => !seo.noindex && seo.url).map(seo => seo.url))]
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

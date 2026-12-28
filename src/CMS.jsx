@@ -1,7 +1,8 @@
 import {useState,useEffect} from 'react'
 import {demo, signedIn, login, logout, list, save, upload} from './content'
 import {BrandMark} from './components/BrandMark.jsx'
-import { getPageSEO } from './data/seo.mjs'
+import { NotFoundPage } from './pages/not-found/NotFoundPage.jsx'
+import { getNotFoundSEO, getPageSEO } from './data/seo.mjs'
 import { applyPageSEO } from './hooks/usePageMetadata.js'
 import './cms.css'
 
@@ -58,13 +59,13 @@ export default function CMS({admin,kind,slug}) {
   },[authorized,kind,slug,admin])
   useEffect(()=>{
     if (admin || !slug || !rows) return
-    const seo = getPageSEO(window.location.pathname, rows[0])
-    if (!rows.length) { seo.noindex = true; seo.structuredData = null }
+    const seo = rows.length ? getPageSEO(window.location.pathname, rows[0]) : getNotFoundSEO()
     applyPageSEO(seo)
   },[rows,slug,admin])
   const notice=error && <p role="alert">{error}</p>
+  if (!admin && slug && rows && !rows.length && !error) return <NotFoundPage />
   if(!admin) return <div className="cms-public">
-    {notice || (!rows?'Loading…':slug ? rows.length?<Detail entry={rows[0]}/>:'Page unavailable.' :
+    {notice || (!rows?'Loading…':slug ? <Detail entry={rows[0]}/> :
       <><h1>{kind==='Blog'?'blog':'work'}</h1>
       {kind==='Work' && <div className="cms-category-tabs" role="tablist" aria-label="Work categories">
         {['All',...workCategories].map(item=><button key={item} className={category===item?'is-active':''} onClick={()=>selectCategory(item)}>{item}</button>)}

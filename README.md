@@ -73,3 +73,11 @@ The homepage uses `gsap`, `@gsap/react`, ScrollTrigger and Flip (bundled with GS
 To adjust the card pace, edit `--home-four-stage-height` and `--home-three-stage-height` in `src/pages/home/home.css`, and `CARD_SLIDE_DURATION` (seconds) in `src/pages/home/animations/scrollScenes.js`. ScrollTrigger recreates its scene triggers at the site's existing responsive breakpoints. No global scroll hijacking or router changes are necessary.
 
 The published homepage at https://www.vitamin-d.in/ was used as the motion reference. The responsive layout, existing content, and earlier gallery timing are preserved rather than importing the Framer animation runtime.
+
+
+## 404 handling
+
+Unknown paths and confirmed missing CMS details render the shared, responsive
+404 page inside the existing SiteLayout. The production build now automatically
+runs the existing SEO generator, including a noindex `dist/404.html` shell.
+See SEO-SETUP.md for host-specific routing and HTTP status guidance.

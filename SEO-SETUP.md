@@ -46,8 +46,15 @@ Configure hosting to prioritize existing static route files
 use the generated neutral 200.html fallback, not the root index.html (whose
 canonical is the homepage). Hosting configuration is provider-specific; test
 both slash and non-slash URLs. The canonical origin deliberately uses www.
-Return a real HTTP 404 for unknown URLs wherever hosting permits; existing
-client-side homepage fallback is retained but is noindexed in JavaScript.
+For unknown non-CMS paths, configure the host to serve `dist/404.html` with
+HTTP status 404. The React fallback renders the custom 404 page at the original
+URL, without a canonical or JSON-LD and with a noindex directive. If the host
+uses a generic SPA rewrite, the 404 UI still renders but the server may return
+HTTP 200. Keep exactly one-segment CMS detail routes under /blogs, /blog,
+/case-study and /work routed to 200.html when no generated shell exists; the CMS
+checks live published entries, and confirmed missing entries display the same
+404 UI. A true HTTP 404 for unknown CMS slugs requires a server-side lookup or
+a published-route manifest used by the hosting layer.
 The admin /cms shell has noindex; do not disallow it in robots.txt if you
 want crawlers to read the noindex directive. Authentication must remain on.
 

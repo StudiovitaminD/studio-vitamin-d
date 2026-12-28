@@ -123,12 +123,26 @@ const website = {
   publisher: { '@id': organization['@id'] },
 }
 
+export function isNotFoundPath(path) {
+  return ['/404', '/404.html', '/case-study/404'].includes(canonicalPath(path))
+}
+
+export const getNotFoundSEO = () => ({
+  title: '404 – Page Not Found | Studio Vitamin D',
+  description: 'The requested page could not be found.',
+  type: 'website',
+  noindex: true,
+  structuredData: null,
+})
+
 export function getPageSEO(path, entry) {
+  if (isNotFoundPath(path)) return getNotFoundSEO()
   const canonical = canonicalPath(path)
   const collection = /^\/(blogs|case-study)\/([^/]+)$/.exec(canonical)
   const isAdmin = canonical === '/cms'
   const isKnown = Object.hasOwn(pageMetadata, canonical)
   const isPublic = isKnown || Boolean(collection)
+  if (!isPublic && !isAdmin) return getNotFoundSEO()
   const fallback = collection ? pageMetadata['/' + collection[1]] : pageMetadata['/']
   const base = isKnown ? pageMetadata[canonical] : fallback
   const hasEntry = Boolean(collection && entry?.title && entry?.status === 'Published')
