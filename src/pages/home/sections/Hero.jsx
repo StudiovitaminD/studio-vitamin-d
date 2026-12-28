@@ -1,9 +1,10 @@
 import { LetsTalkCTA } from '../../../components/LetsTalkCTA.jsx'
+import { HeroInfoTrigger } from '../components/HeroInfo.jsx'
 import { BackgroundImage } from '../components/BackgroundImage.jsx'
 // Migrated from the studio-owned published Framer homepage.
 // Original responsive layout class names are retained for visual parity.
 
-export function DesktopHero() {
+export function DesktopHero({ onOpenInfo }) {
   return (
     <div className="framer-1hlasad hidden-pwet2z hidden-1mienm0" data-framer-name={"Hero"} id="home-hero">
       <div className="framer-drc89x" data-framer-appear-id="drc89x" style={{"opacity": "1", "transform": "none"}}>
@@ -15,9 +16,7 @@ export function DesktopHero() {
             <p dir="auto" style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "90px", "--framer-font-weight": "500", "--framer-letter-spacing": "-1px", "--framer-line-height": "100px", "--framer-text-color": "rgb(52, 52, 52)"}} className="framer-text">{"Crafting Delight."}</p>
             <p dir="auto" style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "90px", "--framer-font-weight": "500", "--framer-letter-spacing": "-1px", "--framer-line-height": "100px", "--framer-text-color": "rgb(52, 52, 52)"}} className="framer-text">{"Delivering Impact"}</p>
           </div>
-          <div className="framer-9hh02l" id="9hh02l" tabIndex={0}>
-            <BackgroundImage decoding="async" loading="lazy" width={"92"} height={"92"} src={"/assets/kEKiQHWoQeEog4MRmqf0UAy7KxU-b7436277.png"} alt="info"  />
-          </div>
+          <HeroInfoTrigger className="framer-9hh02l" onOpen={onOpenInfo} />
           <div className="framer-11ttzbn-container">
             <LetsTalkCTA />
           </div>
@@ -58,7 +57,7 @@ export function DesktopHero() {
   );
 }
 
-export function MobileHero() {
+export function MobileHero({ onOpenInfo }) {
   return (
     <div className="framer-3zkvh6 hidden-72rtr7 hidden-1mienm0 hidden-qtafkp" data-framer-name={"Hero"} id="home-hero-mobile" tabIndex={0}>
       <div className="framer-sxv8zy" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
@@ -70,9 +69,7 @@ export function MobileHero() {
           <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "56px", "--framer-font-weight": "500", "--framer-letter-spacing": "-1px", "--framer-line-height": "64px", "--framer-text-color": "rgb(52, 52, 52)"}} className="framer-text">{"Delivering Impact"}</p>
         </div>
         <div className="ssr-variant hidden-1mienm0 hidden-qtafkp hidden-72rtr7">
-          <div className="framer-cfgy16" id="cfgy16" tabIndex={0}>
-            <BackgroundImage decoding="async" width={"92"} height={"92"} src={"/assets/kEKiQHWoQeEog4MRmqf0UAy7KxU-b7436277.png"} alt=""  />
-          </div>
+          <HeroInfoTrigger className="framer-cfgy16" onOpen={onOpenInfo} />
         </div>
       </div>
       <div className="framer-8b4koa" id="8b4koa" tabIndex={0}>
@@ -111,7 +108,7 @@ export function MobileHero() {
   );
 }
 
-export function TabletHero() {
+export function TabletHero({ onOpenInfo }) {
   return (
     <div className="framer-18fl5sq hidden-72rtr7 hidden-pwet2z hidden-qtafkp" data-framer-name={"Hero"} id="home-hero-ipad">
       <div className="framer-k9bhwe">
@@ -125,9 +122,7 @@ export function TabletHero() {
               <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "56px", "--framer-font-weight": "500", "--framer-letter-spacing": "-1px", "--framer-line-height": "64px", "--framer-text-color": "rgb(52, 52, 52)"}} className="framer-text">{"Delivering Impact"}</p>
             </div>
             <div className="ssr-variant hidden-pwet2z hidden-qtafkp hidden-72rtr7">
-              <div className="framer-10hntjn" id="10hntjn" tabIndex={0}>
-                <BackgroundImage decoding="async" width={"92"} height={"92"} src={"/assets/kEKiQHWoQeEog4MRmqf0UAy7KxU-b7436277.png"} alt=""  />
-              </div>
+              <HeroInfoTrigger className="framer-10hntjn" onOpen={onOpenInfo} />
             </div>
           </div>
         </div>

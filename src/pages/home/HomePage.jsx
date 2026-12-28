@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { HeroInfoDialog, useHeroInfo } from './components/HeroInfo.jsx'
 import { DesktopHero, MobileHero, TabletHero } from './sections/Hero.jsx'
 import { CompactServices, DesktopServices } from './sections/Services.jsx'
 import { CompactWork, DesktopWork } from './sections/Work.jsx'
@@ -22,12 +23,13 @@ import './home.css'
 export function HomePage() {
   const homeRef = useRef(null)
   useHomeInteractions(homeRef)
+  const { dialogRef, openInfo } = useHeroInfo()
 
   return (
     <div className="home-page" ref={homeRef}>
       <div className="framer-awXuX framer-72rtr7 home-page__canvas">
         <CompactServices />
-        <DesktopHero />
+        <DesktopHero onOpenInfo={openInfo} />
         <DesktopServices />
         <CompactWork />
         <MobileClients />
@@ -40,15 +42,16 @@ export function HomePage() {
         <DesktopHelp />
         <DesktopBlog />
         <DesktopStats />
-        <MobileHero />
+        <MobileHero onOpenInfo={openInfo} />
         <CompactAbout />
         <MobileHelp />
         <CompactBlog />
-        <TabletHero />
+        <TabletHero onOpenInfo={openInfo} />
         <TabletStats />
         <MobileStats />
       </div>
       <IconDefinitions />
+      <HeroInfoDialog dialogRef={dialogRef} />
       <dialog className="home-video-dialog" aria-label="Studio Vitamin-D showreel">
         <button type="button" className="home-video-dialog__close" aria-label="Close video">×</button>
         <video controls playsInline preload="metadata" />

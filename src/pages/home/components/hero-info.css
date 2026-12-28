@@ -1,0 +1,166 @@
+.hero-info-trigger {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.hero-info-trigger img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hero-info-trigger:focus-visible,
+.hero-info-dialog__close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Use the dialog top layer to stay above the sticky header and GSAP scenes. */
+.hero-info-dialog {
+  position: fixed;
+  inset: auto;
+  top: clamp(16px, calc(var(--info-anchor-y, 50dvh) - 321.5px), max(16px, calc(100dvh - 659px)));
+  left: clamp(16px, var(--info-anchor-x, 16px), max(16px, calc(100vw - 661px)));
+  width: min(645px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #ff9326;
+  color: #fff;
+  font-family: var(--home-font-family, Poppins, sans-serif);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.hero-info-dialog::backdrop { background: transparent; }
+
+html:has(.hero-info-dialog[open]) { overflow: hidden; }
+
+.hero-info-dialog[open] {
+  animation: hero-info-enter 300ms ease-out both;
+}
+
+@keyframes hero-info-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-info-dialog__panel {
+  position: relative;
+  min-height: 643px;
+  padding: 94px 52px 76px;
+}
+
+.hero-info-dialog__close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.hero-info-dialog__copy {
+  max-width: 281px;
+  font-size: 16px;
+  line-height: 27px;
+  font-weight: 500;
+}
+
+.hero-info-dialog__copy p { margin: 0; }
+.hero-info-dialog__copy p + p { margin-top: 27px; }
+
+.hero-info-dialog__panel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 62px;
+  left: 434px;
+  width: 1px;
+  background: rgba(255, 255, 255, .65);
+  pointer-events: none;
+}
+
+.hero-info-dialog__spectrum {
+  position: absolute;
+  bottom: 76px;
+  right: 52px;
+  width: 288px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 34px;
+}
+
+.hero-info-dialog__spectrum li {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 36px;
+}
+
+.hero-info-dialog__spectrum li span:first-child { text-align: right; }
+
+@media (max-width: 950px) {
+  .hero-info-dialog {
+    inset: 0;
+    margin: auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-info-dialog__panel {
+    min-height: 0;
+    padding: 64px 24px 32px;
+  }
+
+  .hero-info-dialog__close {
+    top: 12px;
+    right: 12px;
+  }
+
+  .hero-info-dialog__copy {
+    max-width: none;
+    font-size: 16px;
+    line-height: 25px;
+  }
+
+  .hero-info-dialog__panel::after { display: none; }
+
+  .hero-info-dialog__spectrum {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    margin-top: 28px;
+    font-size: clamp(15px, 4.5vw, 20px);
+    line-height: 30px;
+  }
+
+  .hero-info-dialog__spectrum li {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .hero-info-dialog__spectrum li span:first-child {
+    padding-right: 12px;
+    border-right: 1px solid rgba(255, 255, 255, .65);
+  }
+
+  .hero-info-dialog__spectrum li span:last-child { padding-left: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-info-dialog[open] { animation: none; }
+}
