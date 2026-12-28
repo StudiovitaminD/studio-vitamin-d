@@ -1,0 +1,68 @@
+/* Isolate sizing from page-level styles. */
+.dlight-responsive-panel,
+.dlight-responsive-panel * {
+    box-sizing: border-box;
+}
+.dlight-responsive-panel .dlight-messages {
+    min-width: 0;
+    min-height: 0;
+    flex: 1 1 0%;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y !important;
+    overscroll-behavior-y: contain;
+}
+/* Let fingers scroll chat messages, including when touching text or links. */
+.dlight-responsive-panel .dlight-messages * {
+    touch-action: pan-y;
+}
+.dlight-responsive-panel input {
+    min-width: 0;
+}
+
+/* Phones / narrow screens. Keep the whole panel on screen. */
+@media (max-width: 600px) {
+    .dlight-responsive-panel {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        height: min(590px, calc(100dvh - 24px)) !important;
+        max-height: calc(100dvh - 24px) !important;
+        right: 12px !important;
+        left: auto !important;
+        bottom: max(12px, env(safe-area-inset-bottom)) !important;
+        border-radius: 22px !important;
+    }
+    .dlight-responsive-panel .dlight-messages {
+        padding: 14px !important;
+    }
+    .dlight-responsive-panel .dlight-quick-wrap {
+        margin-left: 0 !important;
+    }
+    .dlight-responsive-panel .dlight-contextual-wrap {
+        margin-left: 0 !important;
+    }
+    .dlight-responsive-panel .dlight-input-wrap {
+        padding: 12px !important;
+        height: 78px !important;
+    }
+    .dlight-responsive-panel .dlight-input-field {
+        font-size: 16px !important; /* prevent iOS autofocus zoom */
+    }
+    .dlight-responsive-panel [data-dlight-header-identity] {
+        left: 12px !important;
+        width: calc(100% - 90px) !important;
+        gap: 8px !important;
+    }
+}
+@media (max-width: 359px) {
+    .dlight-responsive-panel {
+        width: calc(100vw - 16px) !important;
+        max-width: calc(100vw - 16px) !important;
+        right: 8px !important;
+        bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    }
+    .dlight-responsive-panel .dlight-messages {
+        padding: 10px !important;
+    }
+}
