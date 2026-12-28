@@ -3,6 +3,59 @@ import { BackgroundImage } from '../components/BackgroundImage.jsx'
 // Migrated from the studio-owned published Framer homepage.
 // Original responsive layout class names are retained for visual parity.
 
+const posts = [
+  {
+    "href": "/blogs/ai-ai-everywhere-not-a-drop-to-think",
+    "title": "Ai Ai everywhere ! Not a drop to think !",
+    "byline": "Ashwin C | Dec 17, 2026",
+    "image": {
+      "decoding": "async",
+      "loading": "lazy",
+      "width": "937",
+      "height": "452",
+      "sizes": "(min-width: 1920px) calc(420px * 0.9988), (min-width: 1280px) and (max-width: 1919.98px) calc(420px * 0.9988), (min-width: 810px) and (max-width: 1279.98px) calc(max((max(100vw - 128px, 1px) - 20px) / 2, 1px) * 0.9988), (max-width: 809.98px) calc(max(100vw - 64px, 1px) * 0.9988)",
+      "srcSet": "/assets/e8aXMwPnGlZIkuldovN2UYFcGEM-928c6737.png 512w,/assets/e8aXMwPnGlZIkuldovN2UYFcGEM-ec70e6db.png 937w",
+      "src": "/assets/e8aXMwPnGlZIkuldovN2UYFcGEM-ec70e6db.png",
+      "alt": ""
+    }
+  },
+  {
+    "href": "/blogs/the-hidden-brief",
+    "title": "The Hidden Brief",
+    "byline": "Parag Natekar | May 29, 2026",
+    "image": {
+      "decoding": "async",
+      "loading": "lazy",
+      "width": "1144",
+      "height": "644",
+      "sizes": "(min-width: 1920px) calc(420px * 0.9988), (min-width: 1280px) and (max-width: 1919.98px) calc(420px * 0.9988), (min-width: 810px) and (max-width: 1279.98px) calc(max((max(100vw - 128px, 1px) - 20px) / 2, 1px) * 0.9988), (max-width: 809.98px) calc(max(100vw - 64px, 1px) * 0.9988)",
+      "srcSet": "/assets/rU3xDoIvGgqRB2Vr4gKZ54C1s-f920c0a6.webp 512w,/assets/rU3xDoIvGgqRB2Vr4gKZ54C1s-21068ef4.webp 1024w,/assets/rU3xDoIvGgqRB2Vr4gKZ54C1s-a3f9f7cd.webp 1144w",
+      "src": "/assets/rU3xDoIvGgqRB2Vr4gKZ54C1s-a3f9f7cd.webp",
+      "alt": "The Hidden Brief"
+    }
+  }
+]
+
+function BlogCard({ post }) {
+  return (
+    <a className="framer-bbvv8 framer-10r1rlc framer-v-10r1rlc framer-hlqayh" href={post.href} style={{"width": "100%"}}>
+      <div className="framer-9unqbx" style={{"borderTopLeftRadius": "0px"}}>
+        <div className="framer-spa4bz" style={{"transform": "translate(-50%, -50%)"}}>
+          <BackgroundImage {...post.image} />
+        </div>
+      </div>
+      <div className="framer-1nvwzoa">
+        <div className="framer-1ifymr0" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
+          <HomeText size="24px" weight="600" leading="30px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{post.title}</HomeText>
+        </div>
+        <div className="framer-14nattq" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(77, 77, 77)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
+          <HomeText weight="500" tracking="0px" leading="24px" align="left" color="var(--extracted-r6o4lv, rgb(77, 77, 77))">{post.byline}</HomeText>
+        </div>
+      </div>
+    </a>
+  )
+}
+
 export function DesktopBlog() {
   return (
     <div className="framer-1kclzjw hidden-pwet2z hidden-1mienm0">
@@ -35,42 +88,14 @@ export function DesktopBlog() {
             <div className="framer-1cmydrv">
               <div className="ssr-variant">
                 <div className="framer-1mafogh-container">
-                  <a className="framer-bbvv8 framer-10r1rlc framer-v-10r1rlc framer-hlqayh" href="/blogs/ai-ai-everywhere-not-a-drop-to-think" style={{"width": "100%"}}>
-                    <div className="framer-9unqbx" style={{"borderTopLeftRadius": "0px"}}>
-                      <div className="framer-spa4bz" style={{"transform": "translate(-50%, -50%)"}}>
-                        <BackgroundImage decoding="async" loading="lazy" width={"937"} height={"452"} sizes={"(min-width: 1920px) calc(420px * 0.9988), (min-width: 1280px) and (max-width: 1919.98px) calc(420px * 0.9988), (min-width: 810px) and (max-width: 1279.98px) calc(max((max(100vw - 128px, 1px) - 20px) / 2, 1px) * 0.9988), (max-width: 809.98px) calc(max(100vw - 64px, 1px) * 0.9988)"} srcSet={"/assets/e8aXMwPnGlZIkuldovN2UYFcGEM-928c6737.png 512w,/assets/e8aXMwPnGlZIkuldovN2UYFcGEM-ec70e6db.png 937w"} src={"/assets/e8aXMwPnGlZIkuldovN2UYFcGEM-ec70e6db.png"} alt=""  />
-                      </div>
-                    </div>
-                    <div className="framer-1nvwzoa">
-                      <div className="framer-1ifymr0" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                        <HomeText size="24px" weight="600" leading="30px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"Ai Ai everywhere ! Not a drop to think !"}</HomeText>
-                      </div>
-                      <div className="framer-14nattq" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(77, 77, 77)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                        <HomeText weight="500" tracking="0px" leading="24px" align="left" color="var(--extracted-r6o4lv, rgb(77, 77, 77))">{"Ashwin C | Dec 17, 2026"}</HomeText>
-                      </div>
-                    </div>
-                  </a>
+                  <BlogCard post={posts[0]} />
                 </div>
               </div>
             </div>
             <div className="framer-1cmydrv">
               <div className="ssr-variant">
                 <div className="framer-1mafogh-container">
-                  <a className="framer-bbvv8 framer-10r1rlc framer-v-10r1rlc framer-hlqayh" href="/blogs/the-hidden-brief" style={{"width": "100%"}}>
-                    <div className="framer-9unqbx" style={{"borderTopLeftRadius": "0px"}}>
-                      <div className="framer-spa4bz" style={{"transform": "translate(-50%, -50%)"}}>
-                        <BackgroundImage decoding="async" loading="lazy" width={"1144"} height={"644"} sizes={"(min-width: 1920px) calc(420px * 0.9988), (min-width: 1280px) and (max-width: 1919.98px) calc(420px * 0.9988), (min-width: 810px) and (max-width: 1279.98px) calc(max((max(100vw - 128px, 1px) - 20px) / 2, 1px) * 0.9988), (max-width: 809.98px) calc(max(100vw - 64px, 1px) * 0.9988)"} srcSet={"/assets/rU3xDoIvGgqRB2Vr4gKZ54C1s-f920c0a6.webp 512w,/assets/rU3xDoIvGgqRB2Vr4gKZ54C1s-21068ef4.webp 1024w,/assets/rU3xDoIvGgqRB2Vr4gKZ54C1s-a3f9f7cd.webp 1144w"} src={"/assets/rU3xDoIvGgqRB2Vr4gKZ54C1s-a3f9f7cd.webp"} alt="The Hidden Brief"  />
-                      </div>
-                    </div>
-                    <div className="framer-1nvwzoa">
-                      <div className="framer-1ifymr0" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                        <HomeText size="24px" weight="600" leading="30px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"The Hidden Brief"}</HomeText>
-                      </div>
-                      <div className="framer-14nattq" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(77, 77, 77)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                        <HomeText weight="500" tracking="0px" leading="24px" align="left" color="var(--extracted-r6o4lv, rgb(77, 77, 77))">{"Parag Natekar | May 29, 2026"}</HomeText>
-                      </div>
-                    </div>
-                  </a>
+                  <BlogCard post={posts[1]} />
                 </div>
               </div>
             </div>
@@ -105,42 +130,14 @@ export function CompactBlog() {
           <div className="framer-1xutlu5">
             <div className="ssr-variant hidden-pwet2z hidden-qtafkp hidden-72rtr7">
               <div className="framer-ym2zpw-container">
-                <a className="framer-bbvv8 framer-10r1rlc framer-v-10r1rlc framer-hlqayh" href="/blogs/ai-ai-everywhere-not-a-drop-to-think" style={{"width": "100%"}}>
-                  <div className="framer-9unqbx" style={{"borderTopLeftRadius": "0px"}}>
-                    <div className="framer-spa4bz" style={{"transform": "translate(-50%, -50%)"}}>
-                      <BackgroundImage decoding="async" loading="lazy" width={"937"} height={"452"} sizes={"(min-width: 1920px) calc(420px * 0.9988), (min-width: 1280px) and (max-width: 1919.98px) calc(420px * 0.9988), (min-width: 810px) and (max-width: 1279.98px) calc(max((max(100vw - 128px, 1px) - 20px) / 2, 1px) * 0.9988), (max-width: 809.98px) calc(max(100vw - 64px, 1px) * 0.9988)"} srcSet={"/assets/e8aXMwPnGlZIkuldovN2UYFcGEM-928c6737.png 512w,/assets/e8aXMwPnGlZIkuldovN2UYFcGEM-ec70e6db.png 937w"} src={"/assets/e8aXMwPnGlZIkuldovN2UYFcGEM-ec70e6db.png"} alt=""  />
-                    </div>
-                  </div>
-                  <div className="framer-1nvwzoa">
-                    <div className="framer-1ifymr0" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                      <HomeText size="24px" weight="600" leading="30px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"Ai Ai everywhere ! Not a drop to think !"}</HomeText>
-                    </div>
-                    <div className="framer-14nattq" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(77, 77, 77)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                      <HomeText weight="500" tracking="0px" leading="24px" align="left" color="var(--extracted-r6o4lv, rgb(77, 77, 77))">{"Ashwin C | Dec 17, 2026"}</HomeText>
-                    </div>
-                  </div>
-                </a>
+                <BlogCard post={posts[0]} />
               </div>
             </div>
           </div>
           <div className="framer-1xutlu5">
             <div className="ssr-variant hidden-pwet2z hidden-qtafkp hidden-72rtr7">
               <div className="framer-ym2zpw-container">
-                <a className="framer-bbvv8 framer-10r1rlc framer-v-10r1rlc framer-hlqayh" href="/blogs/the-hidden-brief" style={{"width": "100%"}}>
-                  <div className="framer-9unqbx" style={{"borderTopLeftRadius": "0px"}}>
-                    <div className="framer-spa4bz" style={{"transform": "translate(-50%, -50%)"}}>
-                      <BackgroundImage decoding="async" loading="lazy" width={"1144"} height={"644"} sizes={"(min-width: 1920px) calc(420px * 0.9988), (min-width: 1280px) and (max-width: 1919.98px) calc(420px * 0.9988), (min-width: 810px) and (max-width: 1279.98px) calc(max((max(100vw - 128px, 1px) - 20px) / 2, 1px) * 0.9988), (max-width: 809.98px) calc(max(100vw - 64px, 1px) * 0.9988)"} srcSet={"/assets/rU3xDoIvGgqRB2Vr4gKZ54C1s-f920c0a6.webp 512w,/assets/rU3xDoIvGgqRB2Vr4gKZ54C1s-21068ef4.webp 1024w,/assets/rU3xDoIvGgqRB2Vr4gKZ54C1s-a3f9f7cd.webp 1144w"} src={"/assets/rU3xDoIvGgqRB2Vr4gKZ54C1s-a3f9f7cd.webp"} alt="The Hidden Brief"  />
-                    </div>
-                  </div>
-                  <div className="framer-1nvwzoa">
-                    <div className="framer-1ifymr0" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                      <HomeText size="24px" weight="600" leading="30px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"The Hidden Brief"}</HomeText>
-                    </div>
-                    <div className="framer-14nattq" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(77, 77, 77)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                      <HomeText weight="500" tracking="0px" leading="24px" align="left" color="var(--extracted-r6o4lv, rgb(77, 77, 77))">{"Parag Natekar | May 29, 2026"}</HomeText>
-                    </div>
-                  </div>
-                </a>
+                <BlogCard post={posts[1]} />
               </div>
             </div>
           </div>
@@ -163,42 +160,14 @@ export function CompactBlog() {
           <div className="framer-1rvn0t9">
             <div className="ssr-variant hidden-1mienm0 hidden-qtafkp hidden-72rtr7">
               <div className="framer-aj846t-container">
-                <a className="framer-bbvv8 framer-10r1rlc framer-v-10r1rlc framer-hlqayh" href="/blogs/ai-ai-everywhere-not-a-drop-to-think" style={{"width": "100%"}}>
-                  <div className="framer-9unqbx" style={{"borderTopLeftRadius": "0px"}}>
-                    <div className="framer-spa4bz" style={{"transform": "translate(-50%, -50%)"}}>
-                      <BackgroundImage decoding="async" loading="lazy" width={"937"} height={"452"} sizes={"(min-width: 1920px) calc(420px * 0.9988), (min-width: 1280px) and (max-width: 1919.98px) calc(420px * 0.9988), (min-width: 810px) and (max-width: 1279.98px) calc(max((max(100vw - 128px, 1px) - 20px) / 2, 1px) * 0.9988), (max-width: 809.98px) calc(max(100vw - 64px, 1px) * 0.9988)"} srcSet={"/assets/e8aXMwPnGlZIkuldovN2UYFcGEM-928c6737.png 512w,/assets/e8aXMwPnGlZIkuldovN2UYFcGEM-ec70e6db.png 937w"} src={"/assets/e8aXMwPnGlZIkuldovN2UYFcGEM-ec70e6db.png"} alt=""  />
-                    </div>
-                  </div>
-                  <div className="framer-1nvwzoa">
-                    <div className="framer-1ifymr0" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                      <HomeText size="24px" weight="600" leading="30px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"Ai Ai everywhere ! Not a drop to think !"}</HomeText>
-                    </div>
-                    <div className="framer-14nattq" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(77, 77, 77)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                      <HomeText weight="500" tracking="0px" leading="24px" align="left" color="var(--extracted-r6o4lv, rgb(77, 77, 77))">{"Ashwin C | Dec 17, 2026"}</HomeText>
-                    </div>
-                  </div>
-                </a>
+                <BlogCard post={posts[0]} />
               </div>
             </div>
           </div>
           <div className="framer-1rvn0t9">
             <div className="ssr-variant hidden-1mienm0 hidden-qtafkp hidden-72rtr7">
               <div className="framer-aj846t-container">
-                <a className="framer-bbvv8 framer-10r1rlc framer-v-10r1rlc framer-hlqayh" href="/blogs/the-hidden-brief" style={{"width": "100%"}}>
-                  <div className="framer-9unqbx" style={{"borderTopLeftRadius": "0px"}}>
-                    <div className="framer-spa4bz" style={{"transform": "translate(-50%, -50%)"}}>
-                      <BackgroundImage decoding="async" loading="lazy" width={"1144"} height={"644"} sizes={"(min-width: 1920px) calc(420px * 0.9988), (min-width: 1280px) and (max-width: 1919.98px) calc(420px * 0.9988), (min-width: 810px) and (max-width: 1279.98px) calc(max((max(100vw - 128px, 1px) - 20px) / 2, 1px) * 0.9988), (max-width: 809.98px) calc(max(100vw - 64px, 1px) * 0.9988)"} srcSet={"/assets/rU3xDoIvGgqRB2Vr4gKZ54C1s-f920c0a6.webp 512w,/assets/rU3xDoIvGgqRB2Vr4gKZ54C1s-21068ef4.webp 1024w,/assets/rU3xDoIvGgqRB2Vr4gKZ54C1s-a3f9f7cd.webp 1144w"} src={"/assets/rU3xDoIvGgqRB2Vr4gKZ54C1s-a3f9f7cd.webp"} alt="The Hidden Brief"  />
-                    </div>
-                  </div>
-                  <div className="framer-1nvwzoa">
-                    <div className="framer-1ifymr0" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                      <HomeText size="24px" weight="600" leading="30px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"The Hidden Brief"}</HomeText>
-                    </div>
-                    <div className="framer-14nattq" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(77, 77, 77)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                      <HomeText weight="500" tracking="0px" leading="24px" align="left" color="var(--extracted-r6o4lv, rgb(77, 77, 77))">{"Parag Natekar | May 29, 2026"}</HomeText>
-                    </div>
-                  </div>
-                </a>
+                <BlogCard post={posts[1]} />
               </div>
             </div>
           </div>

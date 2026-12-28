@@ -1,5 +1,5 @@
 .privacy-page {
-  --privacy-container-gutter: clamp(24px, 6.25vw, 100px);
+  --privacy-container-gutter: var(--vd-page-gutter);
   --privacy-gutter: 80px;
   --privacy-header-height: 92px;
   margin-inline: calc(-1 * var(--privacy-container-gutter));

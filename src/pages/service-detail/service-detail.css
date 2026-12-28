@@ -3,7 +3,7 @@
   --detail-muted: #959595;
   --detail-inactive: #c7c7c7;
   --detail-border: #d9d9d9;
-  --detail-indicator: #343434;
+  --detail-indicator: var(--vd-dark);
   --detail-work-title: #000;
   --detail-tag-text: #4d4d4d;
   --detail-tag-bg: #f3f3f3;

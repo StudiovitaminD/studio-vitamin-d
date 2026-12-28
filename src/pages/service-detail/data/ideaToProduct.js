@@ -1,3 +1,4 @@
+import { pageMetadata } from '../../../data/seo.mjs'
 import unicefCover from '../assets/unicef-diets.avif'
 import onixCover from '../assets/onix.avif'
 
@@ -7,10 +8,7 @@ export const ideaToProduct = {
   mobileTitleSize: 'var(--detail-default-mobile-title-size)',
   sidebarTitleLines: ['idea to product'],
   desktopSectionGap: '74px',
-  seo: {
-    title: 'From Idea to Product: MVP, UX/UI & Product Design | Studio Vitamin D',
-    description: 'We help founders and businesses turn ideas into products through research, product strategy, UX/UI design, MVP prototyping, testing and launch support.',
-  },
+  seo: pageMetadata['/idea-to-product'],
   intro: [
     'We partner with you from day one—facilitating stakeholder workshops, analyzing the competition, and mapping your product ecosystem to set a strong foundation for success.',
   ],

@@ -97,7 +97,7 @@
 .home-page .testimonial-card__lead,
 .home-page .testimonial-card__detail {
   --framer-font-family: Poppins, "Home Poppins Placeholder", sans-serif;
-  --framer-text-color: #343434;
+  --framer-text-color: var(--vd-dark);
   --framer-letter-spacing: 0px;
 }
 .home-page .testimonial-card__lead {

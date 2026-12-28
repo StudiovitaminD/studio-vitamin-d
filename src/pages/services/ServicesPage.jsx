@@ -11,14 +11,8 @@ export function ServicesPage() {
   const page = useRef(null)
   useServicesAnimations(page)
 
+
   useEffect(() => {
-    const previousTitle = document.title
-    const description = document.querySelector('meta[name="description"]')
-    const previousDescription = description?.content
-    document.title = 'UI/UX, Branding & Digital Product Design Services | Studio Vitamin D'
-    if (description) {
-      description.content = 'Explore Studio Vitamin D’s services in UI/UX design, branding, digital product design, web & app development, immersive experiences, AR/VR and gamified solutions for modern businesses.'
-    }
     // The route is lazy-loaded; ensure a direct fragment URL still lands
     // at the requested section once its content exists.
     const frame = requestAnimationFrame(() => {
@@ -27,11 +21,7 @@ export function ServicesPage() {
       const target = document.getElementById(hash)
       target?.scrollIntoView({ block: 'start', behavior: 'instant' })
     })
-    return () => {
-      cancelAnimationFrame(frame)
-      document.title = previousTitle
-      if (description) description.content = previousDescription
-    }
+    return () => cancelAnimationFrame(frame)
   }, [])
 
   return (

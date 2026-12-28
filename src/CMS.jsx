@@ -1,6 +1,8 @@
 import {useState,useEffect} from 'react'
 import {demo, signedIn, login, logout, list, save, upload} from './content'
 import {BrandMark} from './components/BrandMark.jsx'
+import { getPageSEO } from './data/seo.mjs'
+import { applyPageSEO } from './hooks/usePageMetadata.js'
 import './cms.css'
 
 const templates = {Blog:['Article','Feature'], Work:['Case study','Gallery']}
@@ -55,10 +57,13 @@ export default function CMS({admin,kind,slug}) {
     return ()=>{active=false}
   },[authorized,kind,slug,admin])
   useEffect(()=>{
-    if(slug && rows?.length) document.title=rows[0].title+' | Studio Vitamin-D'
-  },[rows,slug])
+    if (admin || !slug || !rows) return
+    const seo = getPageSEO(window.location.pathname, rows[0])
+    if (!rows.length) { seo.noindex = true; seo.structuredData = null }
+    applyPageSEO(seo)
+  },[rows,slug,admin])
   const notice=error && <p role="alert">{error}</p>
-  if(!admin) return <main className="cms-public">
+  if(!admin) return <div className="cms-public">
     {notice || (!rows?'Loading…':slug ? rows.length?<Detail entry={rows[0]}/>:'Page unavailable.' :
       <><h1>{kind==='Blog'?'blog':'work'}</h1>
       {kind==='Work' && <div className="cms-category-tabs" role="tablist" aria-label="Work categories">
@@ -69,7 +74,7 @@ export default function CMS({admin,kind,slug}) {
         {e.content.cover && <img src={e.content.cover} alt={e.content.alt||''}/>}
         <h2>{e.title}</h2><small>{Array.isArray(e.content.category)?e.content.category.join(' · '):e.content.category}</small>
       </a>)}</div></>)}
-  </main>
+  </div>
 
   function create(kind) {
     edit({id:crypto.randomUUID(),kind,title:'',slug:'',status:'Draft',template:templates[kind][0],content:{images:[]}})

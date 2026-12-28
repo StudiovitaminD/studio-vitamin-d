@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
+import { useHeaderHeight } from '../../hooks/useHeaderHeight.js'
 import { gsap, useGSAP } from '../home/animations/gsap.js'
 import { ContactForm } from './ContactForm.jsx'
 import { contactDetails } from './contactData.js'
@@ -8,29 +9,7 @@ import './contact.css'
 export function ContactPage() {
   const page = useRef(null)
 
-  useEffect(() => {
-    const previousTitle = document.title
-    document.title = 'Contact Vitamin D Studio | Strategic Design Agency in Pune – UX/UI & Branding'
-    const meta = document.querySelector('meta[name="description"]')
-    const previousDescription = meta?.content
-    if (meta) meta.content = 'Contact Studio Vitamin D in Pune for design, branding and digital product enquiries.'
-    return () => {
-      document.title = previousTitle
-      if (meta) meta.content = previousDescription
-    }
-  }, [])
-
-  useEffect(() => {
-    // The original navigation is fixed; our shared navigation is sticky and
-    // takes up space in the document. Align the page to the original top offset.
-    const header = document.querySelector('.site-header')
-    if (!header || !page.current) return
-    const update = () => page.current?.style.setProperty('--contact-header-height', `${header.offsetHeight}px`)
-    update()
-    const observer = new ResizeObserver(update)
-    observer.observe(header)
-    return () => observer.disconnect()
-  }, [])
+  useHeaderHeight(page, '--contact-header-height')
 
   useGSAP(() => {
     const media = gsap.matchMedia()

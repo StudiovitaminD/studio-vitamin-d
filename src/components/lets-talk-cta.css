@@ -8,7 +8,7 @@
   --cta-arrow-size: 24px;
   --cta-arrow-inset: 32px;
   --cta-arrow-color: #fff;
-  --cta-background: #343434;
+  --cta-background: var(--vd-dark);
   --cta-border: 0;
 
   position: relative;
@@ -24,7 +24,7 @@
   border: var(--cta-border);
   border-radius: var(--cta-radius) 0 0;
   background: var(--cta-background);
-  color: #ff9326;
+  color: var(--vd-orange);
   font-size: var(--cta-font-size);
   font-weight: 600;
   line-height: var(--cta-line-height);
@@ -55,7 +55,7 @@
 }
 
 .lets-talk-cta:focus-visible {
-  outline: 2px solid #ff9326;
+  outline: 2px solid var(--vd-orange);
   outline-offset: 4px;
 }
 
@@ -105,8 +105,8 @@
 
 .lets-talk-cta--footer {
   --cta-background: transparent;
-  --cta-border: 1px solid #ff9326;
-  --cta-arrow-color: #ff9326;
+  --cta-border: 1px solid var(--vd-orange);
+  --cta-arrow-color: var(--vd-orange);
   z-index: 1;
 }
 

@@ -1,7 +1,7 @@
 /* Homepage-only integration. SiteLayout / PageContainer styles stay unchanged.
    Published edge-to-edge panels use the shared container's existing gutter. */
 .home-page {
-  --home-page-gutter: clamp(24px, 6.25vw, 100px);
+  --home-page-gutter: var(--vd-page-gutter);
   /* One equal scroll interval per card, plus the sticky viewport.
      Small-viewport units keep the pacing stable under mobile browser chrome. */
   --home-stage-scroll: 140svh;
@@ -9,7 +9,7 @@
   --home-three-stage-height: calc(100svh + 3 * var(--home-stage-scroll));
   width: calc(100% + 2 * var(--home-page-gutter));
   margin-inline: calc(-1 * var(--home-page-gutter));
-  color: #343434;
+  color: var(--vd-dark);
   background: #fff;
   --home-font-family: Poppins, "Home Poppins Placeholder", sans-serif;
   font-family: var(--home-font-family);
@@ -23,7 +23,7 @@
 .home-page button:focus-visible,
 .home-page a:focus-visible,
 .home-page [role="link"]:focus-visible {
-  outline: 2px solid #ff9326;
+  outline: 2px solid var(--vd-orange);
   outline-offset: 4px;
 }
 /* GSAP handles hero entrances, scroll-stage movement and ticker motion. */
@@ -225,7 +225,7 @@
   padding:0;
   width:min(960px, calc(100vw - 32px));
   max-height:90dvh;
-  background:#343434;
+  background:var(--vd-dark);
   color:#fff;
   overflow:visible;
 }
@@ -241,3 +241,7 @@
   font:32px/1 Poppins,sans-serif;
   cursor:pointer;
 }
+
+/* Preserve the exact two-line Framer title layout with semantic headings. */
+.home-page .home-hero-title { margin: 0; padding: 0; font: inherit; }
+.home-page .home-hero-title > span.framer-text { display: block; margin: 0; padding: 0; }

@@ -1,12 +1,10 @@
+import { pageMetadata } from '../../../data/seo.mjs'
 import onixCover from '../assets/onix.avif'
 import decorProCover from '../assets/decor-pro.avif'
 
 export const designForDigital = {
   serviceId: 'digital',
-  seo: {
-    title: 'UI/UX Design, Web & App Development Services | Studio Vitamin D',
-    description: 'We design intuitive digital experiences through UX research, UI/UX design, design systems, websites and app development built for growth and usability.',
-  },
+  seo: pageMetadata['/design-for-digital'],
   intro: [
     'Our UX design approach combines empathy with structured methods to create intuitive, delightful digital experiences. We prioritize seamless user engagement and scalable solutions that drive meaningful business results.',
   ],

@@ -1,28 +1,8 @@
 import { useEffect, useState } from 'react'
 import { gsap, ScrollTrigger, useGSAP } from '../../home/animations/gsap.js'
 
-export function useServiceDetail(page, { groups, seo }) {
+export function useServiceDetail(page, { groups }) {
   const [activeId, setActiveId] = useState(groups[0].id)
-
-  useEffect(() => {
-    const previousTitle = document.title
-    let meta = document.querySelector('meta[name="description"]')
-    const created = !meta
-    if (!meta) {
-      meta = document.createElement('meta')
-      meta.name = 'description'
-      document.head.append(meta)
-    }
-    const previousDescription = meta.content
-    document.title = seo.title
-    meta.content = seo.description
-
-    return () => {
-      document.title = previousTitle
-      if (created) meta.remove()
-      else meta.content = previousDescription
-    }
-  }, [seo])
 
   useGSAP(() => {
     const root = page.current

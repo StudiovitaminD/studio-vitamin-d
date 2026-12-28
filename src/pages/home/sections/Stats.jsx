@@ -1,9 +1,27 @@
+import { studioStats } from '../../../data/studioStats.js'
 import { HomeText } from '../components/HomeText.jsx'
 import { PhotoCarousel } from '../components/PhotoCarousel.jsx'
 import { studioGalleries } from '../data/studio.js'
 
 // Migrated from the studio-owned published Framer homepage.
 // Original responsive layout class names are retained for visual parity.
+
+const statTextStyle = { '--extracted-r6o4lv': 'rgb(39, 39, 39)', '--framer-paragraph-spacing': '0px', transform: 'none' }
+const statColor = 'var(--extracted-r6o4lv, rgb(39, 39, 39))'
+
+function StudioStat({ className, valueClass, labelClass, index, compact = false }) {
+  const { value, label } = studioStats[index]
+  return (
+    <div className={className}>
+      <div className={valueClass} data-framer-component-type="RichTextContainer" style={statTextStyle}>
+        <HomeText size={compact ? '24px' : '48px'} weight="700" tracking={compact ? '0px' : '-0.5px'} leading={compact ? '30px' : '60px'} color={statColor}>{value}</HomeText>
+      </div>
+      <div className={labelClass} data-framer-component-type="RichTextContainer" style={statTextStyle}>
+        <HomeText size={compact ? '14px' : '18px'} weight={compact ? '500' : undefined} tracking="0px" leading={compact ? '20px' : '28px'} color={statColor}>{label}</HomeText>
+      </div>
+    </div>
+  )
+}
 
 export function DesktopStats() {
   return (
@@ -39,38 +57,10 @@ export function DesktopStats() {
                 <PhotoCarousel photos={studioGalleries.studioLife} gap={8} />
               </div>
               <div className="framer-1dnlpy6" style={{"backgroundColor": "rgb(243, 243, 243)", "willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="scale(0.5)">
-                <div className="framer-3inco0">
-                  <div className="framer-1iyxeqh" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                    <HomeText size="48px" weight="700" tracking="-0.5px" leading="60px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"10+"}</HomeText>
-                  </div>
-                  <div className="framer-d1xi7y" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                    <HomeText size="18px" tracking="0px" leading="28px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"Years"}</HomeText>
-                  </div>
-                </div>
-                <div className="framer-8uz1fz">
-                  <div className="framer-dj4gja" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                    <HomeText size="48px" weight="700" tracking="-0.5px" leading="60px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"35+"}</HomeText>
-                  </div>
-                  <div className="framer-e346pb" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                    <HomeText size="18px" tracking="0px" leading="28px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"Designers"}</HomeText>
-                  </div>
-                </div>
-                <div className="framer-hcllg5">
-                  <div className="framer-xyxfja" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                    <HomeText size="48px" weight="700" tracking="-0.5px" leading="60px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"200+"}</HomeText>
-                  </div>
-                  <div className="framer-1c7lmbm" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                    <HomeText size="18px" tracking="0px" leading="28px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"Projects"}</HomeText>
-                  </div>
-                </div>
-                <div className="framer-1wbdwh1">
-                  <div className="framer-1q72un" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                    <HomeText size="48px" weight="700" tracking="-0.5px" leading="60px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"10+"}</HomeText>
-                  </div>
-                  <div className="framer-ak63or" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                    <HomeText size="18px" tracking="0px" leading="28px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"Domain"}</HomeText>
-                  </div>
-                </div>
+                <StudioStat className="framer-3inco0" valueClass="framer-1iyxeqh" labelClass="framer-d1xi7y" index={0} />
+                <StudioStat className="framer-8uz1fz" valueClass="framer-dj4gja" labelClass="framer-e346pb" index={1} />
+                <StudioStat className="framer-hcllg5" valueClass="framer-xyxfja" labelClass="framer-1c7lmbm" index={2} />
+                <StudioStat className="framer-1wbdwh1" valueClass="framer-1q72un" labelClass="framer-ak63or" index={3} />
               </div>
             </div>
           </div>
@@ -101,38 +91,10 @@ export function TabletStats() {
             </div>
             <div className="framer-1pdme3g">
               <div className="framer-1dnlpy6" style={{"backgroundColor": "rgb(243, 243, 243)", "willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="scale(0.5)">
-                <div className="framer-3inco0">
-                  <div className="framer-1iyxeqh" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                    <HomeText size="48px" weight="700" tracking="-0.5px" leading="60px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"10+"}</HomeText>
-                  </div>
-                  <div className="framer-d1xi7y" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                    <HomeText size="18px" tracking="0px" leading="28px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"Years"}</HomeText>
-                  </div>
-                </div>
-                <div className="framer-8uz1fz">
-                  <div className="framer-dj4gja" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                    <HomeText size="48px" weight="700" tracking="-0.5px" leading="60px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"35+"}</HomeText>
-                  </div>
-                  <div className="framer-e346pb" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                    <HomeText size="18px" tracking="0px" leading="28px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"Designers"}</HomeText>
-                  </div>
-                </div>
-                <div className="framer-hcllg5">
-                  <div className="framer-xyxfja" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                    <HomeText size="48px" weight="700" tracking="-0.5px" leading="60px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"200+"}</HomeText>
-                  </div>
-                  <div className="framer-1c7lmbm" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                    <HomeText size="18px" tracking="0px" leading="28px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"Projects"}</HomeText>
-                  </div>
-                </div>
-                <div className="framer-1wbdwh1">
-                  <div className="framer-1q72un" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                    <HomeText size="48px" weight="700" tracking="-0.5px" leading="60px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"10+"}</HomeText>
-                  </div>
-                  <div className="framer-ak63or" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                    <HomeText size="18px" tracking="0px" leading="28px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"Domain"}</HomeText>
-                  </div>
-                </div>
+                <StudioStat className="framer-3inco0" valueClass="framer-1iyxeqh" labelClass="framer-d1xi7y" index={0} />
+                <StudioStat className="framer-8uz1fz" valueClass="framer-dj4gja" labelClass="framer-e346pb" index={1} />
+                <StudioStat className="framer-hcllg5" valueClass="framer-xyxfja" labelClass="framer-1c7lmbm" index={2} />
+                <StudioStat className="framer-1wbdwh1" valueClass="framer-1q72un" labelClass="framer-ak63or" index={3} />
               </div>
             </div>
           </div>
@@ -193,38 +155,10 @@ export function MobileStats() {
             </div>
           </div>
           <div className="framer-1gqwlb8" style={{"backgroundColor": "rgb(243, 243, 243)", "willChange": "transform", "borderBottomRightRadius": "47px", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="scale(0.5)">
-            <div className="framer-fs2u7d">
-              <div className="framer-1iy9h79" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                <HomeText size="24px" weight="700" tracking="0px" leading="30px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"10+"}</HomeText>
-              </div>
-              <div className="framer-8vjn6w" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                <HomeText size="14px" weight="500" tracking="0px" leading="20px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"Years"}</HomeText>
-              </div>
-            </div>
-            <div className="framer-fa6o23">
-              <div className="framer-1ufzz6c" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                <HomeText size="24px" weight="700" tracking="0px" leading="30px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"35+"}</HomeText>
-              </div>
-              <div className="framer-myvyhf" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                <HomeText size="14px" weight="500" tracking="0px" leading="20px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"Designers"}</HomeText>
-              </div>
-            </div>
-            <div className="framer-dc3ix5">
-              <div className="framer-1ntcj3w" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                <HomeText size="24px" weight="700" tracking="0px" leading="30px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"200+"}</HomeText>
-              </div>
-              <div className="framer-19hiny0" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                <HomeText size="14px" weight="500" tracking="0px" leading="20px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"Projects"}</HomeText>
-              </div>
-            </div>
-            <div className="framer-l3zpgs">
-              <div className="framer-uj8eyq" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                <HomeText size="24px" weight="700" tracking="0px" leading="30px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"10+"}</HomeText>
-              </div>
-              <div className="framer-g87qz2" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(39, 39, 39)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                <HomeText size="14px" weight="500" tracking="0px" leading="20px" color="var(--extracted-r6o4lv, rgb(39, 39, 39))">{"Domain"}</HomeText>
-              </div>
-            </div>
+            <StudioStat className="framer-fs2u7d" valueClass="framer-1iy9h79" labelClass="framer-8vjn6w" index={0} compact />
+            <StudioStat className="framer-fa6o23" valueClass="framer-1ufzz6c" labelClass="framer-myvyhf" index={1} compact />
+            <StudioStat className="framer-dc3ix5" valueClass="framer-1ntcj3w" labelClass="framer-19hiny0" index={2} compact />
+            <StudioStat className="framer-l3zpgs" valueClass="framer-uj8eyq" labelClass="framer-g87qz2" index={3} compact />
           </div>
         </div>
       </div>

@@ -1,11 +1,11 @@
-.ashwin-page { margin: 0 calc(clamp(24px, 6.25vw, 100px) * -1); overflow: clip; background: #fff; color: #272727; }
+.ashwin-page { margin: 0 calc(var(--vd-page-gutter) * -1); overflow: clip; background: #fff; color: #272727; }
 .ashwin-hero { position: relative; display: grid; grid-template-columns: minmax(260px, .8fr) minmax(0, 1.45fr); gap: clamp(44px, 8vw, 142px); align-items: start; min-height: 720px; padding: clamp(72px, 10vw, 150px) clamp(24px, 9vw, 144px); background: #f8f8f6; overflow: visible; }
-.ashwin-hero__portrait { position: sticky; z-index: 1; top: 150px; width: min(100%, 416px); justify-self: center; align-self: start; overflow: hidden; border-radius: 84px 0 0; box-shadow: 24px 28px 0 #ff9326; }
+.ashwin-hero__portrait { position: sticky; z-index: 1; top: 150px; width: min(100%, 416px); justify-self: center; align-self: start; overflow: hidden; border-radius: 84px 0 0; box-shadow: 24px 28px 0 var(--vd-orange); }
 .ashwin-hero__portrait img { display: block; width: 100%; aspect-ratio: 416 / 517; object-fit: cover; }
 .ashwin-hero__content { position: relative; z-index: 1; }
-.ashwin-hero__eyebrow { margin: 0 0 10px; color: #ff9326; font-size: 20px; font-weight: 600; }
+.ashwin-hero__eyebrow { margin: 0 0 10px; color: var(--vd-orange); font-size: 20px; font-weight: 600; }
 .ashwin-hero h1 { margin: 0; font-size: clamp(48px, 5vw, 78px); font-weight: 600; letter-spacing: -.055em; line-height: 1; }
-.ashwin-hero__quote { max-width: 630px; margin: 26px 0 42px; color: #ff9326; font-family: Caveat, cursive; font-size: clamp(30px, 3vw, 42px); line-height: 1.05; }
+.ashwin-hero__quote { max-width: 630px; margin: 26px 0 42px; color: var(--vd-orange); font-family: Caveat, cursive; font-size: clamp(30px, 3vw, 42px); line-height: 1.05; }
 .ashwin-hero__bio { max-width: 770px; font-size: clamp(16px, 1.45vw, 20px); line-height: 1.75; }
 .ashwin-hero__bio p { margin: 0 0 17px; }
 .ashwin-hero__accent { position: absolute; right: clamp(-110px, -4vw, -42px); top: 75px; width: min(19.6vw, 301px); height: auto; opacity: 1; transform: rotate(-45deg); }

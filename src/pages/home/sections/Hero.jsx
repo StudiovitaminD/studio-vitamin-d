@@ -12,10 +12,10 @@ export function DesktopHero({ onOpenInfo }) {
           <div className="framer-192cxxq" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
             <p dir="auto" style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "20px", "--framer-font-weight": "500", "--framer-letter-spacing": "-1px", "--framer-line-height": "24px", "--framer-text-color": "rgb(255, 148, 38)"}} className="framer-text">{"Strategy • Design • Technology"}</p>
           </div>
-          <div className="framer-1e1cx5h" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
-            <p dir="auto" style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "90px", "--framer-font-weight": "500", "--framer-letter-spacing": "-1px", "--framer-line-height": "100px", "--framer-text-color": "rgb(52, 52, 52)"}} className="framer-text">{"Crafting Delight."}</p>
-            <p dir="auto" style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "90px", "--framer-font-weight": "500", "--framer-letter-spacing": "-1px", "--framer-line-height": "100px", "--framer-text-color": "rgb(52, 52, 52)"}} className="framer-text">{"Delivering Impact"}</p>
-          </div>
+          <h1 className="framer-1e1cx5h home-hero-title" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
+            <span dir="auto" style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "90px", "--framer-font-weight": "500", "--framer-letter-spacing": "-1px", "--framer-line-height": "100px", "--framer-text-color": "rgb(52, 52, 52)"}} className="framer-text">{"Crafting Delight."}</span>
+            <span dir="auto" style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "90px", "--framer-font-weight": "500", "--framer-letter-spacing": "-1px", "--framer-line-height": "100px", "--framer-text-color": "rgb(52, 52, 52)"}} className="framer-text">{"Delivering Impact"}</span>
+          </h1>
           <HeroInfoTrigger className="framer-9hh02l" onOpen={onOpenInfo} />
           <div className="framer-11ttzbn-container">
             <LetsTalkCTA />
@@ -64,10 +64,10 @@ export function MobileHero({ onOpenInfo }) {
         <p dir="auto" style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-weight": "500", "--framer-letter-spacing": "-1px", "--framer-line-height": "24px", "--framer-text-color": "rgb(255, 148, 38)"}} className="framer-text">{"Strategy • Design • Technology"}</p>
       </div>
       <div className="framer-pmvwcb">
-        <div className="framer-q1qp6n" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
-          <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "56px", "--framer-font-weight": "500", "--framer-letter-spacing": "-1px", "--framer-line-height": "64px", "--framer-text-color": "rgb(52, 52, 52)"}} className="framer-text">{"Crafting Delight."}</p>
-          <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "56px", "--framer-font-weight": "500", "--framer-letter-spacing": "-1px", "--framer-line-height": "64px", "--framer-text-color": "rgb(52, 52, 52)"}} className="framer-text">{"Delivering Impact"}</p>
-        </div>
+        <h1 className="framer-q1qp6n home-hero-title" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
+            <span style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "56px", "--framer-font-weight": "500", "--framer-letter-spacing": "-1px", "--framer-line-height": "64px", "--framer-text-color": "rgb(52, 52, 52)"}} className="framer-text">{"Crafting Delight."}</span>
+            <span style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "56px", "--framer-font-weight": "500", "--framer-letter-spacing": "-1px", "--framer-line-height": "64px", "--framer-text-color": "rgb(52, 52, 52)"}} className="framer-text">{"Delivering Impact"}</span>
+          </h1>
         <div className="ssr-variant hidden-1mienm0 hidden-qtafkp hidden-72rtr7">
           <HeroInfoTrigger className="framer-cfgy16" onOpen={onOpenInfo} />
         </div>
@@ -117,10 +117,10 @@ export function TabletHero({ onOpenInfo }) {
             <p dir="auto" style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "20px", "--framer-font-weight": "500", "--framer-letter-spacing": "-1px", "--framer-line-height": "24px", "--framer-text-color": "rgb(255, 148, 38)"}} className="framer-text">{"Strategy • Design • Technology"}</p>
           </div>
           <div className="framer-yci856">
-            <div className="framer-12oy05l" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
-              <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "56px", "--framer-font-weight": "500", "--framer-letter-spacing": "-1px", "--framer-line-height": "64px", "--framer-text-color": "rgb(52, 52, 52)"}} className="framer-text">{"Crafting Delight."}</p>
-              <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "56px", "--framer-font-weight": "500", "--framer-letter-spacing": "-1px", "--framer-line-height": "64px", "--framer-text-color": "rgb(52, 52, 52)"}} className="framer-text">{"Delivering Impact"}</p>
-            </div>
+            <h1 className="framer-12oy05l home-hero-title" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
+            <span style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "56px", "--framer-font-weight": "500", "--framer-letter-spacing": "-1px", "--framer-line-height": "64px", "--framer-text-color": "rgb(52, 52, 52)"}} className="framer-text">{"Crafting Delight."}</span>
+            <span style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "56px", "--framer-font-weight": "500", "--framer-letter-spacing": "-1px", "--framer-line-height": "64px", "--framer-text-color": "rgb(52, 52, 52)"}} className="framer-text">{"Delivering Impact"}</span>
+          </h1>
             <div className="ssr-variant hidden-pwet2z hidden-qtafkp hidden-72rtr7">
               <HeroInfoTrigger className="framer-10hntjn" onOpen={onOpenInfo} />
             </div>

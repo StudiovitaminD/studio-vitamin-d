@@ -1,6 +1,6 @@
 .contact-page {
-  --contact-accent: #ff9326;
-  --contact-container-gutter: clamp(24px, 6.25vw, 100px);
+  --contact-accent: var(--vd-orange);
+  --contact-container-gutter: var(--vd-page-gutter);
   --contact-gutter: 80px;
   --contact-top: 160px;
   --contact-header-height: 92px;
@@ -133,7 +133,7 @@
   padding: 16px;
   border: 0;
   border-radius: 32px 0 0 0;
-  background: #343434;
+  background: var(--vd-dark);
   color: var(--contact-accent);
   font-size: 16px;
   font-weight: 600;

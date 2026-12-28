@@ -1,10 +1,10 @@
 /* A full-bleed page inside the existing PageContainer. No Framer CSS or
    duplicated breakpoint trees are required by this route. */
 .services-page {
-  --services-gutter: clamp(24px, 6.25vw, 100px);
+  --services-gutter: var(--vd-page-gutter);
   --services-text: #272727;
   --services-panel: #f3f3f3;
-  --services-orange: #ff9326;
+  --services-orange: var(--vd-orange);
   --services-panel-offset: clamp(64px, 14vw, 188px);
   --services-panel-padding: clamp(48px, 6vw, 80px);
   width: calc(100% + 2 * var(--services-gutter));
@@ -56,7 +56,7 @@
   font-weight: 400;
   letter-spacing: -.5px;
 }
-.services-hero__process mark { background: #68fa91; color: #343434; letter-spacing: 0; }
+.services-hero__process mark { background: #68fa91; color: var(--vd-dark); letter-spacing: 0; }
 .services-hero__description {
   max-width: 740px;
   font-size: 20px;
@@ -227,7 +227,7 @@
    Two position maps reuse the exact same seven list items. */
 .service-industries {
   padding: 92px clamp(36px, 6vw, 92px);
-  background: #343434;
+  background: var(--vd-dark);
   color: white;
   overflow: hidden;
 }

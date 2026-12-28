@@ -1,3 +1,5 @@
+import { lazy } from 'react'
+
 const loadPage = (load, name) => () =>
   load().then(module => ({ default: module[name] }))
 
@@ -77,6 +79,10 @@ export const routeLoaders = {
     'PrivacyPolicyPage',
   ),
 }
+
+export const pages = Object.fromEntries(
+  Object.entries(routeLoaders).map(([path, load]) => [path, lazy(load)]),
+)
 
 export const migratedRoutes = Object.keys(routeLoaders)
 

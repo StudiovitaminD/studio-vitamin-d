@@ -30,7 +30,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  background: #ff9326;
+  background: var(--vd-orange);
   color: #fff;
   font-family: var(--home-font-family, Poppins, sans-serif);
   overflow: auto;

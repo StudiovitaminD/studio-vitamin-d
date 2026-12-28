@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
+import { useHeaderHeight } from '../../hooks/useHeaderHeight.js'
 import { FaqAccordion } from '../faq/FaqAccordion.jsx'
 import { policyIntro, policySections } from './privacyPolicyData.js'
 import orangeVector from '../../../Assets/orange Vector.svg'
@@ -8,33 +9,7 @@ import './privacy-policy.css'
 export function PrivacyPolicyPage() {
   const page = useRef(null)
 
-  useEffect(() => {
-    const previousTitle = document.title
-    const meta = document.querySelector('meta[name="description"]')
-    const previousDescription = meta?.content
-
-    document.title = 'Privacy Policy | Studio Vitamin D'
-    if (meta) {
-      meta.content = 'Read Studio Vitamin D’s privacy policy to understand how we collect, use, store and protect your personal information when using our website and services.'
-    }
-
-    return () => {
-      document.title = previousTitle
-      if (meta) meta.content = previousDescription
-    }
-  }, [])
-
-  useEffect(() => {
-    const header = document.querySelector('.site-header')
-    if (!header || !page.current) return
-
-    // Account for the shared sticky header, which is in the document flow.
-    const update = () => page.current?.style.setProperty('--privacy-header-height', `${header.offsetHeight}px`)
-    update()
-    const observer = new ResizeObserver(update)
-    observer.observe(header)
-    return () => observer.disconnect()
-  }, [])
+  useHeaderHeight(page, '--privacy-header-height')
 
   return (
     <article className="privacy-page" ref={page} aria-labelledby="privacy-title">

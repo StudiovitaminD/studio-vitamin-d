@@ -1,3 +1,4 @@
+import { pageMetadata } from '../../../data/seo.mjs'
 import regionalCover from '../assets/regional-narratives.avif'
 import paintPortfolioCover from '../assets/paint-portfolio.avif'
 
@@ -5,10 +6,7 @@ export const immersiveExperiences = {
   serviceId: 'immersive',
   layout: 'wide-title',
   mobileTitleSize: 'clamp(34px, calc(14.28vw - 11.7px), 44px)',
-  seo: {
-    title: 'Immersive Experiences, AR/VR & Spatial Design | Studio Vitamin D',
-    description: 'We design immersive experiences through AR/VR, mixed reality, digital twins, smart training and gamified environments that deepen engagement and brand impact.',
-  },
+  seo: pageMetadata['/immersive'],
   description: 'We craft immersive, interactive environments with AR, VR, and mixed reality—enabling users to experience your brand and products in entirely new ways. By weaving game mechanics into spatial and virtual experiences, we drive deeper engagement, learning, and brand impact.',
   intro: [
     'Blending digital and physical worlds, we spark curiosity and invite exploration. Each project encourages discovery and interaction, opening up new possibilities for how audiences connect with your brand.',

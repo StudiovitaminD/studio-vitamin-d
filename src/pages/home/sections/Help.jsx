@@ -1,7 +1,50 @@
 import { LetsTalkCTA } from '../../../components/LetsTalkCTA.jsx'
+import { HomeText } from '../components/HomeText.jsx'
 import { BackgroundImage } from '../components/BackgroundImage.jsx'
 // Migrated from the studio-owned published Framer homepage.
 // Original responsive layout class names are retained for visual parity.
+
+const messages = {
+  "Launch": [
+    "",
+    " Your Idea Fast"
+  ],
+  "Gamification": [
+    "Engage Audiences with ",
+    ""
+  ],
+  "Boost": [
+    "",
+    " Your Team’s Design Power"
+  ],
+  "Brand Voice": [
+    "Shape a Bold ",
+    ""
+  ],
+  "Simplify": [
+    "",
+    " User Experiences"
+  ],
+  "Refresh": [
+    "",
+    " Your Brand Look"
+  ]
+}
+
+const revealStyle = { willChange: 'transform', opacity: '1', transform: 'none' }
+
+function HelpCard({ className, textClass, from, word, size, leading }) {
+  const [before, after] = messages[word]
+  return (
+    <div className={className} data-border="true" style={revealStyle} data-vd-reveal="true" data-vd-reveal-from={from}>
+      <div className={textClass} data-framer-component-type="RichTextContainer" style={{ transform: 'none' }}>
+        <HomeText family={'"Poppins", "Home Poppins Placeholder", sans-serif'} size={size} tracking="0px" leading={leading} color="rgb(255, 255, 255)">
+          {before}<span style={{ '--framer-text-color': 'rgb(255, 147, 38)' }} className="framer-text">{word}</span>{after}
+        </HomeText>
+      </div>
+    </div>
+  )
+}
 
 export function TabletHelp() {
   return (
@@ -10,54 +53,12 @@ export function TabletHelp() {
         <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "48px", "--framer-font-weight": "500", "--framer-line-height": "81.69px", "--framer-text-color": "rgb(149, 149, 149)"}} className="framer-text">{"how can we help you ?"}</p>
       </div>
       <div className="framer-17rfkau">
-        <div className="framer-iimodo" data-border={"true"} style={{"willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="translateX(200px)">
-          <div className="framer-1rgwxxk" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
-            <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "18px", "--framer-letter-spacing": "0px", "--framer-line-height": "27px", "--framer-text-color": "rgb(255, 255, 255)"}} className="framer-text">
-              <span style={{"--framer-text-color": "rgb(255, 147, 38)"}} className="framer-text">{"Launch"}</span>
-              {" Your Idea Fast"}
-            </p>
-          </div>
-        </div>
-        <div className="framer-14ac9sn" data-border={"true"} style={{"willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="translateY(100px)">
-          <div className="framer-1b3p7yw" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
-            <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "18px", "--framer-letter-spacing": "0px", "--framer-line-height": "27px", "--framer-text-color": "rgb(255, 255, 255)"}} className="framer-text">
-              {"Engage Audiences with "}
-              <span style={{"--framer-text-color": "rgb(255, 147, 38)"}} className="framer-text">{"Gamification"}</span>
-            </p>
-          </div>
-        </div>
-        <div className="framer-1shl171" data-border={"true"} style={{"willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="translateX(100px) translateY(100px)">
-          <div className="framer-1vudh0z" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
-            <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "18px", "--framer-letter-spacing": "0px", "--framer-line-height": "27px", "--framer-text-color": "rgb(255, 255, 255)"}} className="framer-text">
-              <span style={{"--framer-text-color": "rgb(255, 147, 38)"}} className="framer-text">{"Boost"}</span>
-              {" Your Team’s Design Power"}
-            </p>
-          </div>
-        </div>
-        <div className="framer-84gf0c" data-border={"true"} style={{"willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="translateX(100px) translateY(100px)">
-          <div className="framer-t5ari8" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
-            <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "18px", "--framer-letter-spacing": "0px", "--framer-line-height": "27px", "--framer-text-color": "rgb(255, 255, 255)"}} className="framer-text">
-              {"Shape a Bold "}
-              <span style={{"--framer-text-color": "rgb(255, 147, 38)"}} className="framer-text">{"Brand Voice"}</span>
-            </p>
-          </div>
-        </div>
-        <div className="framer-1t8op2s" data-border={"true"} style={{"willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="translateX(-200px)">
-          <div className="framer-sg4bk3" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
-            <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "18px", "--framer-letter-spacing": "0px", "--framer-line-height": "27px", "--framer-text-color": "rgb(255, 255, 255)"}} className="framer-text">
-              <span style={{"--framer-text-color": "rgb(255, 147, 38)"}} className="framer-text">{"Simplify"}</span>
-              {" User Experiences"}
-            </p>
-          </div>
-        </div>
-        <div className="framer-d0s2xr" data-border={"true"} style={{"willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="translateX(-100px) translateY(100px)">
-          <div className="framer-zytr7t" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
-            <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "18px", "--framer-letter-spacing": "0px", "--framer-line-height": "27px", "--framer-text-color": "rgb(255, 255, 255)"}} className="framer-text">
-              <span style={{"--framer-text-color": "rgb(255, 147, 38)"}} className="framer-text">{"Refresh"}</span>
-              {" Your Brand Look"}
-            </p>
-          </div>
-        </div>
+        <HelpCard className="framer-iimodo" textClass="framer-1rgwxxk" from="translateX(200px)" word="Launch" size="18px" leading="27px" />
+        <HelpCard className="framer-14ac9sn" textClass="framer-1b3p7yw" from="translateY(100px)" word="Gamification" size="18px" leading="27px" />
+        <HelpCard className="framer-1shl171" textClass="framer-1vudh0z" from="translateX(100px) translateY(100px)" word="Boost" size="18px" leading="27px" />
+        <HelpCard className="framer-84gf0c" textClass="framer-t5ari8" from="translateX(100px) translateY(100px)" word="Brand Voice" size="18px" leading="27px" />
+        <HelpCard className="framer-1t8op2s" textClass="framer-sg4bk3" from="translateX(-200px)" word="Simplify" size="18px" leading="27px" />
+        <HelpCard className="framer-d0s2xr" textClass="framer-zytr7t" from="translateX(-100px) translateY(100px)" word="Refresh" size="18px" leading="27px" />
         <div className="ssr-variant hidden-pwet2z hidden-qtafkp hidden-72rtr7">
           <div className="framer-22fgfo-container" style={{"willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="translateY(100px)">
             <LetsTalkCTA variant="help" size="tablet" />
@@ -80,54 +81,12 @@ export function DesktopHelp() {
         <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "64px", "--framer-font-weight": "500", "--framer-line-height": "81.69px", "--framer-text-color": "rgb(149, 149, 149)"}} className="framer-text">{"how can we help you ?"}</p>
       </div>
       <div className="framer-2ye8zq">
-        <div className="framer-xqv95v" data-border={"true"} style={{"willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="translateX(200px)">
-          <div className="framer-1afu1jx" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
-            <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "24px", "--framer-letter-spacing": "0px", "--framer-line-height": "36px", "--framer-text-color": "rgb(255, 255, 255)"}} className="framer-text">
-              <span style={{"--framer-text-color": "rgb(255, 147, 38)"}} className="framer-text">{"Launch"}</span>
-              {" Your Idea Fast"}
-            </p>
-          </div>
-        </div>
-        <div className="framer-1n7ek8y" data-border={"true"} style={{"willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="translateY(100px)">
-          <div className="framer-kc8wts" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
-            <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "24px", "--framer-letter-spacing": "0px", "--framer-line-height": "36px", "--framer-text-color": "rgb(255, 255, 255)"}} className="framer-text">
-              {"Engage Audiences with "}
-              <span style={{"--framer-text-color": "rgb(255, 147, 38)"}} className="framer-text">{"Gamification"}</span>
-            </p>
-          </div>
-        </div>
-        <div className="framer-bw1gv3" data-border={"true"} style={{"willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="translateX(100px) translateY(100px)">
-          <div className="framer-1twv1u6" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
-            <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "24px", "--framer-letter-spacing": "0px", "--framer-line-height": "36px", "--framer-text-color": "rgb(255, 255, 255)"}} className="framer-text">
-              <span style={{"--framer-text-color": "rgb(255, 147, 38)"}} className="framer-text">{"Boost"}</span>
-              {" Your Team’s Design Power"}
-            </p>
-          </div>
-        </div>
-        <div className="framer-13febio" data-border={"true"} style={{"willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="translateX(100px) translateY(100px)">
-          <div className="framer-dv9h5n" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
-            <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "24px", "--framer-letter-spacing": "0px", "--framer-line-height": "36px", "--framer-text-color": "rgb(255, 255, 255)"}} className="framer-text">
-              {"Shape a Bold "}
-              <span style={{"--framer-text-color": "rgb(255, 147, 38)"}} className="framer-text">{"Brand Voice"}</span>
-            </p>
-          </div>
-        </div>
-        <div className="framer-14qnn23" data-border={"true"} style={{"willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="translateX(-200px)">
-          <div className="framer-3ykear" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
-            <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "24px", "--framer-letter-spacing": "0px", "--framer-line-height": "36px", "--framer-text-color": "rgb(255, 255, 255)"}} className="framer-text">
-              <span style={{"--framer-text-color": "rgb(255, 147, 38)"}} className="framer-text">{"Simplify"}</span>
-              {" User Experiences"}
-            </p>
-          </div>
-        </div>
-        <div className="framer-1llpjc8" data-border={"true"} style={{"willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="translateX(-100px) translateY(100px)">
-          <div className="framer-132djl5" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
-            <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "24px", "--framer-letter-spacing": "0px", "--framer-line-height": "36px", "--framer-text-color": "rgb(255, 255, 255)"}} className="framer-text">
-              <span style={{"--framer-text-color": "rgb(255, 147, 38)"}} className="framer-text">{"Refresh"}</span>
-              {" Your Brand Look"}
-            </p>
-          </div>
-        </div>
+        <HelpCard className="framer-xqv95v" textClass="framer-1afu1jx" from="translateX(200px)" word="Launch" size="24px" leading="36px" />
+        <HelpCard className="framer-1n7ek8y" textClass="framer-kc8wts" from="translateY(100px)" word="Gamification" size="24px" leading="36px" />
+        <HelpCard className="framer-bw1gv3" textClass="framer-1twv1u6" from="translateX(100px) translateY(100px)" word="Boost" size="24px" leading="36px" />
+        <HelpCard className="framer-13febio" textClass="framer-dv9h5n" from="translateX(100px) translateY(100px)" word="Brand Voice" size="24px" leading="36px" />
+        <HelpCard className="framer-14qnn23" textClass="framer-3ykear" from="translateX(-200px)" word="Simplify" size="24px" leading="36px" />
+        <HelpCard className="framer-1llpjc8" textClass="framer-132djl5" from="translateX(-100px) translateY(100px)" word="Refresh" size="24px" leading="36px" />
         <div className="ssr-variant">
           <div className="framer-18b3gvi-container" style={{"willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="translateY(100px)">
             <LetsTalkCTA variant="help" />
@@ -150,54 +109,12 @@ export function MobileHelp() {
         </div>
       </div>
       <div className="framer-x4fux6">
-        <div className="framer-1sx2zd4" data-border={"true"} style={{"willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="translateX(-100px) translateY(100px)">
-          <div className="framer-yyothi" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
-            <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "18px", "--framer-letter-spacing": "0px", "--framer-line-height": "28px", "--framer-text-color": "rgb(255, 255, 255)"}} className="framer-text">
-              <span style={{"--framer-text-color": "rgb(255, 147, 38)"}} className="framer-text">{"Launch"}</span>
-              {" Your Idea Fast"}
-            </p>
-          </div>
-        </div>
-        <div className="framer-6cqnhq" data-border={"true"} style={{"willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="translateX(100px) translateY(100px)">
-          <div className="framer-1ve3sr2" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
-            <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "18px", "--framer-letter-spacing": "0px", "--framer-line-height": "28px", "--framer-text-color": "rgb(255, 255, 255)"}} className="framer-text">
-              <span style={{"--framer-text-color": "rgb(255, 147, 38)"}} className="framer-text">{"Refresh"}</span>
-              {" Your Brand Look"}
-            </p>
-          </div>
-        </div>
-        <div className="framer-z1kf7u" data-border={"true"} style={{"willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="translateX(-100px)">
-          <div className="framer-o04h4h" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
-            <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "18px", "--framer-letter-spacing": "0px", "--framer-line-height": "28px", "--framer-text-color": "rgb(255, 255, 255)"}} className="framer-text">
-              {"Engage Audiences with "}
-              <span style={{"--framer-text-color": "rgb(255, 147, 38)"}} className="framer-text">{"Gamification"}</span>
-            </p>
-          </div>
-        </div>
-        <div className="framer-1p2vpp9" data-border={"true"} style={{"willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="translateX(100px) translateY(-100px)">
-          <div className="framer-1vgqz0t" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
-            <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "18px", "--framer-letter-spacing": "0px", "--framer-line-height": "28px", "--framer-text-color": "rgb(255, 255, 255)"}} className="framer-text">
-              <span style={{"--framer-text-color": "rgb(255, 147, 38)"}} className="framer-text">{"Boost"}</span>
-              {" Your Team’s Design Power"}
-            </p>
-          </div>
-        </div>
-        <div className="framer-1v9bm4g" data-border={"true"} style={{"willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="translateX(100px)">
-          <div className="framer-jewts1" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
-            <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "18px", "--framer-letter-spacing": "0px", "--framer-line-height": "28px", "--framer-text-color": "rgb(255, 255, 255)"}} className="framer-text">
-              {"Shape a Bold "}
-              <span style={{"--framer-text-color": "rgb(255, 147, 38)"}} className="framer-text">{"Brand Voice"}</span>
-            </p>
-          </div>
-        </div>
-        <div className="framer-1umgbbd" data-border={"true"} style={{"willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="translateX(-100px) translateY(-100px)">
-          <div className="framer-p0vjn2" data-framer-component-type="RichTextContainer" style={{"transform": "none"}}>
-            <p style={{"--framer-font-family": "\"Poppins\", \"Home Poppins Placeholder\", sans-serif", "--framer-font-size": "18px", "--framer-letter-spacing": "0px", "--framer-line-height": "28px", "--framer-text-color": "rgb(255, 255, 255)"}} className="framer-text">
-              <span style={{"--framer-text-color": "rgb(255, 147, 38)"}} className="framer-text">{"Simplify"}</span>
-              {" User Experiences"}
-            </p>
-          </div>
-        </div>
+        <HelpCard className="framer-1sx2zd4" textClass="framer-yyothi" from="translateX(-100px) translateY(100px)" word="Launch" size="18px" leading="28px" />
+        <HelpCard className="framer-6cqnhq" textClass="framer-1ve3sr2" from="translateX(100px) translateY(100px)" word="Refresh" size="18px" leading="28px" />
+        <HelpCard className="framer-z1kf7u" textClass="framer-o04h4h" from="translateX(-100px)" word="Gamification" size="18px" leading="28px" />
+        <HelpCard className="framer-1p2vpp9" textClass="framer-1vgqz0t" from="translateX(100px) translateY(-100px)" word="Boost" size="18px" leading="28px" />
+        <HelpCard className="framer-1v9bm4g" textClass="framer-jewts1" from="translateX(100px)" word="Brand Voice" size="18px" leading="28px" />
+        <HelpCard className="framer-1umgbbd" textClass="framer-p0vjn2" from="translateX(-100px) translateY(-100px)" word="Simplify" size="18px" leading="28px" />
         <div className="ssr-variant hidden-1mienm0 hidden-qtafkp hidden-72rtr7">
           <div className="framer-1mllqt6-container" style={{"willChange": "transform", "opacity": "1", "transform": "none"}} data-vd-reveal="true" data-vd-reveal-from="translateX(100px)">
             <LetsTalkCTA variant="help" size="compact" />

@@ -5,6 +5,40 @@ import { CompactCaseStudyCard, DesktopCaseStudyCard } from '../components/CaseSt
 // Migrated from the studio-owned published Framer homepage.
 // Original responsive layout class names are retained for visual parity.
 
+function CompactWorkCards({ tablet = false }) {
+  return (
+    <div className={`framer-2nbPn framer-1biwyf2 ${tablet ? "framer-v-109hixe" : "framer-v-1biwyf2"}`} style={{"height": "100%", "width": "100%"}}>
+      <div className="framer-12rarkt">
+        {caseStudies.map(study => <CompactCaseStudyCard key={study.id} study={study} tablet={tablet} />)}
+      </div>
+      <div className="framer-1j8cown">
+        <div className="framer-e1vymp-container">
+          <div className="framer-QhyoK framer-1s45vpa framer-v-17xeus3" data-highlight={"true"} style={{"backgroundColor": "rgb(255, 255, 255)", "height": "100%", "width": "100%", "opacity": "1"}} />
+        </div>
+        <div className="framer-199zd6l-container">
+          <div className="framer-QhyoK framer-1s45vpa framer-v-18f9xl1" data-highlight={"true"} style={{"backgroundColor": "rgb(255, 255, 255)", "height": "100%", "width": "100%", "opacity": "0.3"}} />
+        </div>
+        <div className="framer-1c8nocn-container">
+          <div className="framer-QhyoK framer-1s45vpa framer-v-18f9xl1" data-highlight={"true"} style={{"backgroundColor": "rgb(255, 255, 255)", "height": "100%", "width": "100%", "opacity": "0.3"}} />
+        </div>
+        <div className="framer-10b1fhx-container">
+          <div className="framer-QhyoK framer-1s45vpa framer-v-18f9xl1" data-highlight={"true"} style={{"backgroundColor": "rgb(255, 255, 255)", "height": "100%", "width": "100%", "opacity": "0.3"}} />
+        </div>
+      </div>
+      <a className="framer-px554k framer-10k18y0" href="/case-study" style={{"backgroundColor": "rgb(52, 52, 52)", "transform": "translateX(-50%)"}}>
+        <div className="framer-16uwhmk">
+          <div className="framer-5bih6r">
+            <div className="framer-6joxvk" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(255, 255, 255)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
+              <HomeText size="18px" weight="600" tracking="0.5px" leading="24px" color="var(--extracted-r6o4lv, rgb(255, 255, 255))">{"view all case studies"}</HomeText>
+            </div>
+          </div>
+          <div className="framer-1so31yo" style={{"backgroundColor": "rgb(255, 147, 38)", "borderBottomLeftRadius": "100px", "borderBottomRightRadius": "100px", "borderTopLeftRadius": "100px", "borderTopRightRadius": "100px"}} />
+        </div>
+      </a>
+    </div>
+  )
+}
+
 export function CompactWork() {
   return (
     <div className="framer-qmknrx hidden-72rtr7 hidden-qtafkp">
@@ -23,68 +57,12 @@ export function CompactWork() {
         </div>
         <div className="ssr-variant hidden-pwet2z hidden-qtafkp hidden-72rtr7">
           <div className="framer-1fqeh8f-container hidden-72rtr7">
-            <div className="framer-2nbPn framer-1biwyf2 framer-v-109hixe" style={{"height": "100%", "width": "100%"}}>
-              <div className="framer-12rarkt">
-                {caseStudies.map(study => <CompactCaseStudyCard key={study.id} study={study} tablet />)}
-              </div>
-              <div className="framer-1j8cown">
-                <div className="framer-e1vymp-container">
-                  <div className="framer-QhyoK framer-1s45vpa framer-v-17xeus3" data-highlight={"true"} style={{"backgroundColor": "rgb(255, 255, 255)", "height": "100%", "width": "100%", "opacity": "1"}} />
-                </div>
-                <div className="framer-199zd6l-container">
-                  <div className="framer-QhyoK framer-1s45vpa framer-v-18f9xl1" data-highlight={"true"} style={{"backgroundColor": "rgb(255, 255, 255)", "height": "100%", "width": "100%", "opacity": "0.3"}} />
-                </div>
-                <div className="framer-1c8nocn-container">
-                  <div className="framer-QhyoK framer-1s45vpa framer-v-18f9xl1" data-highlight={"true"} style={{"backgroundColor": "rgb(255, 255, 255)", "height": "100%", "width": "100%", "opacity": "0.3"}} />
-                </div>
-                <div className="framer-10b1fhx-container">
-                  <div className="framer-QhyoK framer-1s45vpa framer-v-18f9xl1" data-highlight={"true"} style={{"backgroundColor": "rgb(255, 255, 255)", "height": "100%", "width": "100%", "opacity": "0.3"}} />
-                </div>
-              </div>
-              <a className="framer-px554k framer-10k18y0" href="/case-study" style={{"backgroundColor": "rgb(52, 52, 52)", "transform": "translateX(-50%)"}}>
-                <div className="framer-16uwhmk">
-                  <div className="framer-5bih6r">
-                    <div className="framer-6joxvk" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(255, 255, 255)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                      <HomeText size="18px" weight="600" tracking="0.5px" leading="24px" color="var(--extracted-r6o4lv, rgb(255, 255, 255))">{"view all case studies"}</HomeText>
-                    </div>
-                  </div>
-                  <div className="framer-1so31yo" style={{"backgroundColor": "rgb(255, 147, 38)", "borderBottomLeftRadius": "100px", "borderBottomRightRadius": "100px", "borderTopLeftRadius": "100px", "borderTopRightRadius": "100px"}} />
-                </div>
-              </a>
-            </div>
+            <CompactWorkCards tablet />
           </div>
         </div>
         <div className="ssr-variant hidden-1mienm0 hidden-qtafkp hidden-72rtr7">
           <div className="framer-1fqeh8f-container hidden-72rtr7">
-            <div className="framer-2nbPn framer-1biwyf2 framer-v-1biwyf2" style={{"height": "100%", "width": "100%"}}>
-              <div className="framer-12rarkt">
-                {caseStudies.map(study => <CompactCaseStudyCard key={study.id} study={study} />)}
-              </div>
-              <div className="framer-1j8cown">
-                <div className="framer-e1vymp-container">
-                  <div className="framer-QhyoK framer-1s45vpa framer-v-17xeus3" data-highlight={"true"} style={{"backgroundColor": "rgb(255, 255, 255)", "height": "100%", "width": "100%", "opacity": "1"}} />
-                </div>
-                <div className="framer-199zd6l-container">
-                  <div className="framer-QhyoK framer-1s45vpa framer-v-18f9xl1" data-highlight={"true"} style={{"backgroundColor": "rgb(255, 255, 255)", "height": "100%", "width": "100%", "opacity": "0.3"}} />
-                </div>
-                <div className="framer-1c8nocn-container">
-                  <div className="framer-QhyoK framer-1s45vpa framer-v-18f9xl1" data-highlight={"true"} style={{"backgroundColor": "rgb(255, 255, 255)", "height": "100%", "width": "100%", "opacity": "0.3"}} />
-                </div>
-                <div className="framer-10b1fhx-container">
-                  <div className="framer-QhyoK framer-1s45vpa framer-v-18f9xl1" data-highlight={"true"} style={{"backgroundColor": "rgb(255, 255, 255)", "height": "100%", "width": "100%", "opacity": "0.3"}} />
-                </div>
-              </div>
-              <a className="framer-px554k framer-10k18y0" href="/case-study" style={{"backgroundColor": "rgb(52, 52, 52)", "transform": "translateX(-50%)"}}>
-                <div className="framer-16uwhmk">
-                  <div className="framer-5bih6r">
-                    <div className="framer-6joxvk" data-framer-component-type="RichTextContainer" style={{"--extracted-r6o4lv": "rgb(255, 255, 255)", "--framer-paragraph-spacing": "0px", "transform": "none"}}>
-                      <HomeText size="18px" weight="600" tracking="0.5px" leading="24px" color="var(--extracted-r6o4lv, rgb(255, 255, 255))">{"view all case studies"}</HomeText>
-                    </div>
-                  </div>
-                  <div className="framer-1so31yo" style={{"backgroundColor": "rgb(255, 147, 38)", "borderBottomLeftRadius": "100px", "borderBottomRightRadius": "100px", "borderTopLeftRadius": "100px", "borderTopRightRadius": "100px"}} />
-                </div>
-              </a>
-            </div>
+            <CompactWorkCards />
           </div>
         </div>
       </div>

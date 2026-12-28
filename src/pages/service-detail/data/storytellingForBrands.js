@@ -1,3 +1,4 @@
+import { pageMetadata } from '../../../data/seo.mjs'
 import regionalCover from '../assets/regional-narratives.avif'
 import unicefCover from '../assets/unicef-diets.avif'
 
@@ -5,10 +6,7 @@ export const storytellingForBrands = {
   serviceId: 'storytelling',
   layout: 'wide-title',
   titleLines: ['storytelling for', 'brands'],
-  seo: {
-    title: 'Brand Strategy, Branding & Storytelling for Brands | Studio Vitamin D',
-    description: 'We help brands grow through strategic storytelling, branding, communication design, packaging, motion design and campaigns that create lasting connections.',
-  },
+  seo: pageMetadata['/storytelling-for-brands'],
   description: "Whether you're starting fresh or leveling up an existing brand, we craft stories and visuals that truly click with your audience— building emotional connections that stick. Through communication design, illustration, and motion, we bring your brand to life across all touchpoints.",
   intro: [
     'We collaborate closely with your team to uncover unique brand truths and translate them into compelling, authentic stories. Our process includes strategic planning and cross-channel execution, ensuring your narrative is consistent, distinctive, and adaptable for evolving market needs.',

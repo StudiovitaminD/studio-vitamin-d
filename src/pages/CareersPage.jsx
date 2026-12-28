@@ -1,7 +1,7 @@
 import '../styles/careers.css'
 import orangeVector from '../../Assets/orange Vector.svg'
 import { ArtSlider } from '../components/ArtSlider.jsx'
-import { CultureGallery } from './OurStoryPage.jsx'
+import { CultureGallery } from '../components/CultureGallery.jsx'
 
 const formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSenyXYR4WogLkCqg7ahlzqT1AGzrZW_LIdo-SzxiPgURx0Ieg/viewform?usp=sf_link'
 const imageRoot = 'https://framerusercontent.com/images/'
