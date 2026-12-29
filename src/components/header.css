@@ -1,0 +1,31 @@
+/* Keep the sticky header's space in the layout as it slides out of view. */
+.site-header {
+  transition: transform 420ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.site-header.site-header--hidden {
+  transform: translate3d(0, -100px, 0);
+  pointer-events: none;
+}
+
+.site-header:has(:focus-visible) {
+  transform: none;
+  pointer-events: auto;
+  transition: none;
+}
+
+@media (min-width: 1200px) {
+  .site-shell .site-header { padding: 16px 80px; }
+  .site-header .site-header__inner { min-height: 40px; gap: 73px; }
+  .site-header .desktop-nav { gap: 41px; }
+  .site-header .desktop-nav a { color: #272727; line-height: 30px; padding-bottom: 2px; }
+  .site-header .menu-toggle { width: 37px; padding: 6px 0; }
+}
+
+@media (min-width: 701px) and (max-width: 809px) {
+  .site-header .site-header__inner { gap: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition: none; }
+}
