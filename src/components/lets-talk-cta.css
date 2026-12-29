@@ -93,7 +93,6 @@
 }
 
 /* Footer and Events retain their original larger typography and artwork. */
-.lets-talk-cta--footer,
 .lets-talk-cta--events {
   --cta-radius: 43px;
   --cta-padding: 23px 16px;
@@ -112,7 +111,6 @@
 
 .lets-talk-cta--events { align-self: flex-end; }
 
-.lets-talk-cta--footer .lets-talk-cta__arrow,
 .lets-talk-cta--events .lets-talk-cta__arrow {
   top: 23px;
   right: 16px;
@@ -120,8 +118,7 @@
 }
 
 .lets-talk-cta--footer .lets-talk-cta__arrow {
-  fill: currentColor;
-  transform: translate(-20%, 20%) rotate(45deg);
+  fill: none;
 }
 
 .lets-talk-cta--events .lets-talk-cta__arrow {
@@ -130,7 +127,6 @@
   text-align: center;
 }
 
-.lets-talk-cta--footer:is(:hover, :focus-visible) .lets-talk-cta__arrow { transform: rotate(45deg); }
 .lets-talk-cta--events:is(:hover, :focus-visible) .lets-talk-cta__arrow { transform: translate(0, 0); }
 
 @media (max-width: 520px) {
@@ -153,6 +149,8 @@
     --cta-size: 145px;
     --cta-radius: 36px;
     --cta-font-size: 23px;
+    --cta-line-height: 32px;
+    --cta-arrow-inset: 24px;
   }
 }
 

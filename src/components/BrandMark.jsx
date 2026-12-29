@@ -1,5 +1,5 @@
 import navbarLogo from '../../Assets/navbar_logo.svg'
-import logoIcon from '../../Assets/logo icon.avif'
+const logoIcon = '/assets/Ngz6eM5hh9jT9fItALuCE9rfAGg-272b09b0.png'
 
 export function BrandMark({ compact = false }) {
   if (!compact) {

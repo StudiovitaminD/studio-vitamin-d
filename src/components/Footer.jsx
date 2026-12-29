@@ -1,6 +1,6 @@
 import { BrandMark } from './BrandMark.jsx'
 import { LetsTalkCTA } from './LetsTalkCTA.jsx'
-import footerAccent from '../../Assets/Vector.svg'
+import footerAccent from '../../Assets/footer-accent.svg'
 
 import { footerLinks } from '../data/navigation.js'
 import { SocialLinks } from './SocialLinks.jsx'
@@ -19,12 +19,14 @@ export function Footer() {
 
         <div className="footer-meta">
           <BrandMark compact />
-          <div className="footer-meta__legal">
-            <a href="/privacy-policy">Privacy Policy</a>
-            <a href="/terms-of-use">Terms of use</a>
-            <a href="/faq">FAQs</a>
+          <div className="footer-meta__details">
+            <div className="footer-meta__legal">
+              <a href="/privacy-policy">Privacy Policy</a>
+              <a href="/terms-of-use">Terms of use</a>
+              <a href="/faq">FAQs</a>
+            </div>
+            <small>© {new Date().getFullYear()} Studio Vitamin-D Pvt. Ltd.</small>
           </div>
-          <small>© {new Date().getFullYear()} Studio Vitamin-D Pvt. Ltd.</small>
         </div>
       </div>
 
