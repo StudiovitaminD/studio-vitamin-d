@@ -1,3 +1,6 @@
+import {aiEverywhere} from './aiEverywhere'
+import {esls} from './esls'
+
 const url = import.meta.env.VITE_SUPABASE_URL
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
 export const demo = import.meta.env.DEV && !url && !key
@@ -6,15 +9,24 @@ const demoEntries = [{
   content: {
     cover: 'https://framerusercontent.com/images/DQ7G1QnA47iQvOqjcgzkJPZbYE.png?width=2880&height=1620', alt: 'Multi-sensorial invite for Kumbh 2027',
     summary: 'Conceived as a first glimpse into the Kumbh experience, this invitation kit brings its stories, sights and traditions to delegates even before they arrive.',
-    body: 'Created for the Government of Maharashtra’s Nashik–Trimbakeshwar Simhastha Kumbh Mela, the project was developed as a thoughtful introduction to one of India’s most significant cultural gatherings.',
-    domain: 'Spiritual & Cultural Experience', geography: 'India', services: 'Experience design', year: '2027', category: ['Communication Design'], credit: 'Studio Vitamin-D',
-    challenge: 'How might an invitation become the first sensory encounter with the Kumbh Mela?', outcome: 'A tactile, story-led invitation that creates anticipation before delegates arrive.',
-    images: [
-      'https://framerusercontent.com/images/5ByLrmQlDxyV6nzH570oBryJaug.png?width=2880&height=1412',
-      'https://framerusercontent.com/images/T1KUhIuBJMtNd5MHIpTf96Fo0.png?width=2610&height=1250'
-    ]
+    body: "Created for the Government of Maharashtra’s Nashik–Trimbakeshwar Simhastha Kumbh Mela, the project was developed in coordination with IAS Shekhar Singh, Commissioner of NTKMA.",
+    boardLogo: 'https://framerusercontent.com/images/L5vfgJEyucZ9bwZBQtMeqwOw0A.png',
+    domain: 'Spiritual & Cultural Experience', geography: 'India', category: ['Communication Design'],
+    services: 'Invitation Kit Design\nCommunication Design\nIllustration Style System\nExperiential Design\nInfographic Design\nProduction & Assembly',
+    objective: "The challenge was to move beyond a conventional invitation and create an experiential kit that introduces delegates to the heritage of Kumbh through a memorable, multi-sensory experience.",
+    researchStrategyTitle: 'Strategy',
+    strategyHighlightTitle: 'An Invitation Through Five Senses',
+    strategyDescription: "The approach was to build the invitation around the five senses: vision, hearing, smell, taste and touch. Each sense introduced a different aspect of Kumbh. A layered pop-up brought its story to life, creating a box that doubles as a keepsake long after the event.",
+    strategyImage1: 'https://framerusercontent.com/images/5ByLrmQlDxyV6nzH570oBryJaug.png',
+    processVisualLanguage: 'Creative Process',
+    processVisualDescription: "Crafting the Pop-up Before the box reveals what lies within, it begins with an interaction. A handcrafted pop-up unfolds to bring Nashik and the Kumbh Mela to life. Several mechanisms were explored before arriving at one that balanced the visual experience with the practicalities of handcrafting 500 identical pieces.",
+    processVisualImage1: 'https://framerusercontent.com/images/T1KUhIuBJMtNd5MHIpTf96Fo0.png',
+    processVisualLanguage2: 'From Mythology to the Godavari',
+    processVisualDescription2: "The Godavari became a story of its own. We traced the river back to its source at Brahmagiri, followed its winding course and mapped the many places it touches along the way. This research then took shape as an illustrated visualisation, bringing the river’s journey, geography and landmarks together in one frame.",
+    processVisualImage2: 'https://framerusercontent.com/images/yMwk5F0wYpq24kLoEdYxY08GMVU.png',
+    images: ['https://framerusercontent.com/images/vhaEpHSuu3RE7FP9ajMN3vlMgg.png']
   }
-}]
+}, esls, aiEverywhere]
 const table = '/rest/v1/studio_entries'
 let token = sessionStorage.getItem('studio-token')
 
